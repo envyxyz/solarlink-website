@@ -4,11 +4,11 @@ import { ApplianceRow } from "./ApplianceRow";
 import { useCalc } from "./CalcProvider";
 import { calculatorContent } from "@/content/calculator";
 
-/** One ApplianceRow per appliance in content, reading and writing state through useCalc(). Job 7 owns this file. */
+/** One ApplianceRow per appliance in content, reading and writing state through useCalc(). */
 export function ApplianceList() {
   const { state, set } = useCalc();
   return (
-    <ul>
+    <ul aria-label={calculatorContent.aria.applianceList} className="flex flex-col">
       {calculatorContent.appliances.map((def) => (
         <li key={def.id}>
           <ApplianceRow
