@@ -153,7 +153,7 @@ const batteries = done(make({
     ] },
     { type: "prose", heading: "Lithium and lead-acid", paragraphs: [
       "Lithium iron phosphate (LiFePO4) is the usual choice for new systems. It can be discharged deeply every day, holds its capacity over many cycles, is light, and needs almost no care. A built-in battery management system watches voltage, current and temperature.",
-      "Lead-acid batteries cost less per kWh at the shop counter. Solar systems use deep-cycle types, tubular flooded, gel or AGM. They are heavy, are normally run no deeper than about half their rating to last, and flooded types need topping up with distilled water. The price gap narrows once you count the usable capacity and the cycles.",
+      "Lead-acid batteries cost less per kWh up front. Solar systems use deep-cycle types, tubular flooded, gel or AGM. They are heavy, are normally run no deeper than about half their rating to last, and flooded types need topping up with distilled water. The price gap narrows once you count the usable capacity and the cycles.",
     ] },
     { type: "prose", heading: "Sizing a battery", paragraphs: [
       "List the loads on the backup circuit with their watts and the hours you want them covered. Multiply and add to get kWh. Divide by the usable fraction of the battery (for example 0.9 for lithium run to 90 percent, 0.5 for lead-acid kept to half). A few examples: lights, fans, a fridge and a router drawing 600 W for four hours is 2.4 kWh. Adding one inverter AC at 1.2 kW for two hours adds 2.4 kWh, for 4.8 kWh in all.",

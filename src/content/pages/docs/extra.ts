@@ -68,6 +68,14 @@ const policyDocs: PageDoc[] = [
   }),
 ];
 
+/** What the fact sheet says SolarLink does with each brand. */
+const SELLS: Record<string, string> = {
+  Growatt: "SolarLink sells Growatt inverters and is a Growatt Platinum Partner 2026.",
+  Fronus: "SolarLink sells Fronus inverters and is an authorised distributor for Fronus.",
+  Longi: "SolarLink sells LONGi solar panels.",
+  "Canadian Solar": "SolarLink sells Canadian Solar panels.",
+};
+
 const brands: [string, string, string, string, keyof typeof pics, string, string, string[], [string, string][]][] = [
   ["/products/inverters/growatt/", "Growatt", "Growatt Inverter Price in Pakistan", "inverter", "inverter",
     "Growatt is an inverter brand. This page explains how to compare its inverters with others.",
@@ -93,7 +101,7 @@ const brands: [string, string, string, string, keyof typeof pics, string, string
 
 export const brandDocs: PageDoc[] = brands.map(([path, name, title, , pic, lead, intro, facts, q]) => {
   const isInverter = path.includes("/inverters/");
-  return make({
+  const doc = make({
     path, kind: "product",
     title: `${title} | SolarLink`,
     description: `How to compare ${name} ${isInverter ? "inverters" : "solar panels"} with other brands, and what to ask the shop. Availability is confirmed by the shop.`,
@@ -101,7 +109,7 @@ export const brandDocs: PageDoc[] = brands.map(([path, name, title, , pic, lead,
     lead,
     image: pics[pic],
     blocks: [
-      { type: "prose", heading: `Comparing ${name}`, paragraphs: [intro, "Ask for every term in writing, and compare brands on the same points rather than on the name alone."] },
+      { type: "prose", heading: `Comparing ${name}`, paragraphs: [SELLS[name], intro, "Ask for every term in writing, and compare brands on the same points rather than on the name alone."] },
       { type: "facts", heading: "What to look at", items: facts.map((v, i) => ({ label: `Point ${i + 1}`, value: v })) },
       { type: "prose", heading: "Models, availability and price", paragraphs: ["Models, availability and prices are not listed here. Ask your nearest outlet, or send us a message, and the shop will confirm what is available."] },
       { type: "brands", heading: "Brands" },
@@ -113,6 +121,8 @@ export const brandDocs: PageDoc[] = brands.map(([path, name, title, , pic, lead,
       { label: "Contact us", href: "/contact-us/" },
     ],
   });
+  // scripts/check-content.mjs reads the source line: it clears the claims the fact sheet states.
+  return { ...doc, lastmod: "2026-11-30", source: "Client fact sheet, 30 Nov 2026 (what SolarLink sells); the comparison text is general" };
 });
 
 /*

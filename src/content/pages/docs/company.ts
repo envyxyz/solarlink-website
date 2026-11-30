@@ -13,6 +13,7 @@ const LASTMOD = "2026-11-30";
 const SOURCE = "Client fact sheet, 30 Nov 2026; public facts name their own source in the text";
 const mk = (d: Parameters<typeof make>[0]): PageDoc => ({ ...make(d), lastmod: LASTMOD, source: SOURCE });
 const email = show(business.email);
+const entities = show(business.entities)?.join(", ");
 
 const outletLinks = outlets.map((o) => {
   const parts = [show(o.addressLines)?.join(", "), show(o.phones)?.join(", "), show(o.hours)].filter(Boolean);
@@ -41,6 +42,8 @@ export const companyDocs: PageDoc[] = [
         { label: "Team", value: "26 to 50 people." },
         { label: "Installed", value: "About 110 MW in total." },
         { label: "Awards", value: "FAKT Exhibition shields, 10 to 12 March 2023 and 27 to 29 February 2024. Growatt Platinum Partner 2026." },
+        { label: "Registration", value: `${entities}. Registered with ${show(business.registeredWith)}.` },
+        { label: "Contact", value: `${show(business.contactPerson)}, ${show(business.contactRole)}.` },
         { label: "Email", value: `${email}` },
       ] },
       { type: "prose", heading: "System sizes", paragraphs: [
