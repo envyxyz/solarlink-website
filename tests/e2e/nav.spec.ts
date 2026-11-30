@@ -5,17 +5,23 @@ test("desktop nav: links reachable by Tab, Enter follows a link", async ({ page 
   await page.goto("/", { waitUntil: "networkidle" });
   const n = await page.locator("header nav ul.lg\\:flex a").count();
   expect(n).toBeGreaterThanOrEqual(5);
-  const seen = new Set<string>();
+  // Links are told apart by position, not href: "All services" and "All outlets" repeat their parent's href.
+  const seen: number[] = [];
   let last: string | null = null;
-  for (let i = 0; i < 15 && seen.size < n; i++) {
+  // Room for the skip link and the logo before the first nav link.
+  for (let i = 0; i < n + 3 && seen.length < n; i++) {
     await page.keyboard.press("Tab");
-    last = await page.evaluate(() => {
-      const a = document.activeElement as HTMLAnchorElement | null;
-      return a?.closest("ul.lg\\:flex") ? a.getAttribute("href") : null;
+    const at = await page.evaluate(() => {
+      const links = [...document.querySelectorAll("header nav ul.lg\\:flex a")];
+      const index = links.indexOf(document.activeElement as Element);
+      return index < 0 ? null : { index, href: links[index].getAttribute("href") };
     });
-    if (last) seen.add(last);
+    if (at) {
+      seen.push(at.index);
+      last = at.href;
+    }
   }
-  expect(seen.size).toBe(n);
+  expect(seen).toEqual(Array.from({ length: n }, (_, i) => i));
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`${last}$`));
 });
@@ -53,11 +59,22 @@ for (const size of sizes) {
     await expect(header).toHaveAttribute("data-hidden", "");
     await expect(header).toHaveCSS("opacity", "0");
     await expect(header).toHaveCSS("pointer-events", "none");
-    const box = await page.locator("footer").evaluate((f) => {
+    // The page's footer, not the <footer> inside each testimonial quote.
+    const box = await page.getByRole("contentinfo").evaluate((f) => {
       const r = f.getBoundingClientRect();
-      return { h: r.height, scrollW: f.scrollWidth - f.clientWidth, wm: f.querySelector(".wordmark")!.getBoundingClientRect().bottom - r.top };
+      return {
+        h: r.height,
+        scrollW: f.scrollWidth - f.clientWidth,
+        // Element boxes, not scrollHeight: that also counts the giant glyphs' empty descender space.
+        lowest: Math.max(...[...f.querySelectorAll("*")].map((el) => el.getBoundingClientRect().bottom - r.top)),
+        wm: f.querySelector(".wordmark")!.getBoundingClientRect().bottom - r.top,
+      };
     });
     expect(box.h).toBeLessThanOrEqual(size.height + 1);
+    // It fits: nothing is clipped by the band, and the wordmark ends inside it.
+    expect(box.scrollW).toBeLessThanOrEqual(0);
+    expect(box.lowest).toBeLessThanOrEqual(box.h + 1);
+    expect(box.wm).toBeLessThanOrEqual(box.h + 1);
     await page.evaluate(() => window.scrollBy(0, -200));
     await expect(header).not.toHaveAttribute("data-hidden", "");
     await expect(header).toHaveCSS("opacity", "1");

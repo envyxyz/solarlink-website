@@ -6,6 +6,7 @@ import { WhatsAppGlyph } from "@/components/ui/WhatsAppGlyph";
 import { outlets } from "@/content";
 import { calculatorContent } from "@/content/calculator";
 import type { CalcResult, CalcState } from "@/lib/calc/types";
+import { cn } from "@/lib/cn";
 import { show } from "@/lib/facts";
 import { fill, formatNumber } from "@/lib/sizing";
 import { fmt } from "@/lib/tools/common";
@@ -46,19 +47,21 @@ export function buildSummary(state: CalcState, result: CalcResult): string {
 
 /**
  * "Get summary on WhatsApp": wa.me for the city's mapped outlet, or the quote page when that number is not shown.
- * Under 64rem it sticks to the bottom of the window while the options are on screen (the dock position) and lets go at the end of them.
+ * Under 64rem, By bill, it sticks to the bottom of the window while the options are on screen (the dock position) and lets go at the end of them.
  */
 export function SummaryButton() {
   const { state, result } = useCalc();
   const slug = (cities.find((c) => c.id === state.city) ?? cities[0]).outlet;
   const numbers = outlets.map((o) => ({ slug: o.slug, city: o.city, whatsapp: show(o.whatsapp) }));
   const link = handoff(numbers, slug, buildSummary(state, result), sizingConfig().quoteHref);
+  // The appliance list is rows of small controls: a floating button would cover them.
+  const dock = state.mode === "bill";
   return (
-    <div className="mt-6 max-lg:sticky max-lg:bottom-4 max-lg:z-30">
+    <div className={cn("mt-6", dock && "max-lg:sticky max-lg:bottom-4 max-lg:z-30")}>
       <Button
         href={link.href}
         size="lg"
-        className="w-full max-lg:shadow-float"
+        className={cn("w-full", dock && "max-lg:shadow-float")}
         ev={link.whatsapp ? ["whatsapp_click", { outlet: numbers.find((o) => o.slug === slug)?.city ?? "", place: "calculator" }] : undefined}
       >
         {link.whatsapp && <WhatsAppGlyph size={24} />}
