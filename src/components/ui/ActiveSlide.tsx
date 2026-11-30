@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 
 /**
- * Marks the slide snapped at the row's start edge with data-active (CSS grows its caption and shows its link).
+ * Marks the slide snapped at the row's start edge with data-active. CSS uses it on touch only (no hover there):
+ * that slide's caption grows and shows its link.
  * At the end of the row the last slide can never reach the start edge, so it takes over there.
  */
 export function ActiveSlide({ rowId }: { rowId: string }) {

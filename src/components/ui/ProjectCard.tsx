@@ -9,7 +9,7 @@ import { CardImage } from "./Card";
  * Image-led tile. The photo fills the card; one glass caption sits on its lower edge with the place and city on the left
  * and the system size as the figure on the right. The whole card is the link (stretched). Cards sit in a scroll row:
  * a plain card is 4:5 on phones and 4:3 from 48rem; `featured` fills the row's height (it is wider) with a larger figure.
- * `inRow`: every card gets the featured caption, but its link row only opens on the active slide (ActiveSlide, `slide-more`).
+ * `inRow`: every card gets the featured caption, but its link row only opens on hover or focus within (touch: the active slide, ActiveSlide) via `slide-more`.
  */
 export function ProjectCard({ project, featured, inRow }: { project: ProjectItem; featured?: boolean; inRow?: boolean }) {
   return (

@@ -8,7 +8,7 @@ import { hasUnconfirmed, shownList } from "@/lib/facts";
 
 /**
  * Heading and link on one row, then one horizontal scroll-snap row of equal-height cards that runs to the window edges
- * (about 1.15 cards on phones, 2.5 from 64rem). The slide snapped at the start edge is active: its caption grows and shows the link. Unconfirmed projects leave the section out of a production build.
+ * (about 1.15 cards on phones, 2.5 from 64rem). A card's caption grows and shows the link on hover or focus (touch: the slide snapped at the start edge). Unconfirmed projects leave the section out of a production build.
  */
 export function Projects() {
   const items = shownList(projects.items);
