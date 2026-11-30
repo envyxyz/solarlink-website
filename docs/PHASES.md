@@ -366,3 +366,14 @@ Details and before/after table in `docs/qa/2026-11-23-perf.md`. Inner pages went
 - `tsconfig.json` excludes `tests`.
 
 Open: home TBT and LCP at the budget edge; font subset; confirm the 0.5 s hydration delay with Ameer; re-run on Cloudflare.
+
+## 30 Nov 2026: store links to store.solarlink.com.pk
+
+Decision (Ameer): the online store is a separate Shopify store at `https://store.solarlink.com.pk`. The website takes no orders; it shows product categories and sends shoppers there.
+
+- `storeUrl` fact in `src/content.ts` (the plain value sits in `content/nav.ts`, so the nav does not import the facts module).
+- "Shop" link in the nav (and phone menu) and in the footer; opens in a new tab (`src/lib/external.ts`, shared with `Button`).
+- Homepage shop CTA goes to the store ("Shop online"). Each `ShopBlock` links to `/collections/<category slug>`.
+- Sample products stay hidden in production. Both shop sections now still render there, with headings and store links only.
+
+Open: confirm the Shopify store is live and has the collections `panels`, `inverters`, `batteries` (and `ups`) before launch; check the nav with six links and both shop sections in a preview of the production build.

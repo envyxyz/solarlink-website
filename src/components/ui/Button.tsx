@@ -6,6 +6,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { ui } from "@/content/ui";
 import { track, type Ev } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
+import { external } from "@/lib/external";
 import { icon } from "./icons";
 
 export type ButtonVariant = "primary" | "dark" | "quiet" | "text";
@@ -44,9 +45,6 @@ export type ButtonProps = Native & {
 
 /** Primary buttons pull up to 4px toward a mouse pointer (translate only; CSS eases it back). */
 const MAGNET_PX = 4;
-
-/** http(s) links leave the site: new tab, no opener. tel: and mailto: stay as they are. */
-const external = (href: string) => (/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 function magnetProps(enabled: boolean) {
   if (!enabled) return {};

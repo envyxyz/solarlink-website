@@ -50,7 +50,7 @@ export type Outlet = {
   path: string;
 };
 
-const hours = () => web("Mon to Sat 9:00 AM to 6:00 PM, Sunday closed", `${WEB}. Same for every outlet? Ask the client`);
+const hours = () => ok("Mon to Sat 9:00 AM to 6:00 PM, Sunday closed", "Ameer, 30 Nov 2026: live site and Google listing, all outlets");
 const noGeo = (): Fact<{ lat: number; lng: number } | null> => ({ value: null, confirmed: false, source: "Map pins: ask the client" });
 const noMap = (): Fact<string | null> => ({ value: null, confirmed: false, source: "Map link: ask the client" });
 
@@ -67,7 +67,7 @@ export const outlets: Outlet[] = [
     area: ok("The Mall", "Client, on WhatsApp, 16 Nov 2026 (Munawar Center, The Mall)"),
     postcode: ok("54000", "Client, on WhatsApp, 30 Nov 2026 (Google listing shared by client)"),
     phones: ok(["042-37117713", "042-37117714"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),
-    whatsapp: web("0321-8425777"),
+    whatsapp: ok("0321-8425777", "Ameer, 30 Nov 2026: live site wa.me links, client outlet list on WhatsApp"),
     hours: hours(),
     geo: { value: { lat: 31.5651, lng: 74.3578 }, confirmed: false, source: "Old site schema, unverified" },
     mapUrl: noMap(),
@@ -82,7 +82,7 @@ export const outlets: Outlet[] = [
     area: ok("I-14", "Client, on WhatsApp, 16 Nov 2026 (Sector I-14/3)"),
     postcode: web("44000"),
     phones: ok(["051-5204555", "0339-3555000"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),
-    whatsapp: web("0339-3555000"),
+    whatsapp: ok("0339-3555000", "Ameer, 30 Nov 2026: live site wa.me links, client outlet list on WhatsApp"),
     hours: hours(),
     geo: noGeo(),
     mapUrl: noMap(),
@@ -97,13 +97,15 @@ export const outlets: Outlet[] = [
     area: ok("Company Bagh", "Client, on WhatsApp, 16 Nov 2026 (near Company Bagh)"),
     postcode: web("40100"),
     phones: ok(["048-3720111", "0313-7084973"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),
-    whatsapp: web("0313-7084973"),
+    whatsapp: ok("0313-7084973", "Ameer, 30 Nov 2026: live site wa.me links, client outlet list on WhatsApp"),
     hours: hours(),
     geo: noGeo(),
     mapUrl: noMap(),
     path: "/outlets/sargodha/",
   },
 ];
+
+export const storeUrl = ok(STORE_URL, "Ameer, 30 Nov 2026: Shopify store on the store subdomain");
 
 export const business = {
   name: ok("SolarLink", "Business Profile, Identity: name confirmed, keep"),
@@ -253,7 +255,7 @@ export { outletsSection } from "./content/home/outlets.ts";
 export { faqSection, type FaqItem } from "./content/home/faq.ts";
 export { closing } from "./content/home/closing.ts";
 import { ui, awaiting, priceMode } from "./content/ui.ts";
-import { nav, footer } from "./content/nav.ts";
+import { nav, footer, STORE_URL } from "./content/nav.ts";
 import { hero, belt } from "./content/home.ts";
 import { about } from "./content/home/about.ts";
 import { servicesSection } from "./content/home/services.ts";
@@ -265,5 +267,5 @@ import { outletsSection } from "./content/home/outlets.ts";
 import { faqSection } from "./content/home/faq.ts";
 import { closing } from "./content/home/closing.ts";
 
-export const content = { business, outlets, services, brands, reviewSummary, googleReviewsUrl, sizing, aboutStats, nav, footer, hero, belt, about, servicesSection, link, shopSection, projectsSection, reviewsSection, outletsSection, faqSection, closing, seo, ogImage, logo, ui, awaiting, priceMode };
+export const content = { storeUrl, business, outlets, services, brands, reviewSummary, googleReviewsUrl, sizing, aboutStats, nav, footer, hero, belt, about, servicesSection, link, shopSection, projectsSection, reviewsSection, outletsSection, faqSection, closing, seo, ogImage, logo, ui, awaiting, priceMode };
 export default content;

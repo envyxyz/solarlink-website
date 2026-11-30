@@ -3,10 +3,14 @@
   without pulling the facts module into the browser bundle. Re-exported from src/content.ts.
   Links are the final URLs from docs/PRD.md section 4.
 */
+/** The Shopify store. The website takes no orders; shop links go here. The fact is `storeUrl` in src/content.ts. */
+export const STORE_URL = "https://store.solarlink.com.pk";
+
 export const nav = {
   main: [
     { label: "Services", href: "/services/" },
     { label: "Products", href: "/products/" },
+    { label: "Shop", href: STORE_URL },
     { label: "Projects", href: "/projects/" },
     { label: "Outlets", href: "/outlets/" },
     { label: "Resources", href: "/resources/" },
@@ -23,7 +27,7 @@ export const nav = {
   menu: { open: "Open menu", close: "Close menu", title: "Menu" },
 };
 
-/** Footer: columns and legal line follow docs/COPY-HOME.md section 12. Every href is a path in src/routes.ts. */
+/** Footer: columns and legal line follow docs/COPY-HOME.md section 12. Every href is a path in src/routes.ts, except the store. */
 export const footer = {
   outletsTitle: "Outlets",
   headOffice: "Head office",
@@ -38,6 +42,7 @@ export const footer = {
         { label: "Batteries", href: "/products/batteries/" },
         { label: "Accessories", href: "/products/accessories/" },
         { label: "All products", href: "/products/" },
+        { label: "Shop", href: STORE_URL },
       ],
     },
     {

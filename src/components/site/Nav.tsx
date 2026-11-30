@@ -3,15 +3,16 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { images } from "@/content/images";
 import { nav } from "@/content/nav";
+import { external } from "@/lib/external";
 import { MenuButton } from "./NavMenu";
 import { NavShrink } from "./NavShrink";
 
 const PANEL_ID = "nav-panel";
 const panelLink = "focus-ring flex min-h-control items-center rounded-tile px-4 text-control hover:bg-sunken";
-const link = "focus-ring dur-fast inline-flex min-h-control items-center rounded-pill px-4 text-control transition-colors hover:bg-sunken";
+const link = "focus-ring dur-fast inline-flex min-h-control items-center rounded-pill px-2 text-control transition-colors xl:px-4 hover:bg-sunken";
 
 /**
- * Floating glass pill: wordmark, five links, one primary button. After 80px of scroll it springs narrower into an island and the wordmark becomes the S emblem.
+ * Floating glass pill: wordmark, six links, one primary button. After 80px of scroll it springs narrower into an island and the wordmark becomes the S emblem.
  * Under 64rem the links live in a panel the pill grows into (disclosure, not a modal). Server component; MenuButton and NavShrink are the client leaves.
  */
 export function Nav() {
@@ -39,10 +40,10 @@ export function Nav() {
             </picture>
           </Link>
         </div>
-        <ul className="hidden gap-1 lg:flex">
+        <ul className="hidden lg:flex xl:gap-1">
           {nav.main.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className={link}>
+              <Link href={l.href} {...external(l.href)} className={link}>
                 {l.label}
               </Link>
             </li>
@@ -65,7 +66,7 @@ export function Nav() {
                       {nav.quote.label}
                     </Button>
                   )}
-                  <Link href={l.href} className={`${panelLink} min-w-0 flex-1`}>
+                  <Link href={l.href} {...external(l.href)} className={`${panelLink} min-w-0 flex-1`}>
                     {l.label}
                   </Link>
                 </li>

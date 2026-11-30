@@ -5,6 +5,8 @@
   Images and alt text sit on the category (not on the flagged product), so the content check does not read
   them as unconfirmed claims. The UPS category has no render yet.
 */
+import { STORE_URL } from "../nav.ts";
+
 const SAMPLE = "Sample item from docs/COPY-HOME.md. Replace with real stock before launch";
 
 export type Product = {
@@ -25,6 +27,8 @@ export type Product = {
 export type ShopCategory = {
   slug: string;
   label: string;
+  /** The link to this category's collection in the online store. */
+  storeLabel: string;
   /** Compact label for phones, so the four-way switch fits. */
   short: string;
   alt: string;
@@ -38,6 +42,7 @@ const sample = (slug: string, name: string, spec: string): Product => ({ slug, n
 const categories: ShopCategory[] = [
   {
     slug: "panels",
+    storeLabel: "Shop solar panels online",
     label: "Solar panels",
     short: "Panels",
     alt: "A solar panel, front view",
@@ -51,6 +56,7 @@ const categories: ShopCategory[] = [
   },
   {
     slug: "inverters",
+    storeLabel: "Shop inverters online",
     label: "Inverters",
     short: "Inverters",
     alt: "A solar inverter on a wall",
@@ -64,6 +70,7 @@ const categories: ShopCategory[] = [
   },
   {
     slug: "batteries",
+    storeLabel: "Shop batteries online",
     label: "Batteries",
     short: "Batteries",
     alt: "A lithium battery unit",
@@ -77,6 +84,7 @@ const categories: ShopCategory[] = [
   },
   {
     slug: "ups",
+    storeLabel: "Shop UPS and backup online",
     label: "UPS and backup",
     short: "UPS",
     alt: "A home UPS unit",
@@ -101,7 +109,9 @@ export const shopSection = {
   perWatt: "per W",
   prev: "Previous products",
   next: "Next products",
-  all: "See all products",
-  allHref: "/products/",
+  all: "Shop online",
+  allHref: STORE_URL,
+  /** A category's collection page is this plus its slug. */
+  collectionBase: `${STORE_URL}/collections/`,
   categories,
 };

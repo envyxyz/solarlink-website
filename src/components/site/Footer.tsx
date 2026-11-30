@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { business, footer, outlets } from "@/content";
+import { external } from "@/lib/external";
 import { show } from "@/lib/facts";
 import { telHref } from "@/lib/links";
 import { fill } from "@/lib/sizing";
@@ -61,7 +62,7 @@ export function Footer() {
                 <ul className="mt-4 flex flex-col gap-1 text-small text-night-ink-2">
                   {col.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className={`${linkClass} inline-flex min-h-control items-center`}>
+                      <Link href={l.href} {...external(l.href)} className={`${linkClass} inline-flex min-h-control items-center`}>
                         {l.label}
                       </Link>
                     </li>
