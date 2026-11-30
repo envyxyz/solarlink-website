@@ -11,7 +11,7 @@ export function BrandBelt() {
   if (!list.length) return null;
   return (
     <section aria-label={belt.aria} className="page-width mb-section mt-10 lg:mt-16">
-      <Marquee variant="logo" pause={belt.pause} className="py-4">
+      <Marquee variant="logo" className="py-4">
         {list.map((b) => (
           <span
             key={b.name}

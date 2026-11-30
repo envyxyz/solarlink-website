@@ -1,4 +1,4 @@
-import { belt, brands } from "@/content";
+import { brands } from "@/content";
 import type { PageBlock } from "@/content/pages";
 import { Marquee } from "@/components/ui/Marquee";
 import { shownList } from "@/lib/facts";
@@ -12,7 +12,7 @@ export function BrandsBlock({ block }: { block: Extract<PageBlock, { type: "bran
       <h2 data-reveal="" className="text-h3">
         {block.heading}
       </h2>
-      <Marquee variant="logo" pause={belt.pause} className="py-4">
+      <Marquee variant="logo" className="py-4">
         {list.map((b) => (
           <span
             key={b.name}

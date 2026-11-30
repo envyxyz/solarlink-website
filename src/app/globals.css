@@ -171,6 +171,8 @@
 @utility marquee {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  cursor: pointer;
+  user-select: none;
   &:hover .marquee-track, &:focus-within .marquee-track, &[data-paused] .marquee-track { animation-play-state: paused; }
   /* Reduced motion: the belt is static, so it scrolls by hand and the second copy goes away. */
   @media (prefers-reduced-motion: reduce) {
