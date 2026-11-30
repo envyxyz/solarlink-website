@@ -260,6 +260,7 @@
   --spacing-control-lg: var(--control-lg);
 
   --breakpoint-2xl: 90rem;
+  --breakpoint-3xl: 112rem; /* 1792px: side headings drop to two columns on wide screens */
 }
 
 /* Easing keeps its Tailwind name, so it lives in a static (always emitted) theme block. */

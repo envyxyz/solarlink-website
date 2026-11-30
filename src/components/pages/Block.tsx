@@ -36,11 +36,11 @@ function Pic({ image, className }: { image: PageImage; className: string }) {
   );
 }
 
-function Body({ block, featured }: { block: PageBlock; featured?: boolean }) {
+function Body({ block, featured, side }: { block: PageBlock; featured?: boolean; side?: boolean }) {
   switch (block.type) {
     case "prose":
       return (
-        <div className="flex max-w-prose flex-col gap-4 text-body">
+        <div className={cn("flex flex-col gap-4 text-body", !side && "max-w-prose")}>
           {block.paragraphs.map((p, i) => (
             <p key={p} className={cn(i === 0 && "text-lead")}>
               {p}
@@ -142,7 +142,7 @@ function Body({ block, featured }: { block: PageBlock; featured?: boolean }) {
 
 /**
  * One block: its section, h2 and ground. `wide` is the full-page-width layout (prose, facts and faq put the heading in
- * columns 1-4 and the body in 5-12 from 64rem); otherwise the block sits in a reading column. Shop, projects, brands and
+ * columns 1-3 and the body in 4-12 from 64rem, 1-2 and 3-12 from 112rem; side prose runs the full body width); otherwise the block sits in a reading column. Shop, projects, brands and
  * feature draw their own heading and stage, so they are rendered bare.
  */
 export function Block({ block, ground, wide, featured }: { block: PageBlock; ground: Ground; wide: boolean; featured?: boolean }) {
@@ -176,11 +176,11 @@ export function Block({ block, ground, wide, featured }: { block: PageBlock; gro
   const heading = block.heading;
   const side = wide && (block.type === "prose" || block.type === "facts" || block.type === "faq");
   const h = heading && <h2 className={cn("max-w-heading", wide && !side ? "mb-8 text-h2 lg:mb-12" : "text-h3", !wide && "mb-6")}>{heading}</h2>;
-  const body = <Body block={block} featured={featured} />;
+  const body = <Body block={block} featured={featured} side={side} />;
   const inner = side ? (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-      <div className="lg:col-span-4">{h}</div>
-      <div className="lg:col-span-8 lg:col-start-5">{body}</div>
+      <div className="lg:col-span-3 3xl:col-span-2">{h}</div>
+      <div className="lg:col-span-9 lg:col-start-4 3xl:col-span-10 3xl:col-start-3">{body}</div>
     </div>
   ) : (
     <>

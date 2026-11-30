@@ -264,6 +264,7 @@ New tokens in `src/styles/tokens.css`:
 | `--panel-frame`, `--panel-cell`, `--panel-edge`, `--panel-line` | see file | roof panel frame, cells, front edge, cell lines (canvas) |
 | `--panel-sheen`, `--panel-sheen-fade` | see file | one sweep of light across the whole array |
 | `--panel-contact`, `--panel-contact-blur`, `--panel-contact-x`, `--panel-contact-y` | see file | contact shadow under the array |
+| `--breakpoint-3xl` | `112rem` | wide screens: inner-page side headings take 2 of 12 columns so the text column starts near a fifth of the page (30 Nov 2026) |
 | `--backdrop-blur`, `--backdrop-zoom` | `6px`, `1.15` | text cards with a backdrop photo (30 Nov 2026): blurred, zoomed, with a `--tone-surface` vignette (`card-backdrop`) so the text stays readable |
 
 Removed: `--panel-base`, `--panel-shadow`, the `panel-face` utility, the Lenis dependency, `MenuSheet`, `SmoothScroll`, `--scroll-reach`.
