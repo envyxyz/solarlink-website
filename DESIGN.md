@@ -153,7 +153,7 @@ Grammar:
 | `Stage` | rounded inset panel; variants `image`, `night`, `sunken`; holds any section |
 | `Card` | `--surface`, `--r-card`, 8px image padding so the tile radius is concentric |
 | `ProductCard` | image tile on `--sunken`, brand, model, one spec line, price or "Ask for today's rate", pill action + round WhatsApp button. Store-ready: accepts stock, warranty, price per watt |
-| `ProjectCard` | image with bottom caption on glass, city and system size chips. On the homepage the cards sit in one scroll-snap row (`snap-row`), equal height, the featured first card wider from 64rem |
+| `ProjectCard` | image with bottom caption on glass, city and system size chips. On the homepage the cards sit in one scroll-snap row (`snap-row`), equal width and height; the slide snapped at the start edge is active (`ActiveSlide`, a client leaf): its caption grows and shows "See the project" (`slide-more`). The inner-page grid keeps the featured first card |
 | `StatBlock` | `figure` number + one-line label; source is required in content |
 | `SectionHeading` | h2 left, lead or text link right; spans its container, a link sits at the right edge on the title's last baseline; `above` holds a status chip only |
 | `Marquee` | generic belt with faded edges and a pause and play button; logo variant at full opacity in `--ink-2` (4.5:1 or better), hovered logo in `--ink` at scale 1.1 with spring.bubbly, belt stops while hovered |
@@ -311,3 +311,6 @@ No token changed. Components in `src/components/tools/`, used only by the `tool`
 | `SolarTool` | `SegmentedControl` Rs or units, the home `Slider`, shared sizing constants from `sizingConfig()`; a quiet button takes the load calculator total as units a month |
 
 Values persist in `localStorage` (`solarlink.tools.v1`, `useToolState`) and are shared between tools. The dock steps aside while a tool is on screen (`data-dock-hide`), so lime stays one per view. Maths in `src/lib/tools/*.ts`, checked by `scripts/tools-check.mjs`.
+
+Added 30 Nov 2026 (owner request):
+- Project scroll row: the active card's caption height animates (`grid-template-rows` 0fr to 1fr, `--dur-snappy`), then its link fades in after that delay; leaving, the link fades first and the row closes after it. Exception to "only transform and opacity" for `slide-more` only. Reduced motion: no transition. The featured wider first card in the homepage row is gone, so widths never change while snapping.
