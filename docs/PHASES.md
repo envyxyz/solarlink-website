@@ -443,3 +443,9 @@ Files: `src/content/pages/docs/company.ts`, `src/content/home/about.ts`, `src/co
 - Homepage about section and stats: READY.
 
 Still says head office, pending the client's answer on Lahore: the Lahore outlet `role` and `business.descriptions.long` in `src/content.ts` (outside this job).
+
+## 30 Nov 2026: nav dropdowns and footer outlet rows
+
+- Nav order is Shop, Services, Projects, Resources, Outlets. Services (five service pages and All services) and Outlets (Lahore, Islamabad, Sargodha and All outlets) are dropdowns like Resources; children live in `src/content/nav.ts` as plain strings.
+- Footer outlets: three columns aligned by subgrid over five rows (city, "Company outlet", one-line `footerAddress`, one 03 mobile number, hours). Never "Head office" there. Lahore's address is about 415 px wide at 15 px, so it wraps below roughly 1440 px (column about 373 px at 1280); the rows stay aligned either way.
+- Not run: build, screenshots. Next: Ameer to check nav and footer at 1280 and 390.

@@ -27,28 +27,26 @@ export function Footer() {
       <div className="page-width @container">
         <div>
           <h2 className="mb-6 text-title">{footer.outletsTitle}</h2>
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className="grid gap-10 md:grid-cols-3 md:gap-x-10 md:gap-y-2">
             {outlets.map((o) => {
-              const address = show(o.addressLines);
-              const phones = show(o.phones);
+              const address = show(o.footerAddress);
+              const mobile = show(o.phones)?.find((p) => p.startsWith("03"));
               const hours = show(o.hours);
               return (
-                <div key={o.slug} className="flex flex-col gap-2">
+                <div key={o.slug} className="flex flex-col gap-2 md:row-span-5 md:grid md:grid-rows-subgrid">
                   <Link href={o.path} className={`${linkClass} hit-area self-start text-h3`}>
                     {o.city}
                   </Link>
-                  {o.role === "head-office" && <p className="text-caption text-night-ink-2">{footer.headOffice}</p>}
-                  {address && <p className="text-small text-night-ink-2">{address.slice(0, -1).join(", ")}</p>}
-                  {phones && (
-                    <p className="flex flex-col gap-1 text-small">
-                      {phones.map((p) => (
-                        <CallLink key={p} href={telHref(p)} outlet={o.slug} place="footer" className={`${numberClass} hit-area self-start`}>
-                          {p}
-                        </CallLink>
-                      ))}
-                    </p>
-                  )}
-                  {hours && <p className="text-small text-night-ink-2">{hours}</p>}
+                  <p className="text-caption text-night-ink-2">{footer.outletRole}</p>
+                  <p className="text-small text-night-ink-2">{address}</p>
+                  <p className="text-small">
+                    {mobile && (
+                      <CallLink href={telHref(mobile)} outlet={o.slug} place="footer" className={`${numberClass} hit-area`}>
+                        {mobile}
+                      </CallLink>
+                    )}
+                  </p>
+                  <p className="text-small text-night-ink-2">{hours}</p>
                 </div>
               );
             })}

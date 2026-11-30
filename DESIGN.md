@@ -154,7 +154,7 @@ Grammar:
 | `Card` | `--surface`, `--r-card`, 8px image padding so the tile radius is concentric |
 | `CategoryCard` (in `home/ShopPreview`) | image tile on `--sunken`, category name, one line, dark pill linking to the online-store collection. No products, prices or stock: products are sold on the separate store |
 | `Services` row | homepage service cards in one `snap-row snap-row-inset` scroll row with faded edges, narrower `row-slide-narrow` slides (about 2.8 visible from 64rem) |
-| Nav `Resources` dropdown | desktop: `nav-drop`, a solid surface panel under the link, opens on hover and focus within (Tab walks in); phones: the children sit indented under Resources in the sheet. Products left the nav on 30 Nov (footer keeps it) |
+| Nav dropdowns (`Services`, `Resources`, `Outlets`) | order Shop, Services, Projects, Resources, Outlets; Services ends with "All services", Outlets lists the three cities then "All outlets". Desktop: `nav-drop`, a solid surface panel under the link, opens on hover and focus within (Tab walks in); phones: the children sit indented under their parent in the sheet. Products left the nav on 30 Nov (footer keeps it) |
 | `CallLink` | server-rendered `tel:` link with a tiny client leaf that sends `call_click` (outlet slug and place, no number or personal data). Outlet cards and footer |
 | `ProjectCard` | image with bottom caption on glass, city and system size chips. On the homepage the cards sit in one scroll-snap row (`snap-row`), equal width and height; the slide snapped at the start edge is active (`ActiveSlide`, a client leaf): its caption grows and shows "See the project" (`slide-more`). The inner-page grid keeps the featured first card |
 | `StatBlock` | `figure` number + one-line label; source is required in content |
@@ -167,7 +167,7 @@ Grammar:
 | `Accordion` | FAQ; plus rotates to a cross, height animates with spring.soft |
 | `LinkDiagram` | SVG line diagram of sun, panel, inverter, home, battery, grid |
 | `Nav` | floating glass pill (radius `--r-nav`): wordmark, five links, quote button. After 80px of scroll it springs narrower into an island and the wordmark becomes the S emblem. Under 64rem the three-line button (`NavMenu`) turns into an X and the pill itself grows downward into a panel with the links, which arrive one by one; closing fades the links, then the panel shrinks back. A disclosure, not a modal. Under 40rem the quote button lives in the panel, top right, not in the header. No badges |
-| `Footer` | full-bleed night band, square corners, flush with the page bottom; its content sits on the page width: outlets from content, link columns, giant faded SolarLink wordmark |
+| `Footer` | full-bleed night band, square corners, flush with the page bottom; its content sits on the page width: outlets from content as three columns aligned row by row with subgrid (city, "Company outlet", one-line address, one mobile number, hours; empty rows keep their space), link columns, giant faded SolarLink wordmark |
 | `WhatsAppButton` | routes to the nearest outlet's number from content; carries a prefilled message |
 | `Price` | one formatter: `Rs 45,000`, no decimals; `priceMode` switch `show`, `ask`, `hidden` in content |
 

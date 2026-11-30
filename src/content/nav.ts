@@ -10,10 +10,20 @@ export type NavLink = { label: string; href: string; children?: { label: string;
 
 export const nav = {
   main: [
-    { label: "Services", href: "/services/" },
     { label: "Shop", href: STORE_URL },
+    {
+      label: "Services",
+      href: "/services/",
+      children: [
+        { label: "Home solar", href: "/services/residential-solar/" },
+        { label: "Commercial solar", href: "/services/commercial-solar/" },
+        { label: "Industrial solar", href: "/services/industrial-solar/" },
+        { label: "Farm solar", href: "/services/agricultural-solar/" },
+        { label: "Net metering support", href: "/services/net-metering-support/" },
+        { label: "All services", href: "/services/" },
+      ],
+    },
     { label: "Projects", href: "/projects/" },
-    { label: "Outlets", href: "/outlets/" },
     {
       label: "Resources",
       href: "/resources/",
@@ -24,6 +34,17 @@ export const nav = {
         { label: "How solar works", href: "/how-solar-works/" },
         { label: "Blog", href: "/blog/" },
         { label: "FAQs", href: "/faqs/" },
+      ],
+    },
+    {
+      label: "Outlets",
+      href: "/outlets/",
+      // Cities and paths mirror `outlets` in src/content.ts; plain strings here so the client bundle stays free of facts.
+      children: [
+        { label: "Lahore", href: "/outlets/lahore/" },
+        { label: "Islamabad", href: "/outlets/islamabad/" },
+        { label: "Sargodha", href: "/outlets/sargodha/" },
+        { label: "All outlets", href: "/outlets/" },
       ],
     },
   ] as NavLink[],
@@ -42,6 +63,7 @@ export const nav = {
 export const footer = {
   outletsTitle: "Outlets",
   headOffice: "Head office",
+  outletRole: "Company outlet",
   hoursTitle: "Hours",
   callLabel: "Call",
   columns: [

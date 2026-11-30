@@ -40,6 +40,8 @@ export type Outlet = {
   role: "head-office" | "outlet";
   status: "live";
   addressLines: Fact<string[]>;
+  /** One-line address for the footer. */
+  footerAddress: Fact<string>;
   postcode: Fact<string>;
   phones: Fact<string[]>;
   whatsapp: Fact<string>;
@@ -67,6 +69,7 @@ export const outlets: Outlet[] = [
       ["Shop No. 05, Munawar Center", "Opp. State Bank Building, 30-The Mall Road", "Lahore"],
       "Client, on WhatsApp, 16 Nov 2026 (Munawar Center is the only Lahore shop)",
     ),
+    footerAddress: ok("Shop No. 05, Munawar Center, Opp. SBP Building, Mall Road", "Client, on WhatsApp, 16 Nov 2026 (Munawar Center is the only Lahore shop)"),
     area: ok("The Mall", "Client, on WhatsApp, 16 Nov 2026 (Munawar Center, The Mall)"),
     postcode: ok("54700", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
     phones: ok(["042-37117713", "042-37117714", "0321-8425777"], "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
@@ -82,6 +85,7 @@ export const outlets: Outlet[] = [
     role: "outlet",
     status: "live",
     addressLines: ok(["House No. 514, North Service Road", "Sector I-14/3", "Islamabad"], "Client, on WhatsApp, 16 Nov 2026"),
+    footerAddress: ok("House No. 514, North Service Road, Sector I-14/3", "Client, on WhatsApp, 16 Nov 2026"),
     area: ok("I-14", "Client, on WhatsApp, 16 Nov 2026 (Sector I-14/3)"),
     postcode: web("44000"),
     phones: ok(["051-5204555", "0339-3555000"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),
@@ -97,6 +101,7 @@ export const outlets: Outlet[] = [
     role: "outlet",
     status: "live",
     addressLines: ok(["Block No. 05, Aslahy Wali Gali", "Near Company Bagh", "Sargodha"], "Client, on WhatsApp, 16 Nov 2026"),
+    footerAddress: ok("Block No. 05, Aslahy Wali Gali, Near Company Bagh", "Client, on WhatsApp, 16 Nov 2026"),
     area: ok("Company Bagh", "Client, on WhatsApp, 16 Nov 2026 (near Company Bagh)"),
     postcode: web("40100"),
     phones: ok(["048-3720111", "0313-7084973"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),

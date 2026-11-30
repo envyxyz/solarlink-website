@@ -76,7 +76,7 @@ export function Nav() {
           <div className="min-h-0 overflow-hidden">
             <ul className="nav-panel-max overflow-y-auto px-2 pb-2">
               {[...nav.main.flatMap((l) => [l, ...(l.children ?? []).map((c) => ({ ...c, sub: true }))]), ...nav.sheetExtra].map((l, i) => (
-                <li key={l.href} className="nav-item flex items-center gap-2" style={{ "--i": i } as CSSProperties}>
+                <li key={l.href + l.label} className="nav-item flex items-center gap-2" style={{ "--i": i } as CSSProperties}>
                   {i === 0 && (
                     <Button href={nav.quote.href} className="order-2 sm:hidden">
                       {nav.quote.label}
