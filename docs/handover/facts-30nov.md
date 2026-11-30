@@ -5,7 +5,7 @@ Source: the top section of `../growth/Notes/Business Profile.md`. "Status" is th
 
 | Item | Status | Where (old value if stale) | Done |
 |---|---|---|---|
-| Legal entities (sole proprietor, SMC PVT LTD, PVT LTD; SECP and FBR) | missing | `business.legalName` is a placeholder | Add a confirmed registration fact; name all three on About and in schema. Trading name left open |
+| Legal entities (sole proprietor, SMC PVT LTD, PVT LTD; SECP and FBR) | missing | `business.legalName` is a placeholder | Add a confirmed registration fact; name all three on About. Not in schema until the trading name is known |
 | Established 2023, solar since 2018 | on site | `src/content.ts` (founded, aboutStats), `docs/company.ts`; 2023 not in schema | Add `established` fact and `foundingDate` |
 | Contact: Abdul Gaffar, MD, co-founder | missing | `business.contactPerson` is never shown | Add role fact; show on About and in schema |
 | Email | on site | `src/content.ts`, About, Contact, Organization schema | none |
