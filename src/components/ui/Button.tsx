@@ -33,6 +33,8 @@ export type ButtonProps = Native & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
+  /** 8px side padding instead of 20px, for a button that shares a narrow row. */
+  tight?: boolean;
   /** A path renders a link (next/link for internal, anchor for external). */
   href?: string;
   /** Round icon twin beside the pill (the product-card pair). */
@@ -67,6 +69,7 @@ export function Button({
   variant = "primary",
   size = "md",
   loading = false,
+  tight = false,
   href,
   twin,
   ev,
@@ -77,7 +80,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const inactive = disabled || loading;
-  const cls = cn(base, "press", sizes[size], variantClass[variant], variant !== "text" && "px-5", className);
+  const cls = cn(base, "press", sizes[size], variantClass[variant], variant !== "text" && (tight ? "px-2" : "px-5"), className);
   const inner = (
     <>
       <span className={cn("inline-flex items-center gap-2", loading && "invisible")}>

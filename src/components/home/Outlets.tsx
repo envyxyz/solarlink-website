@@ -30,9 +30,9 @@ export function Outlets() {
           const hours = show(o.hours);
           return (
             <li key={o.slug} data-reveal="" style={{ "--i": i + 1 } as CSSProperties} className="lg:row-span-5 lg:grid lg:grid-rows-subgrid">
-              <Card className="@container lg:row-span-5 lg:grid lg:grid-rows-subgrid">
+              <Card className="lg:row-span-5 lg:grid lg:grid-rows-subgrid">
                 <CardBody className="gap-3 p-5 lg:row-span-5 lg:grid lg:grid-rows-subgrid">
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <div className="flex flex-wrap content-start items-center gap-x-4 gap-y-2">
                     <h3 className="text-h3">{o.city}</h3>
                     <Chip>{o.role === "head-office" ? footer.headOffice : footer.cityOffice}</Chip>
                   </div>
@@ -49,19 +49,19 @@ export function Outlets() {
                     <div className="hidden lg:block" />
                   )}
                   {hours ? <p className="text-small text-tone-ink-2">{hours}</p> : <div className="hidden lg:block" />}
-                  <div className="grid grid-cols-1 content-end gap-2 pt-2 @xl:grid-cols-3">
+                  <div className="grid grid-cols-4 content-end gap-2 pt-2">
                     {address && (
-                      <Button variant="dark" href={mapsHref(address)} ev={["directions_click", { outlet: o.slug }]}>
+                      <Button variant="dark" tight className="col-span-4" href={mapsHref(address)} ev={["directions_click", { outlet: o.slug }]}>
                         {section.directions}
                       </Button>
                     )}
                     {phones && (
-                      <Button variant="quiet" href={telHref(phones[0])} ev={["call_click", { outlet: o.slug, place: "card" }]}>
+                      <Button variant="quiet" tight className="col-span-2" href={telHref(phones[0])} ev={["call_click", { outlet: o.slug, place: "card" }]}>
                         {section.call}
                       </Button>
                     )}
                     {whatsapp && (
-                      <Button variant="quiet" href={whatsapp} ev={["whatsapp_click", { outlet: o.slug, place: "card" }]}>
+                      <Button variant="quiet" tight className="col-span-2" href={whatsapp} ev={["whatsapp_click", { outlet: o.slug, place: "card" }]}>
                         <WhatsAppGlyph />
                         <span>
                           {section.message}
