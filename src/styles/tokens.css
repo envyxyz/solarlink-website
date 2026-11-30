@@ -122,10 +122,10 @@
   --calc-strip: 18rem; /* the calculator's sticky strip on phones, for scroll padding */
 
   /* shape */
-  --r-stage: clamp(1.5rem, 3vw, 2.5rem);
-  --r-card: 1.75rem;
-  --r-tile: 1.25rem;
-  --r-input: 1rem;
+  --r-stage: clamp(1rem, 2.2vw, 1.75rem);
+  --r-card: 1.25rem;
+  --r-tile: 0.75rem;
+  --r-input: 0.75rem;
   --r-pill: 999px;
   --r-nav: 1.875rem; /* half the 60px nav row: a pill at rest, the same corners on the open panel */
 
