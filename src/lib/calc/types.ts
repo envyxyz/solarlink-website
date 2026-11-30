@@ -117,6 +117,8 @@ export type CalculatorContent = {
     billLabel: string;
     billInputLabel: string;
     appliancesLabel: string;
+    /** The text button beside the appliances heading; aria.clearAppliances (which contains this word) is its name. */
+    clearAppliances: string;
     dayHoursLabel: string;
     nightHoursLabel: string;
     /** {label}, {name}: an hours field's accessible name. */
@@ -152,7 +154,7 @@ export type CalculatorContent = {
     noPicture: string;
   };
   /** Accessible names for non-text parts. */
-  aria: { stage: string; resultTiles: string; projectScroller: string; options: string; billSlider: string; applianceList: string; roomScene: string };
+  aria: { stage: string; resultTiles: string; projectScroller: string; options: string; billSlider: string; applianceList: string; clearAppliances: string; roomScene: string };
   cities: City[];
   defaultCity: CityId;
   projects: ProjectConfig[];

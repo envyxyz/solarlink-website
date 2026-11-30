@@ -305,6 +305,54 @@ for (const width of WIDTHS) {
       await expect(labelled(page, c.aria.applianceList)).toContainText(ac.name);
     });
 
+    test("by appliances: Clear zeroes every row and the result, stays after a mode switch and reload", async ({ page }) => {
+      await open(page);
+      await choice(page, modeName("appliances")).click();
+      const acId = roomAc("home");
+      await addOneButton(page, acId).click();
+      await addOneButton(page, acId).click();
+
+      const clear = page.getByRole("button", { name: c.aria.clearAppliances, exact: true });
+      await expect(clear).toHaveText(c.copy.clearAppliances);
+      await expect(page.getByRole("heading", { name: c.copy.appliancesLabel, exact: true }).getByRole("button")).toHaveCount(0);
+      // The target is 44px (the hit area is a pseudo-element, so probe above and below the text) and the heading fits beside it.
+      const box = await boxOf(clear);
+      expect(box.width).toBeGreaterThanOrEqual(MIN_TARGET);
+      const hit = await clear.evaluate((el, half) => {
+        el.scrollIntoView({ block: "center" });
+        const r = el.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const y = r.top + r.height / 2;
+        return [y - half, y + half].every((at) => document.elementFromPoint(x, at) === el);
+      }, MIN_TARGET / 2 - 1);
+      expect(hit).toBe(true);
+      await clear.click();
+
+      const list = labelled(page, c.aria.applianceList);
+      const expectCleared = async () => {
+        await expect(list.locator('[data-qty="0"]')).toHaveCount(c.appliances.length);
+        expect(await list.getByRole("spinbutton").evaluateAll((els) => els.filter((el) => (el as HTMLInputElement).value !== "0").length)).toBe(0);
+        const href = (await summaryLink(page).getAttribute("href")) ?? "";
+        expect(new URL(href, page.url()).searchParams.get("text") ?? "").toContain(c.whatsapp.noAppliances);
+        await expect(quantityBadge(page, 2)).toHaveCount(0);
+        const tiles = labelled(page, c.aria.resultTiles);
+        if (width >= 1024) {
+          await expect(tiles).toContainText(fill(c.copy.tileUnits.panelMany, { n: 0 }));
+          await expect(tiles.locator("p.tabular").first().locator(".sr-only")).toHaveText(/\D0$/);
+        }
+      };
+      await expectCleared();
+
+      await choice(page, modeName("bill")).click();
+      await choice(page, modeName("appliances")).click();
+      await expectCleared();
+      await page.reload({ waitUntil: "networkidle" });
+      await expectCleared();
+
+      await addOneButton(page, acId).click();
+      await expect(list.locator(`[data-id="${acId}"]`)).toHaveAttribute("data-qty", "1");
+    });
+
     test("system cards: both carry a battery line, and selecting changes neither height", async ({ page }) => {
       await open(page);
       const kwh = estimate({ ...defaultCalcState(), system: "hybrid" }, estimateConstants()).batteryKwh ?? 0;

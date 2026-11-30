@@ -8,7 +8,7 @@ import { estimateConstants } from "@/lib/calc/config";
 import { estimate } from "@/lib/calc/estimate";
 import type { CalcMode, CityId, ProjectType } from "@/lib/calc/types";
 import { cn } from "@/lib/cn";
-import { ApplianceList } from "./ApplianceList";
+import { ApplianceList, ClearAppliances } from "./ApplianceList";
 import { BillInput } from "./BillInput";
 import { useCalc } from "./CalcProvider";
 import { ProjectScroller } from "./ProjectScroller";
@@ -25,11 +25,14 @@ const modeOptions = (Object.keys(copy.modes) as CalcMode[]).map((m) => ({ value:
 const GAP = "mt-8 first:mt-0 lg:mt-12 lg:first:mt-0";
 const HEADING = "text-h3 text-tone-ink";
 
-/** One group of the column: a large heading and what it names. */
-function Group({ title, children }: { title: string; children: ReactNode }) {
+/** One group of the column: a large heading and what it names. An `action` sits at the right of the heading row, on its baseline. */
+function Group({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section className={cn("flex flex-col gap-4", GAP)}>
-      <h2 className={HEADING}>{title}</h2>
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className={cn(HEADING, "min-w-0")}>{title}</h2>
+        {action}
+      </div>
       {children}
     </section>
   );
@@ -69,7 +72,7 @@ export function OptionsPanel() {
           </div>
         </Group>
       ) : (
-        <Group title={copy.appliancesLabel}>
+        <Group title={copy.appliancesLabel} action={<ClearAppliances />}>
           <ApplianceList />
         </Group>
       )}
