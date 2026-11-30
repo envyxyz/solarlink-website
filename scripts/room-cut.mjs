@@ -7,12 +7,14 @@ import { parseArgs } from "node:util";
 import { toolsContent } from "../src/content/tools.ts";
 
 /** @typedef {import("../src/lib/calc/types.ts").Box} Box */
-/** @typedef {{ appliance: import("../src/lib/calc/types.ts").ApplianceId, box: Box }} Cut */
+/** @typedef {[number, number][]} Polygon */
+/** @typedef {{ appliance: import("../src/lib/calc/types.ts").ApplianceId, box: Box, solid?: Polygon[], cut?: Polygon[], extend?: { polygon: Polygon, from: number, slope: number } }} Cut */
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     out: { type: "string", default: "public/images/calculator" },
+    debug: { type: "string" }, // write a diff map here: red = differs outside all boxes, blue = inside
     name: { type: "string" },
     width: { type: "string", default: "1600" },
     threshold: { type: "string", default: "24" }, // 0 to 255, largest channel difference
@@ -71,11 +73,14 @@ for (let i = 0, p = 0; i < mask.length; i++, p += 3) {
   if (diff > threshold) mask[i] = 255;
 }
 
-const rects = cuts.map(({ appliance, box }) => {
+const rects = cuts.map(({ appliance, box, solid, cut, extend }) => {
   const x = Math.floor((box.left / 100) * W);
   const y = Math.floor((box.top / 100) * H);
   return {
     appliance,
+    solid,
+    cut,
+    extend,
     x,
     y,
     w: Math.min(W, Math.ceil(((box.left + box.width) / 100) * W)) - x,
@@ -94,13 +99,39 @@ for (let i = 0; i < mask.length; i++) {
   if (mask[i]) changed++;
 }
 const percentOutside = outside ? (changed / outside) * 100 : 0;
+if (values.debug) {
+  const dbg = Buffer.from(fullRgb);
+  for (let i = 0; i < mask.length; i++) {
+    if (!mask[i]) continue;
+    dbg.set(inside[i] ? [0, 160, 255] : [255, 0, 0], i * 3);
+  }
+  const frames = rects.map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="none" stroke="#000"/>`).join("");
+  await sharp(dbg, { raw: { width: W, height: H, channels: 3 } }).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${frames}</svg>`) }]).png().toFile(values.debug);
+}
 console.log(`outside all boxes: ${percentOutside.toFixed(3)}% of pixels differ (limit ${maxOutside}%)`);
 if (percentOutside > maxOutside) fail("renders misaligned (or a box is missing or too small): nothing written");
 
 // Feather: blur the hard mask, then double it so the object stays fully opaque and only its outer edge fades.
 const soft = sigma >= 0.3 ? await raw(sharp(mask, { raw: { width: W, height: H, channels: 1 } }).blur(sigma).extractChannel(0)) : mask;
 
-const pieces = rects.map((r) => {
+// Optional shapes, in pixels of the full render (mapped through the same cover resize as the picture).
+const scale = Math.max(W / fullMeta.width, H / fullMeta.height);
+const toX = (x) => x * scale - (fullMeta.width * scale - W) / 2;
+const toY = (y) => y * scale - (fullMeta.height * scale - H) / 2;
+const stencil = async (polygons) => {
+  if (!polygons) return null;
+  const shapes = polygons.map((p) => `<polygon fill="#fff" points="${p.map(([x, y]) => `${toX(x)},${toY(y)}`).join(" ")}"/>`);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%" fill="#000"/>${shapes.join("")}</svg>`;
+  return raw(sharp(Buffer.from(svg)).extractChannel(0));
+};
+const stencils = await Promise.all(rects.map(async ({ solid, cut, extend }) => ({
+  solid: await stencil(solid),
+  cut: await stencil(cut),
+  extend: await stencil(extend && [extend.polygon]),
+})));
+
+const pieces = rects.map((r, index) => {
+  const shape = stencils[index];
   const rgba = Buffer.alloc(r.w * r.h * 4);
   let solid = 0;
   let clipped = false;
@@ -109,8 +140,18 @@ const pieces = rects.map((r) => {
       const src = (r.y + y) * W + r.x + x;
       const dst = (y * r.w + x) * 4;
       fullRgb.copy(rgba, dst, src * 3, src * 3 + 3);
-      rgba[dst + 3] = Math.min(255, soft[src] * 2);
-      if (!mask[src]) continue;
+      const keep = 255 - (shape.cut?.[src] ?? 0);
+      rgba[dst + 3] = Math.round((Math.max(Math.min(255, soft[src] * 2), shape.solid?.[src] ?? 0) * keep) / 255);
+      const paint = shape.extend?.[src] ?? 0;
+      if (paint) {
+        // Hidden behind a neighbour: repeat the visible face from column `from`, running along its isometric `slope`.
+        const fx = Math.round(toX(r.extend.from));
+        const fy = Math.round(r.y + y + (r.x + x - fx) * r.extend.slope);
+        const from = (fy * W + fx) * 3;
+        for (let c = 0; c < 3; c++) rgba[dst + c] = Math.round((fullRgb[from + c] * paint + rgba[dst + c] * (255 - paint)) / 255);
+        rgba[dst + 3] = Math.max(rgba[dst + 3], paint);
+      }
+      if (!mask[src] || keep < 255) continue;
       solid++;
       if ((x === 0 && r.x > 0) || (y === 0 && r.y > 0) || (x === r.w - 1 && r.x + r.w < W) || (y === r.h - 1 && r.y + r.h < H)) clipped = true;
     }
