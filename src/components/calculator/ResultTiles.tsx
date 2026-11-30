@@ -23,19 +23,15 @@ export type ResultTilesProps = {
 /** From 64rem the three tiles share three grid rows (label, figure, note), so their figures line up whatever wraps. */
 const IN_ROW = "lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:content-start lg:gap-y-1 lg:p-3 xl:p-4";
 
-/** One tile: a small label, a rolling figure and an optional line under it. The figure is also written out for screen readers (the rolling digits are hidden from them). */
-function Tile({ label, figure, note, tag, className }: { label: string; figure: string; note?: string; tag?: string; className?: string }) {
+/** One tile: a small label, a rolling figure and an optional line under it. `spoken` (default: the figure) is written out for screen readers, as the rolling digits are hidden from them. */
+function Tile({ label, figure, spoken = figure, note, className }: { label: string; figure: string; spoken?: string; note?: string; className?: string }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-1 rounded-tile bg-tone-surface p-4 text-tone-ink", className)}>
-      {/* In the row of three the tag drops to the note row, under the figure. */}
-      <p className="flex flex-wrap items-center gap-x-2 text-small text-tone-ink-2 lg:contents">
-        <span>{label}</span>
-        {tag && <span className="rounded-pill bg-tone-track px-2 text-caption text-tone-ink lg:row-start-3 lg:self-start lg:justify-self-start">{tag}</span>}
-      </p>
-      {/* Sizes that hold the longest figure (the top factory bill per year, "Rs 24,000,000") inside the tile at each width. */}
+      <p className="text-small text-tone-ink-2">{label}</p>
+      {/* Sizes that hold the longest figure (the top factory bill per year, "~Rs 24,000,000") inside the tile at each width. */}
       <p className="tabular text-h3 lg:text-tile-figure">
         <RollingNumber text={figure} />
-        <span className="sr-only">{figure}</span>
+        <span className="sr-only">{spoken}</span>
       </p>
       {note && <p className="text-small text-tone-ink-2">{note}</p>}
     </div>
@@ -46,14 +42,16 @@ function Tile({ label, figure, note, tag, className }: { label: string; figure: 
 export function ResultTiles({ variant }: ResultTilesProps) {
   const { state, set, result } = useCalc();
   const period = state.period;
-  const saving = formatPrice(result.saving[period]);
+  const amount = formatPrice(result.saving[period]);
+  // "~" marks the estimate on screen. Screen readers get the plain amount: the label already says "Estimated". Zero is no estimate.
+  const saving = { figure: Math.round(result.saving[period]) > 0 ? `~${amount}` : amount, spoken: amount };
   const noun = copy.periodNouns[period];
 
   // The headline tile names itself; the group label belongs to the full set (on phones it sits above the summary button).
   if (variant === "compact") {
     return (
       <div data-variant="compact">
-        <Tile label={`${copy.tiles.saving}, ${noun}`} figure={saving} tag={copy.estimateTag} />
+        <Tile label={`${copy.tiles.saving}, ${noun}`} {...saving} />
       </div>
     );
   }
@@ -62,7 +60,7 @@ export function ResultTiles({ variant }: ResultTilesProps) {
   return (
     <div data-variant="full" role="group" aria-label={aria.resultTiles} className="flex flex-col gap-3">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-2 xl:gap-3">
-        <Tile label={copy.tiles.saving} figure={saving} tag={copy.estimateTag} className={cn("sm:col-span-2 lg:col-span-1", IN_ROW)} />
+        <Tile label={copy.tiles.saving} {...saving} className={cn("sm:col-span-2 lg:col-span-1", IN_ROW)} />
         <Tile label={copy.tiles.generated} figure={`${grouped(result.units[period])}${NBSP}${copy.tileUnits.units}`} className={IN_ROW} />
         <Tile
           className={IN_ROW}

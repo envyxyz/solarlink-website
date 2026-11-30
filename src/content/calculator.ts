@@ -75,7 +75,6 @@ export const calculatorContent: CalculatorContent = {
     periodNouns: { day: "day", month: "month", year: "year" },
     tiles: { saving: "Estimated bill saving", generated: "Energy generated", system: "System size" },
     tileUnits: { units: "units", kw: "kW", panelOne: "{n} panel", panelMany: "{n} panels" },
-    estimateTag: "Estimate",
     disclaimer: "An estimate from your inputs and a starting rate per unit, not a quote. A free site survey confirms the real figures.",
     cappedNote: "A system this large needs more space than one roof: we will design a ground or multi-roof system.",
     summaryButton: "Get summary on WhatsApp",
