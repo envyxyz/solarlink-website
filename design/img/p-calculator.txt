@@ -2,10 +2,11 @@ SOLAR CALCULATOR IMAGES: prompts and pipeline
 Sidecar note. Prompts written 30 Nov 2026. Add under LOG for every render: tool, model, date, retries.
 
 == STATUS, 30 Nov 2026 ==
-In the repo and listed in SHIPPED: home-outside, home-room-full, shop-room-full, factory-room-full, farm-room-full
-(sources JPG 1200 x 896 in design/img/calculator/, each built at 1194x896). The room backdrops are close to #EEEFE9
-but not flat (soft gradients and cast shadows, judged by eye, pixels not sampled), so the stage feathers their edges.
-Still missing: shop-outside, factory-outside, farm-outside and all four <project>-room-empty.
+In the repo and listed in SHIPPED: home-outside, and for all four projects the full room, the empty room
+(<project>-room) and its cut-outs (sources JPG 1200 x 896 in design/img/calculator/, rooms built at 1194x896). The room
+backdrops are close to #EEEFE9 but not flat (soft gradients and cast shadows, judged by eye, pixels not sampled), so the
+stage feathers their edges.
+Still missing: shop-outside, factory-outside, farm-outside.
 
 == WHAT THE STAGE SHOWS ==
 By bill: the outside render if shipped, else an empty surface (no <img>, no request).
@@ -53,6 +54,15 @@ shipped (4:3; a source that is not 4:3 is centre-cropped first, so measure on <p
 Ids are those of `appliances` in src/content/tools.ts, each at most once per room. Draw each box loosely: include the
 whole object, its shadow and its reflection, with a few percent to spare. Keep boxes from overlapping.
 The printed boxes are snapped to whole pixels: paste the printed ones, not the typed ones.
+
+Array order is the stacking order: later entries draw on top (home: the washer after the refrigerator).
+Optional shapes per entry, each polygon a list of [x, y] in PIXELS OF THE FULL RENDER SOURCE (not percent):
+  "solid": [polygon, ...]   forced opaque: white objects on white walls differ too little and come out see-through.
+  "cut":   [polygon, ...]   forced transparent: removes a neighbour or its shadow caught in this box.
+  "extend": { "polygon": polygon, "from": x, "slope": s }   paints a face hidden behind a neighbour by repeating the
+            pixels of column x along the isometric slope s. Used once: the side of the home refrigerator.
+--debug file.png writes a diff map (red = differs outside all boxes, blue = inside, black lines = boxes).
+In the committed boxes some overlaps and "reaches the edge" warnings remain; they were checked by eye.
 
 Results: exit 1 and nothing written when more than --max-outside percent of the pixels outside all boxes differ
 ("renders misaligned": also happens when a box is missing or too small), or when a box holds no difference.
@@ -124,6 +134,9 @@ same camera, framing, image size, walls, floor, furniture, shelves, beams, light
 #EEEFE9 backdrop. Do not move, redraw, restyle, crop or add anything.
 
 == LOG ==
+30 Nov 2026: the four <project>-room-empty renders were made by Antigravity (agy) image editing from the full renders
+(model and retries not recorded here). Cut-outs made from them with scripts/room-cut.mjs at the default threshold and
+limit; pixels differing outside all boxes: home 0.026%, shop 0.031%, factory 0.001%, farm 0.024%.
 30 Nov 2026: five renders received in ../wt-images (tool, model and retries not recorded here). Looked at each: no people
 and no readable text or brand name. To fix or accept:
   home-room-full     tiny brand-like mark on the fridge door.
