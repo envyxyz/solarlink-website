@@ -496,6 +496,13 @@
   }
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
+/* Header fades out when the page is scrolled fully down (NavFade sets data-hidden), back in on scroll up. Opacity only; inert to the pointer while hidden, still in the tab order. */
+@utility nav-fade {
+  transition: opacity var(--dur) var(--ease-out);
+  &[data-hidden] { opacity: 0; pointer-events: none; }
+  &[data-hidden] * { pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
 @utility nav-width {
   width: min(100% - 2 * var(--gutter), calc(var(--page-max) - 2rem));
 }
@@ -647,6 +654,16 @@
 /* The giant footer wordmark: text in a data attribute, drawn by a pseudo-element, so assistive tech and axe do not see it. */
 @utility wordmark {
   &::before { content: attr(data-text); }
+}
+/* From 48rem the footer is one viewport high: the wordmark box takes the height left; the glyphs scale to the smaller of its width and height. */
+@utility wordmark-box {
+  @media (min-width: 48rem) {
+    container-type: size;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    & > .wordmark { font-size: min(var(--t-giant-size), 125cqh); }
+  }
 }
 @utility link-shadow { filter: var(--link-shadow); }
 @utility text-giant {

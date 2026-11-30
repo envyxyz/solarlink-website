@@ -7,6 +7,7 @@ import { external } from "@/lib/external";
 import { ChevronDown } from "lucide-react";
 import { icon } from "@/components/ui/icons";
 import { MenuButton } from "./NavMenu";
+import { NavFade } from "./NavFade";
 import { NavShrink } from "./NavShrink";
 
 const PANEL_ID = "nav-panel";
@@ -21,7 +22,7 @@ const link = "focus-ring dur-fast inline-flex min-h-control items-center rounded
 export function Nav({ variant = "float" }: { variant?: "float" | "bar" }) {
   const bar = variant === "bar";
   return (
-    <header>
+    <header className={bar ? undefined : "nav-fade"}>
       <nav
         data-nav
         aria-label={nav.mainLabel}
@@ -95,6 +96,7 @@ export function Nav({ variant = "float" }: { variant?: "float" | "bar" }) {
         </div>
       </nav>
       {!bar && <NavShrink />}
+      {!bar && <NavFade />}
     </header>
   );
 }

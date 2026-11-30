@@ -23,11 +23,11 @@ export function Footer() {
   const ntn = show(business.ntn);
   const legalLine = legalName && ntn ? fill(footer.legalLine, { brand: name, legal: legalName, ntn }) : footer.copyright;
   return (
-    <footer className="night relative isolate overflow-hidden bg-night pt-10 lg:pt-14">
-      <div className="page-width @container">
-        <div>
-          <h2 className="mb-6 text-title">{footer.outletsTitle}</h2>
-          <div className="grid gap-10 md:grid-cols-3 md:gap-x-10 md:gap-y-2">
+    <footer className="night relative isolate overflow-hidden flex flex-col bg-night pt-10 md:h-svh md:pt-6">
+      <div className="page-width @container flex min-h-0 flex-1 flex-col">
+        <div className="shrink-0">
+          <h2 className="mb-6 text-title md:mb-3">{footer.outletsTitle}</h2>
+          <div className="grid gap-10 md:grid-cols-3 md:gap-x-10 md:gap-y-0">
             {outlets.map((o) => {
               const address = show(o.footerAddress);
               const mobile = show(o.phones)?.find((p) => p.startsWith("03"));
@@ -52,13 +52,13 @@ export function Footer() {
             })}
           </div>
 
-          <div className={`mt-12 grid grid-cols-2 gap-10 border-t border-night-line pt-12 ${socials.length ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+          <div className={`mt-12 grid grid-cols-2 gap-10 border-t border-night-line pt-12 md:mt-4 md:gap-6 md:pt-4${socials.length ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
             {footer.columns.map((col) => (
               <nav key={col.title} aria-labelledby={`footer-${col.title}`}>
                 <h2 id={`footer-${col.title}`} className="text-title">
                   {col.title}
                 </h2>
-                <ul className="mt-4 flex flex-col gap-1 text-small text-night-ink-2">
+                <ul className="mt-4 flex flex-col text-small text-night-ink-2 md:mt-1">
                   {col.links.map((l) => (
                     <li key={l.href}>
                       <Link href={l.href} {...external(l.href)} className={`${linkClass} inline-flex min-h-control items-center`}>
@@ -72,7 +72,7 @@ export function Footer() {
             {socials.length > 0 && (
               <div>
                 <h2 className="text-title">{footer.socialsTitle}</h2>
-                <ul className="mt-4 flex flex-col gap-1 text-small text-night-ink-2">
+                <ul className="mt-4 flex flex-col text-small text-night-ink-2 md:mt-1">
                   {socials.map((s) => (
                     <li key={s.url}>
                       <a href={s.url} rel="noopener noreferrer" className={`${linkClass} inline-flex min-h-control items-center`}>
@@ -85,7 +85,7 @@ export function Footer() {
             )}
           </div>
 
-          <div className="mt-12 flex flex-col gap-4 border-t border-night-line pt-6 text-caption text-night-ink-2 md:flex-row md:items-center md:justify-between">
+          <div className="mt-12 flex flex-col gap-4 border-t border-night-line pt-6 md:mt-2 md:pt-2 text-caption text-night-ink-2 md:flex-row md:items-center md:justify-between">
             <p>{legalLine}</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-1">
               {footer.legal.map((l) => (
@@ -98,8 +98,11 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div aria-hidden data-text={name} className="wordmark pointer-events-none mt-6 pb-6 select-none whitespace-nowrap text-center text-giant text-night-ink/10" />
+        <div className="wordmark-box md:min-h-0 md:flex-1">
+          <div aria-hidden data-text={name} className="wordmark pointer-events-none mt-6 pb-6 select-none whitespace-nowrap text-center text-giant text-night-ink/10 md:mt-0 md:pb-0" />
+        </div>
       </div>
+      <div aria-hidden id="page-end"className="pointer-events-none absolute inset-x-0 bottom-0 h-px" />
     </footer>
   );
 }

@@ -245,6 +245,7 @@ Motion exceptions to "only transform and opacity":
 - The nav's width transitions when it becomes an island and when the menu opens (`--dur-snappy`, `--spring-snappy`).
 - The nav menu panel and the hero's roof message animate their height (grid rows `0fr` to `1fr`). Text fades in after the height has grown and fades out before it shrinks.
 - Under 64rem the hero dock's top margin follows the roof message's height through `--dock-lift` (set from a ResizeObserver, never transitioned), so the card grows upward over the image and the slider stays under the finger.
+- Added 30 Nov 2026: the header (island and pill, mobile and desktop) fades out (opacity, `--dur`, `--ease-out`) when the page is scrolled fully down and back in as soon as the user scrolls up. An IntersectionObserver on the footer's end marker drives it (`NavFade`, `nav-fade` utility). While hidden it takes no pointer events but stays in the DOM and tab order; focus inside it shows it. Not on pages too short to scroll, not while the phone menu is open, instant under reduced motion. From 48rem the footer is one viewport (`svh`) high; the wordmark takes the height left and scales to fit.
 - The roof panels are redrawn on one canvas (`RoofPanels`); they keep the same scale and fade grammar. Cell lines are drawn only when they are 3 device pixels or more apart.
 - None of these run under reduced motion.
 
