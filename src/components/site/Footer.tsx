@@ -52,7 +52,7 @@ export function Footer() {
             })}
           </div>
 
-          <div className={`mt-12 grid grid-cols-2 gap-10 border-t border-night-line pt-12 md:mt-4 md:gap-6 md:pt-4${socials.length ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+          <div className={`mt-12 grid grid-cols-2 gap-10 border-t border-night-line pt-12 md:mt-4 md:gap-6 md:pt-4 ${socials.length ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
             {footer.columns.map((col) => (
               <nav key={col.title} aria-labelledby={`footer-${col.title}`}>
                 <h2 id={`footer-${col.title}`} className="text-title">

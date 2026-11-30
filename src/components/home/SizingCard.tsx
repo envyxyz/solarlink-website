@@ -1,5 +1,6 @@
 "use client";
 
+import type { SyntheticEvent } from "react";
 import { hero } from "@/content/home";
 import { Button, IconButton } from "@/components/ui/Button";
 import { RollingNumber } from "@/components/ui/RollingNumber";
@@ -22,7 +23,11 @@ const loadCarry = () => import("@/components/tools/carryBill");
 export function SizingCard({ slot = sizingSlot }: { slot?: string }) {
   const { config, mode, value, setValue, setMode, range, text, href, whatsapp } = useSizing();
   const preloadCarry = () => void loadCarry();
-  const carry = () => void loadCarry().then((m) => m.carryBill(config, mode, value));
+  // The range input holds the bill the visitor set; `value` trails it while the thumb glides, so a quick click would carry a bill on the way there.
+  const carry = (e: SyntheticEvent) => {
+    const set = e.currentTarget.closest("section")?.querySelector<HTMLInputElement>('input[type="range"]')?.valueAsNumber ?? value;
+    void loadCarry().then((m) => m.carryBill(config, mode, set));
+  };
   return (
     <section id="sizing" data-island aria-label={hero.sizingLabel} className={`${slot} dock-hold scroll-mt-26`}>
       <div className="flex items-center justify-between gap-3">
