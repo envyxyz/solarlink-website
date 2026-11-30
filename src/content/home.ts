@@ -28,7 +28,9 @@ export const hero = {
   assumptions: "Estimate. Assumes Rs {rate} a unit, {sun} sun hours a day and {watts} W panels. Your own bill's rate may differ.",
   /** Said once, after the slider stops: {kw}, {panels} (already with its unit word) and {units}. */
   announce: "{kw} system, {panels}, {units} units a month.",
-  cta: "Send this system on WhatsApp",
+  calculator: { label: "Open calculator", href: "/solar-calculator/" },
+  /** Accessible name of the round WhatsApp button: it sends the sized system. */
+  sendLabel: "Send this system on WhatsApp",
   note: "Estimate only. A free site survey confirms the size.",
   /** Sent to the Lahore number until the visitor picks a city. */
   whatsappMessage:
