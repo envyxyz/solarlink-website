@@ -81,22 +81,22 @@ appliance. All screens and lamps are switched off. No solar panels inside.
                      white split air conditioner indoor unit high on a wall; ceiling fan on a short rod from a wall
                      bracket beam; wall-mounted LED bulb in a simple holder; flat TV on a low cabinet; Wi-Fi router on a
                      small shelf; refrigerator; microwave on the kitchen counter; water dispenser with a bottle;
-                     washing machine; clothes iron on an ironing board; pedestal fan; desktop computer on a desk.
+                     washing machine; clothes iron on an ironing board; pedestal fan; open laptop on a table.
   shop-room-full:    a small shop and office with a counter. Appliances: large white split air conditioner on a wall;
                      ceiling fan on a wall bracket beam; wall-mounted LED bulb; desktop computer on the counter; laptop
-                     on a second desk; Wi-Fi router on a shelf; wall TV; refrigerator; water dispenser.
+                     on a second desk; Wi-Fi router on a shelf; chest deep freezer; refrigerator; water dispenser.
   factory-room-full: a small factory workshop floor with plain workbenches and one unbranded machine that stays in both
                      images. Appliances: large pedestal fan; ceiling fan on a steel beam; wall-mounted LED bulb; water
                      pump with motor and pipe stub; large air cooler; desktop computer on a supervisor's desk; split air
                      conditioner over that desk; water dispenser.
   farm-room-full:    a rustic brick pump-house room and farm rest room with a charpoy. Appliances: electric water pump
                      with motor and pipe in a corner; wall-mounted LED bulb; ceiling fan on a wooden beam; pedestal fan;
-                     air cooler; refrigerator; chest deep freezer; small TV on a shelf.
-Appliance ids in order of the lists:
-  home:    ac-15, ceiling-fan, led-bulb, tv, router, refrigerator, microwave, dispenser, washer, iron, pedestal-fan, desktop
-  shop:    ac-2, ceiling-fan, led-bulb, desktop, laptop, router, tv, refrigerator, dispenser
+                     air cooler; refrigerator.
+Appliance ids in order of the lists (these are the `slots` in src/content/calculator.ts: change both together):
+  home:    ac-15, ceiling-fan, led-bulb, tv, router, refrigerator, microwave, dispenser, washer, iron, pedestal-fan, laptop
+  shop:    ac-15, ceiling-fan, led-bulb, desktop, laptop, router, freezer, refrigerator, dispenser
   factory: pedestal-fan, ceiling-fan, led-bulb, pump, air-cooler, desktop, ac-15, dispenser
-  farm:    pump, led-bulb, ceiling-fan, pedestal-fan, air-cooler, refrigerator, freezer, tv
+  farm:    pump, led-bulb, ceiling-fan, pedestal-fan, air-cooler, refrigerator
 Appliances without a box still count in the numbers; they just have no picture.
 
 ROOM EMPTY (image edit; input = that project's room full image):

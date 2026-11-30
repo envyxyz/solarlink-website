@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { calculatorContent } from "@/content/calculator";
 import type { ApplianceId, ApplianceState, ImageRef, ProjectConfig, RoomSlot } from "@/lib/calc/types";
 import { fill } from "@/lib/sizing";
@@ -47,6 +47,15 @@ export function retarget(el: HTMLElement, to: Pose, opts: { duration: number; ea
   );
 }
 
+/**
+ * onError for a calculator image whose file is not shipped (the renders arrive after the code): clip it away, so no broken-image
+ * icon or alt text shows over the stage. The element stays in the tree, so its opacity animation and alt text are untouched.
+ * Never runs once the files exist.
+ */
+export const hideBroken = (e: SyntheticEvent<HTMLImageElement>) => {
+  e.currentTarget.style.clipPath = "inset(100%)";
+};
+
 /** AVIF then WebP from the content stem. Loaded as soon as it is mounted; the caller decides when that is. */
 export function Pic({ image, className, priority = false }: { image: ImageRef; className: string; priority?: boolean }) {
   return (
@@ -61,6 +70,7 @@ export function Pic({ image, className, priority = false }: { image: ImageRef; c
         loading="eager"
         decoding="async"
         fetchPriority={priority ? "high" : undefined}
+        onError={hideBroken}
         className={className}
       />
     </picture>

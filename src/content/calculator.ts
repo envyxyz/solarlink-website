@@ -1,7 +1,10 @@
 /*
   Copy, cities, project types and starting numbers for the immersive solar calculator (/solar-calculator/).
-  Copy written 30 Nov 2026 (job 2). Each project's room `slots` list the appliances its room picture shows; the `box` values are
-  PLACEHOLDERS the integrator fills from scripts/room-cut.mjs (job 9). Image stems do not exist until job 9 ships them.
+  Copy written 30 Nov 2026. Each project's room `slots` list the appliances its room picture shows (the same lists as
+  design/img/p-calculator.txt). The `box` values and the 320 x 320 cut-out sizes are PLACEHOLDERS: the 12 renders do not exist
+  yet. When they do, paste the slots printed by scripts/room-cut.mjs over each `slotsFor(...)` call and set the real
+  thumb, outside and room sizes (steps in design/img/p-calculator.txt). Until then every image 404s and the stage shows its
+  empty well (the components clip a missing image away).
   Estimate numbers are Facts: unconfirmed, shownAsEstimate (the page labels the result as an estimate). Rupee figure is the
   owner exception of 30 Nov 2026 (CLAUDE.md rule 9). Rawalpindi, Multan and Gilgit never appear.
   Read by node (check-content): `import type` and relative `.ts` imports only; plain strings and numbers.
@@ -148,7 +151,9 @@ export const calculatorContent: CalculatorContent = {
     batteryPart: ", battery about {kwh} kWh",
     billInputs: "monthly bill Rs {bill}",
     applianceInputs: "{items}",
-    applianceItem: "{qty} x {name}",
+    applianceItem: "{qty} x {name} ({watts} W each, {hours} hours a day)",
+    itemSeparator: "; ",
+    noAppliances: "none added",
   },
-  motion: { flyMs: 700, roomFrom: 1.12, liftPx: 8 },
+  motion: { flyMs: 700, roomFrom: 1.12, flyScale: 2.4, liftPx: 8 },
 };

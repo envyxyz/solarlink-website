@@ -1,7 +1,9 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { defaultCalcState, estimateConstants } from "@/lib/calc/config";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { toolConfig } from "@/components/tools/toolConfig";
+import { useCalcState } from "@/components/tools/useToolState";
+import { estimateConstants } from "@/lib/calc/config";
 import { estimate } from "@/lib/calc/estimate";
 import type { CalcResult, CalcState } from "@/lib/calc/types";
 
@@ -16,12 +18,16 @@ export type CalcContextValue = { state: CalcState; set: CalcSet; result: CalcRes
 
 const CalcContext = createContext<CalcContextValue | null>(null);
 
-/** Plain React state with defaults from content; result is estimate(state) recomputed on every change. Persistence (solarlink.tools.v2) is wired later by the integrator. */
+/**
+ * The state is the shared saved state (localStorage `solarlink.tools.v2`, see useCalcState): the server and the first client
+ * render use the starting values, saved values arrive right after hydration. `result` is estimate(state), recomputed on every change.
+ */
 export function CalcProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<CalcState>(defaultCalcState);
+  // The config object must stay the same between renders (useCalcState keys its reads on it).
+  const config = useMemo(() => toolConfig().state, []);
+  const [state, set] = useCalcState(config);
   const constants = useMemo(() => estimateConstants(), []);
   const result = useMemo(() => estimate(state, constants), [state, constants]);
-  const set = useCallback<CalcSet>((change) => setState((prev) => (typeof change === "function" ? change(prev) : { ...prev, ...change })), []);
   const value = useMemo(() => ({ state, set, result }), [state, set, result]);
   return <CalcContext.Provider value={value}>{children}</CalcContext.Provider>;
 }

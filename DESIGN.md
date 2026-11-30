@@ -315,7 +315,7 @@ No token changed. Components in `src/components/tools/`, used only by the `tool`
 | `BatteryTool` | watts, hours, voltage `Select`, depth of discharge and inverter efficiency as editable assumptions; a quiet button copies the night load from the load calculator |
 | `SolarTool` | `SegmentedControl` Rs or units, the home `Slider`, shared sizing constants from `sizingConfig()`; a quiet button takes the load calculator total as units a month |
 
-Values persist in `localStorage` (`solarlink.tools.v1`, `useToolState`) and are shared between tools. The dock steps aside while a tool is on screen (`data-dock-hide`), so lime stays one per view. Maths in `src/lib/tools/*.ts`, checked by `scripts/tools-check.mjs`.
+Values persist in `localStorage` (`solarlink.tools.v2` since 30 Nov 2026, `useToolState`; v1 is ignored, not migrated) and are shared between tools and the solar calculator. The dock steps aside while a tool is on screen (`data-dock-hide`), so lime stays one per view. Maths in `src/lib/tools/*.ts`, checked by `scripts/tools-check.mjs`.
 
 Added 30 Nov 2026 (owner request):
 - Project scroll row: the active card's caption height animates (`grid-template-rows` 0fr to 1fr, `--dur-snappy`), then its link fades in after that delay; leaving, the link fades first and the row closes after it. Exception to "only transform and opacity" for `slide-more` only. Reduced motion: no transition. The featured wider first card in the homepage row is gone, so widths never change while snapping.

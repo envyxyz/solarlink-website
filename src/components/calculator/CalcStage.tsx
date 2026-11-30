@@ -10,9 +10,6 @@ import { Pic, retarget, RoomScene, type Pose } from "./RoomScene";
 
 const { copy, aria, motion, projects, defaultProject } = calculatorContent;
 
-/** How far the outside image zooms toward the window. Not in content yet: listed for the integrator (`motion.flyScale`). */
-const FLY_SCALE = 2.4;
-
 export type CalcStageProps = {
   /** full: the desktop stage with its caption pill. compact: the reduced-height mobile strip image. */
   variant: "full" | "compact";
@@ -21,7 +18,7 @@ export type CalcStageProps = {
 /** The look an outside image rests in after it has flown into the window: scaled about the window and the window moved to the middle. */
 function flyPose(point: ProjectConfig["windowPoint"]): Pose {
   const { x, y } = point;
-  const scale = Math.max(FLY_SCALE, 50 / Math.min(x, 100 - x), 50 / Math.min(y, 100 - y));
+  const scale = Math.max(motion.flyScale,50 / Math.min(x, 100 - x), 50 / Math.min(y, 100 - y));
   return { opacity: 0, transform: `translate(${50 - x}%, ${50 - y}%) scale(${scale})` };
 }
 

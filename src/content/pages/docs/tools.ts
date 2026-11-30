@@ -25,14 +25,14 @@ const toolDocs: PageDoc[] = [
     SOLAR,
     "Solar Calculator Pakistan: System Size From Your Bill",
     "Solar calculator",
-    "Move the slider to your monthly bill or units and see the system size and panel count that would cover it.",
-    "Turn your monthly bill or units into a solar system size in kW and a panel count. An estimate: a free site survey confirms it.",
+    "Pick your project and city, then enter your monthly bill or your appliances and see the system size, panel count, units and an estimated bill saving.",
+    "Turn your monthly bill or your appliances into a solar system size in kW, a panel count and an estimated bill saving. An estimate: a free site survey confirms it.",
     [
       { type: "tool", tool: "calculator", heading: "Size your system", lead: "Pick your project and city, then enter your bill or your appliances. The city also decides which shop receives your result if you send it." },
       prose(
         "How the size is worked out",
         "A bill in rupees is divided by an assumed rate per unit to get the units you use. Units a month are then divided by what one kilowatt of panels makes in a month.",
-        "One kilowatt makes about 30 days times the sun hours a day times a performance factor. The starting values sit beside the result, so you can see exactly what the estimate assumes. The system size rounds up to the next half kilowatt and the panel count rounds up to a whole panel.",
+        "One kilowatt makes about 30 days times the sun hours a day times a performance factor. The system size rounds up to the next half kilowatt and the panel count rounds up to a whole panel.",
         "The rupee saving is an estimate: the units your system makes, up to the units you use, times a starting rate per unit. It is not a quote. A price comes after a survey.",
       ),
       prose("What the estimate leaves out", "Shade, roof direction and tilt change how much a real roof makes. So does how much of your use falls at night, and whether you add a battery. The site survey checks all of these."),

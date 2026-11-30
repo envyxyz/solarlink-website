@@ -159,10 +159,20 @@ export type CalculatorContent = {
     nightShare: Fact<number>;
   };
   /**
-   * WhatsApp message with {slots}: {project} {city} {company} {mode} {inputs} {system} {kw} {panels} {generated} {saving} {period} {battery}.
-   * Filled by buildSummary() in SummaryButton.tsx (job 8).
+   * WhatsApp message with {slots}: {project} {city} {company} {mode} {inputs} {system} {battery} {kw} {panels} {generated} {saving} {period}.
+   * {kw} is a bare number (the template writes the unit); {panels} carries its own word (copy.tileUnits).
+   * {inputs} is billInputs ({bill}) or applianceInputs ({items}); items are applianceItem ({qty} {name} {watts} {hours}) joined by itemSeparator;
+   * noAppliances stands in when none is added. Filled by buildSummary() in SummaryButton.tsx.
    */
-  whatsapp: { template: string; batteryPart: string; billInputs: string; applianceInputs: string; applianceItem: string };
-  /** Fly-in timing: flyMs (ms), roomFrom (start scale of the room, 1.12), liftPx (rise of a cut-out, 8). */
-  motion: { flyMs: number; roomFrom: number; liftPx: number };
+  whatsapp: {
+    template: string;
+    batteryPart: string;
+    billInputs: string;
+    applianceInputs: string;
+    applianceItem: string;
+    itemSeparator: string;
+    noAppliances: string;
+  };
+  /** Fly-in timing: flyMs (ms), roomFrom (start scale of the room, 1.12), flyScale (how far the outside image zooms toward its window, 2.4), liftPx (rise of a cut-out, 8). */
+  motion: { flyMs: number; roomFrom: number; flyScale: number; liftPx: number };
 };

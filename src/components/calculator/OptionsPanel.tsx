@@ -42,10 +42,9 @@ export function OptionsPanel() {
       </div>
       {state.mode === "bill" ? <BillInput value={state.bill} range={project.bill} onValueChange={(bill) => set({ bill })} /> : <ApplianceList />}
       <SystemTypeCards value={state.system} batteryKwh={result.batteryKwh} onValueChange={(system) => set({ system })} />
-      <div className="flex flex-col gap-3">
-        <SummaryButton />
-        <p className="text-caption text-tone-ink-2">{copy.disclaimer}</p>
-      </div>
+      {/* A direct child of the column, so the button can stick to the window bottom on phones until the options end. */}
+      <SummaryButton />
+      <p className="-mt-3 text-caption text-tone-ink-2">{copy.disclaimer}</p>
     </div>
   );
 }

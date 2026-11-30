@@ -1,11 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { calculatorContent as c } from "../src/content/calculator";
-import { defaultCalcState, estimateConstants } from "../src/lib/calc/config";
-import { estimate } from "../src/lib/calc/estimate";
-import type { ApplianceDef, ApplianceId, CalcState, CityId, ProjectConfig, ProjectType } from "../src/lib/calc/types";
-import { outletWhatsApp } from "../src/lib/links";
-import { fill } from "../src/lib/sizing";
+import { calculatorContent as c } from "../../src/content/calculator";
+import { defaultCalcState, estimateConstants } from "../../src/lib/calc/config";
+import { estimate } from "../../src/lib/calc/estimate";
+import type { ApplianceDef, ApplianceId, CalcState, CityId, ProjectConfig, ProjectType } from "../../src/lib/calc/types";
+import { outletWhatsApp } from "../../src/lib/links";
+import { fill } from "../../src/lib/sizing";
 
 // /solar-calculator/ flows. Copy, names, cities and numbers come from src/content/calculator.ts; controls are found by role or label.
 const PATH = "/solar-calculator/";
@@ -192,7 +192,7 @@ for (const width of WIDTHS) {
       expect(text).toContain(city.name);
       expect(text).toContain(city.company);
       expect(text).toContain(c.copy.modeWord.appliances);
-      expect(text).toContain(fill(c.whatsapp.applianceItem, { qty: 2, name: ac.name }));
+      expect(text).toContain(fill(c.whatsapp.applianceItem, { qty: 2, name: ac.name, watts: grouped(ac.watts), hours: ac.day + ac.night }));
       expect(text).toContain(c.copy.systems[0].title);
       expect(text).toContain(`${r.kw}`);
       expect(text).toContain(grouped(r.units.month));

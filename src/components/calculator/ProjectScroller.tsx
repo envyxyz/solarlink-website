@@ -7,6 +7,7 @@ import { icon } from "@/components/ui/icons";
 import { calculatorContent } from "@/content/calculator";
 import type { ProjectType } from "@/lib/calc/types";
 import { cn } from "@/lib/cn";
+import { hideBroken } from "./RoomScene";
 
 export type ProjectScrollerProps = {
   value: ProjectType;
@@ -110,7 +111,6 @@ export function ProjectScroller({ value, onValueChange }: ProjectScrollerProps) 
               />
               <picture className="block overflow-hidden rounded-tile bg-tone-sunken">
                 <source srcSet={`${p.thumb.stem}.avif`} type="image/avif" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={`${p.thumb.stem}.webp`}
                   alt={p.thumb.alt}
@@ -118,6 +118,7 @@ export function ProjectScroller({ value, onValueChange }: ProjectScrollerProps) 
                   height={p.thumb.height}
                   loading="lazy"
                   decoding="async"
+                  onError={hideBroken}
                   className="aspect-3/2 h-auto w-full object-cover"
                 />
               </picture>

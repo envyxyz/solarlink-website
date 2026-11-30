@@ -11,6 +11,8 @@ import { useCalc } from "./CalcProvider";
 
 const { copy, aria } = calculatorContent;
 const periodOptions = (Object.keys(copy.periods) as Period[]).map((value) => ({ value, label: copy.periods[value] }));
+/** A unit stays on the line of its number (DESIGN.md: `10 kW`). */
+const NBSP = " ";
 const grouped = (n: number) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Math.round(n));
 
 export type ResultTilesProps = {
@@ -54,10 +56,10 @@ export function ResultTiles({ variant }: ResultTilesProps) {
     <div data-variant="full" role="group" aria-label={aria.resultTiles} className="flex flex-col gap-3">
       <div className="grid grid-cols-3 gap-3">
         <Tile label={copy.tiles.saving} figure={saving} tag={copy.estimateTag} />
-        <Tile label={copy.tiles.generated} figure={`${grouped(result.units[period])} ${copy.tileUnits.units}`} />
+        <Tile label={copy.tiles.generated} figure={`${grouped(result.units[period])}${NBSP}${copy.tileUnits.units}`} />
         <Tile
           label={copy.tiles.system}
-          figure={`${result.kw} ${copy.tileUnits.kw}`}
+          figure={`${result.kw}${NBSP}${copy.tileUnits.kw}`}
           note={fill(result.panels === 1 ? copy.tileUnits.panelOne : copy.tileUnits.panelMany, { n: result.panels })}
         />
       </div>
