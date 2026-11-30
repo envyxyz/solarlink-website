@@ -10,10 +10,20 @@ export type PageKind = Extract<RouteKind, "hub" | "company" | "legal" | "service
 
 export type PageImage = { src: string; width: number; height: number; alt: string };
 
+/** Icon of one steps stage; the lucide component for each key is in blocks/StepsBlock. */
+export type StepIcon =
+  | "activity" | "agreement" | "battery" | "bill" | "book" | "brush" | "cable" | "calculator" | "calendar" | "chart" | "checklist"
+  | "compare" | "delivered" | "design" | "document" | "electricity" | "eye" | "grid" | "handover" | "home" | "id" | "install"
+  | "inverter" | "isolate" | "load" | "location" | "message" | "meter" | "panels" | "payment" | "power" | "review" | "safety"
+  | "send" | "supply" | "support" | "survey" | "target" | "warning" | "water" | "weather";
+
+/** `whatsapp` turns the value into a link to the default outlet: the prefilled message and the link's accessible name (which includes the value). */
+export type Fact = { label: string; value: string; whatsapp?: { message: string; ariaLabel: string } };
+
 export type PageBlock =
   | { type: "prose"; heading?: string; paragraphs: string[] }
-  | { type: "facts"; heading: string; items: { label: string; value: string }[] }
-  | { type: "steps"; heading: string; items: { title: string; text: string }[] }
+  | { type: "facts"; heading: string; items: Fact[] }
+  | { type: "steps"; heading: string; items: { title: string; text: string; icon?: StepIcon }[] }
   | { type: "links"; heading?: string; items: { label: string; text: string; href: string; image?: PageImage; backdrop?: PageImage }[] }
   | { type: "gallery"; heading?: string; images: PageImage[] }
   | { type: "faq"; heading: string; items: { id: string; question: string; answer: string }[] }

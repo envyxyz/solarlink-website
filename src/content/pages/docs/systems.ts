@@ -6,7 +6,7 @@
   Yield figures are modelled values from Global Solar Atlas (World Bank Group, ESMAP, Solargis), Lahore to Islamabad,
   per docs/research/agy-2026-11-23/sun.md. Panel maths uses 580 W panels and 2.6 m2 per panel (typical for the class).
 */
-import { faq, make, pics } from "./shared";
+import { faq, freeSurvey, make, pics } from "./shared";
 import type { PageBlock, PageDoc } from "../types";
 
 const LASTMOD = "2026-11-23";
@@ -292,7 +292,7 @@ const size = (s: Size): PageDoc => {
         { label: "Roof to plan for", value: `${s.roofM2} square metres of clear roof` },
         { label: "Output, modelled", value: `${s.daily} units a day on average, ${s.yearly} kWh a year` },
         { label: "System types", value: "On-grid, hybrid or off-grid" },
-        { label: "Site survey", value: "Free" },
+        freeSurvey,
         { label: "Price", value: "Quoted in a written PDF quotation after the survey" },
         { label: "Warranty", value: "Panels: 12 years product, 25 years performance. Inverters: IP20/21 2 years parts, IP65/66 5 years replacement" },
       ] },

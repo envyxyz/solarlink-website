@@ -4,7 +4,7 @@
   quotation, warranty, brands, payment, 110 MW, since 2018) come from the Client fact sheet, 30 Nov 2026. No price,
   install time, rating or licence claim appears here; the sizing card and WhatsApp quote carry the price conversation.
 */
-import { faq, make, pics } from "./shared";
+import { faq, freeSurvey, make, pics } from "./shared";
 import type { PageBlock } from "../types";
 
 const LASTMOD = "2026-11-23";
@@ -49,7 +49,7 @@ export const services = [
       { type: "facts", heading: "What SolarLink offers for homes", items: [
         { label: "Home system sizes", value: "1.2 kW to 25 kW" },
         { label: "System types", value: "On-grid, hybrid and off-grid" },
-        { label: "Site survey", value: "Free" },
+        freeSurvey,
         { label: "Quotation", value: "Written, as a PDF" },
         { label: "Payment", value: "Cash, bank transfer, cheque or online transfer" },
         { label: "Panel warranty", value: "12 years product, 25 years performance" },
@@ -135,7 +135,7 @@ export const services = [
       ] },
       { type: "facts", heading: "What SolarLink offers businesses", items: [
         { label: "Commercial system sizes", value: "25 kW to 100 kW, for shops, offices and small industrial units" },
-        { label: "Site survey", value: "Free" },
+        freeSurvey,
         { label: "Quotation", value: "Written, as a PDF" },
         { label: "Payment", value: "Cash, bank transfer, cheque or online transfer" },
         { label: "Panel warranty", value: "12 years product, 25 years performance" },
@@ -200,7 +200,7 @@ export const services = [
       { type: "facts", heading: "What SolarLink offers industry", items: [
         { label: "Industrial plant sizes", value: "100 kW to 1 MW, for factories" },
         { label: "Experience", value: "In the solar business since 2018, with about 110 MW installed in total" },
-        { label: "Site survey", value: "Free" },
+        freeSurvey,
         { label: "Quotation", value: "Written, as a PDF" },
         { label: "Inverter warranty", value: "IP20/21: 2 years parts. IP65/66: 5 years replacement" },
       ] },
@@ -278,7 +278,7 @@ export const services = [
       ] },
       { type: "facts", heading: "What SolarLink offers farms", items: [
         { label: "Solar tubewell sizes", value: "3.5 HP to 45 HP" },
-        { label: "Site survey", value: "Free" },
+        freeSurvey,
         { label: "Quotation", value: "Written, as a PDF" },
         { label: "Products", value: "Solar panels, PV inverters, mounting structures, DC wires, AC and DC breakers, lightning arresters, earthing wire and earthing chemical" },
         { label: "Panel warranty", value: "12 years product, 25 years performance" },
