@@ -6,20 +6,31 @@
 /** The Shopify store. The website takes no orders; shop links go here. The fact is `storeUrl` in src/content.ts. */
 export const STORE_URL = "https://store.solarlink.com.pk";
 
+export type NavLink = { label: string; href: string; children?: { label: string; href: string }[] };
+
 export const nav = {
   main: [
     { label: "Services", href: "/services/" },
-    { label: "Products", href: "/products/" },
     { label: "Shop", href: STORE_URL },
     { label: "Projects", href: "/projects/" },
     { label: "Outlets", href: "/outlets/" },
-    { label: "Resources", href: "/resources/" },
-  ],
+    {
+      label: "Resources",
+      href: "/resources/",
+      children: [
+        { label: "Solar calculator", href: "/solar-calculator/" },
+        { label: "All calculators", href: "/tools/" },
+        { label: "Net metering guide", href: "/net-metering-guide/" },
+        { label: "How solar works", href: "/how-solar-works/" },
+        { label: "Blog", href: "/blog/" },
+        { label: "FAQs", href: "/faqs/" },
+      ],
+    },
+  ] as NavLink[],
   /** Extra links only the phone sheet carries (they sit in the footer on desktop). */
   sheetExtra: [
     { label: "About us", href: "/about-us/" },
     { label: "Contact us", href: "/contact-us/" },
-    { label: "FAQs", href: "/faqs/" },
   ],
   quote: { label: "Get a free quote", labelShort: "Free quote", href: "/get-quote/" },
   homeLabel: "SolarLink home",

@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/Button";
 import { images } from "@/content/images";
 import { nav } from "@/content/nav";
 import { external } from "@/lib/external";
+import { ChevronDown } from "lucide-react";
+import { icon } from "@/components/ui/icons";
 import { MenuButton } from "./NavMenu";
 import { NavShrink } from "./NavShrink";
 
@@ -42,10 +44,24 @@ export function Nav() {
         </div>
         <ul className="hidden lg:flex xl:gap-1">
           {nav.main.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} {...external(l.href)} className={link}>
+            <li key={l.href} className={l.children ? "group/menu relative" : undefined}>
+              <Link href={l.href} {...external(l.href)} className={link} aria-haspopup={l.children ? "true" : undefined}>
                 {l.label}
+                {l.children && <ChevronDown {...icon} aria-hidden="true" className="ml-1 size-4 transition-transform dur-fast group-hover/menu:rotate-180 group-focus-within/menu:rotate-180" />}
               </Link>
+              {l.children && (
+                <div className="nav-drop">
+                  <ul className="flex min-w-56 flex-col rounded-card bg-tone-surface p-2 text-tone-ink shadow-float">
+                    {l.children.map((c) => (
+                      <li key={c.href}>
+                        <Link href={c.href} className={panelLink}>
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -59,14 +75,14 @@ export function Nav() {
         <div id={PANEL_ID} className="nav-panel lg:hidden">
           <div className="min-h-0 overflow-hidden">
             <ul className="nav-panel-max overflow-y-auto px-2 pb-2">
-              {[...nav.main, ...nav.sheetExtra].map((l, i) => (
+              {[...nav.main.flatMap((l) => [l, ...(l.children ?? []).map((c) => ({ ...c, sub: true }))]), ...nav.sheetExtra].map((l, i) => (
                 <li key={l.href} className="nav-item flex items-center gap-2" style={{ "--i": i } as CSSProperties}>
                   {i === 0 && (
                     <Button href={nav.quote.href} className="order-2 sm:hidden">
                       {nav.quote.label}
                     </Button>
                   )}
-                  <Link href={l.href} {...external(l.href)} className={`${panelLink} min-w-0 flex-1`}>
+                  <Link href={l.href} {...external(l.href)} className={`${panelLink} min-w-0 flex-1 ${"sub" in l ? "pl-8 text-tone-ink-2" : ""}`}>
                     {l.label}
                   </Link>
                 </li>

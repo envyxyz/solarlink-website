@@ -39,10 +39,9 @@ export function InnerPage({ doc }: { doc: PageDoc }) {
   const wa = outletWhatsApp("lahore");
 
   const related = doc.related && doc.related.length > 0 && (
-    <section className={reading ? undefined : "page-width"}>
-      <div className={reading ? undefined : "grid gap-6 lg:grid-cols-12 lg:gap-10"}>
-        <h2 className={reading ? "mb-4 text-h3" : "text-h3 lg:col-span-4"}>{ui.page.related}</h2>
-        <ul className="-mx-2 flex flex-wrap lg:col-span-8">
+    <section aria-label={ui.page.related} className={reading ? undefined : "page-width"}>
+      <div>
+        <ul className="-mx-2 flex flex-wrap justify-center">
           {doc.related.map((r) => (
             <li key={r.href}>
               <Button variant="text" href={r.href} className="px-2 pr-6">
