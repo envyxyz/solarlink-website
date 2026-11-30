@@ -7,6 +7,7 @@ import { external } from "@/lib/external";
 import { ChevronDown } from "lucide-react";
 import { icon } from "@/components/ui/icons";
 import { MenuButton } from "./NavMenu";
+import { NavFade } from "./NavFade";
 import { NavShrink } from "./NavShrink";
 
 const PANEL_ID = "nav-panel";
@@ -19,7 +20,7 @@ const link = "focus-ring dur-fast inline-flex min-h-control items-center rounded
  */
 export function Nav() {
   return (
-    <header>
+    <header className="nav-fade">
       <nav
         data-nav
         aria-label={nav.mainLabel}
@@ -92,6 +93,7 @@ export function Nav() {
         </div>
       </nav>
       <NavShrink />
+      <NavFade />
     </header>
   );
 }
