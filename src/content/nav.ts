@@ -63,6 +63,7 @@ export const nav = {
 export const footer = {
   outletsTitle: "Outlets",
   headOffice: "Head office",
+  cityOffice: "City office",
   outletRole: "Company outlet",
   hoursTitle: "Hours",
   callLabel: "Call",

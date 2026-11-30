@@ -6,7 +6,9 @@ export const outletsSection = {
   leadWalkIn: "Three shops. Walk in and talk to us.",
   directions: "Get directions",
   call: "Call this shop",
-  message: "Message on WhatsApp",
+  /** Visible label. The link's accessible name is this plus `messageHidden`: "WhatsApp this shop". */
+  message: "WhatsApp",
+  messageHidden: " this shop",
   /** Google Maps search, built from the confirmed address. */
   mapsSearch: "https://www.google.com/maps/search/?api=1&query=",
   whatsappText: "Assalam o Alaikum SolarLink. I would like to visit your shop. Please share the best time.",
