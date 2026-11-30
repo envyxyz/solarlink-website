@@ -1,9 +1,11 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { defaultState, sanitize, type StateConfig, type ToolState } from "@/lib/tools/state";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
+import type { CalcSet } from "@/components/calculator/CalcProvider";
+import type { CalcState } from "@/lib/calc/types";
+import { defaultState, fitProject, fromCalcState, sanitize, toCalcState, toolView, type StateConfig, type ToolState } from "@/lib/tools/state";
 
-const KEY = "solarlink.tools.v1";
+const KEY = "solarlink.tools.v2"; // v1 is ignored, not migrated
 const subs = new Set<() => void>();
 let client: ToolState | null = null;
 let server: ToolState | null = null;
@@ -23,11 +25,11 @@ function subscribe(fn: () => void) {
 }
 
 /**
- * The state every tool shares, kept in localStorage. The server and the first client render use the starting values
- * (no mismatch); the saved values arrive right after hydration. `update` takes a change, sanitises it and saves it.
+ * The saved state in localStorage. The server and the first client render use the starting values (no mismatch); the
+ * saved values arrive right after hydration. `write` takes a change, sanitises it and saves it. Keep `config` stable.
  */
-export function useToolState(config: StateConfig) {
-  const read = () => {
+function useStore(config: StateConfig) {
+  const read = useCallback(() => {
     if (client) return client;
     let raw: unknown = null;
     try {
@@ -36,16 +38,41 @@ export function useToolState(config: StateConfig) {
       // private mode or bad JSON: start fresh
     }
     return (client = sanitize(raw, config));
-  };
-  const state = useSyncExternalStore(subscribe, read, () => (server ??= defaultState(config)));
-  const update = (change: (s: ToolState) => ToolState) => {
-    client = sanitize(change(read()), config);
-    try {
-      localStorage.setItem(KEY, JSON.stringify(client));
-    } catch {
-      // storage full or blocked: the tool still works for this visit
-    }
-    subs.forEach((f) => f());
-  };
-  return { state, update, reset: () => update(() => defaultState(config)) };
+  }, [config]);
+  const saved = useSyncExternalStore(subscribe, read, () => (server ??= defaultState(config)));
+  const write = useCallback(
+    (change: (s: ToolState) => ToolState) => {
+      client = sanitize(change(read()), config);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(client));
+      } catch {
+        // storage full or blocked: the tool still works for this visit
+      }
+      subs.forEach((f) => f());
+    },
+    [config, read],
+  );
+  return { saved, write };
+}
+
+/** The state every tool shares. `city` is always one of `config.cities` here, even after the calculator saved another city. */
+export function useToolState(config: StateConfig) {
+  const { saved, write } = useStore(config);
+  const update = (change: (s: ToolState) => ToolState) => write((previous) => fitProject(previous, change(previous)));
+  return { state: toolView(saved, config), update, reset: () => update(() => defaultState(config)) };
+}
+
+/** The same saved state as the calculator's `CalcState` and `set`, for CalcProvider. */
+export function useCalcState(config: StateConfig): [CalcState, CalcSet] {
+  const { saved, write } = useStore(config);
+  const state = useMemo(() => toCalcState(saved), [saved]);
+  const set = useCallback<CalcSet>(
+    (change) =>
+      write((previous) => {
+        const current = toCalcState(previous);
+        return fromCalcState(previous, typeof change === "function" ? change(current) : { ...current, ...change });
+      }),
+    [write],
+  );
+  return [state, set];
 }
