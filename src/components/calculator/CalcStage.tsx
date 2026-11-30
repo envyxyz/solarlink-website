@@ -92,7 +92,7 @@ export function CalcStage({ variant }: CalcStageProps) {
       data-variant={variant}
       data-project={project}
       data-mode={mode}
-      className={`relative isolate overflow-hidden rounded-stage bg-sunken ${full ? "mx-auto" : "aspect-21/9"}`}
+      className={`relative isolate overflow-hidden rounded-stage bg-surface${full ? "mx-auto" : "aspect-21/9"}`}
       style={
         full
           ? { aspectRatio: `${base.outside.width} / ${base.outside.height}`, width: `min(100cqw, ${(100 * base.outside.width) / base.outside.height}cqh)` }

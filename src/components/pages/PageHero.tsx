@@ -7,7 +7,7 @@ import type { PageImage } from "@/content/pages/types";
 import { preview } from "@/lib/facts";
 
 /** Parent crumb from the path: the first segment's hub, or Resources for a top-level guide. */
-function trailFor(doc: PageDoc): Crumb[] {
+export function trailFor(doc: PageDoc): Crumb[] {
   const parts = doc.path.split("/").filter(Boolean);
   const topLevel = parts.length === 1;
   const parentKey = topLevel ? (doc.kind === "guide" ? "resources" : null) : parts[0];

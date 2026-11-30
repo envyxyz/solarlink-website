@@ -10,6 +10,7 @@ import { Projects } from "@/components/home/Projects";
 import { Reviews } from "@/components/home/Reviews";
 import { Services } from "@/components/home/Services";
 import { ShopPreview } from "@/components/home/ShopPreview";
+import { SiteFrame } from "@/components/site/SiteFrame";
 import { faqSection, reviewsSection } from "@/content";
 import { shownList } from "@/lib/facts";
 import { allOutletsLd, breadcrumbLd, faqLd, organizationLd, websiteLd } from "@/lib/jsonld";
@@ -20,19 +21,21 @@ export const metadata = buildMetadata("home");
 export default function HomePage() {
   const questions = shownList(faqSection.items);
   return (
-    <main id="main">
-      <Hero />
-      <BrandBelt />
-      <About />
-      <LinkSection />
-      <Services />
-      <Reviews items={shownList(reviewsSection.items)} />
-      <ShopPreview />
-      <Projects />
-      <Outlets />
-      <Faq />
-      <ClosingCall />
-      <JsonLd data={[organizationLd(), websiteLd(), ...allOutletsLd(), ...(questions.length ? [faqLd(questions)] : []), breadcrumbLd([])]} />
-    </main>
+    <SiteFrame>
+      <main id="main">
+        <Hero />
+        <BrandBelt />
+        <About />
+        <LinkSection />
+        <Services />
+        <Reviews items={shownList(reviewsSection.items)} />
+        <ShopPreview />
+        <Projects />
+        <Outlets />
+        <Faq />
+        <ClosingCall />
+        <JsonLd data={[organizationLd(), websiteLd(), ...allOutletsLd(), ...(questions.length ? [faqLd(questions)] : []), breadcrumbLd([])]} />
+      </main>
+    </SiteFrame>
   );
 }

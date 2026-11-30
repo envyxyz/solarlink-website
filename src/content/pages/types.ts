@@ -35,8 +35,7 @@ export type PageBlock =
   /** A calculator island (src/components/tools), lazy-loaded. bill and net-billing show an awaiting state until the tariff data is verified. */
   | { type: "tool"; tool: ToolId; heading: string; lead?: string };
 
-/** "calculator" is the immersive solar calculator (src/components/calculator); "solar" is the older SolarTool, kept for other pages. */
-export type ToolId = "load" | "battery" | "solar" | "bill" | "net-billing" | "calculator";
+export type ToolId = "load" | "battery" | "solar" | "bill" | "net-billing";
 
 export type PageDoc = {
   /** Must exist in src/routes.ts, with its trailing slash. */
@@ -53,6 +52,8 @@ export type PageDoc = {
   /** Decorative blurred photo behind a text card in hub lists (no real photo yet). */
   backdrop?: PageImage;
   blocks: PageBlock[];
+  /** "calculator": the app layout (header bar and calculator only; no hero, blocks, closing call, footer or dock). */
+  layout?: "calculator";
   /** Links to other built pages, by their final URL. */
   related?: { label: string; href: string }[];
   confirmed: boolean;

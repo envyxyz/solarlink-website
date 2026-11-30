@@ -118,6 +118,8 @@
   --section: clamp(4.5rem, 9vw, 9rem);
   --control: 2.75rem; /* 44px */
   --control-lg: 3.25rem; /* 52px */
+  --bar: 3.75rem; /* the calculator page header bar: a 44px control with 8px above and below */
+  --calc-strip: 18rem; /* the calculator's sticky strip on phones, for scroll padding */
 
   /* shape */
   --r-stage: clamp(1.5rem, 3vw, 2.5rem);
@@ -258,6 +260,7 @@
   --spacing-section: var(--section);
   --spacing-control: var(--control);
   --spacing-control-lg: var(--control-lg);
+  --spacing-bar: var(--bar);
 
   --breakpoint-2xl: 90rem;
   --breakpoint-3xl: 112rem; /* 1792px: side headings drop to two columns on wide screens */

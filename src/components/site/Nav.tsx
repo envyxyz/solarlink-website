@@ -16,16 +16,19 @@ const link = "focus-ring dur-fast inline-flex min-h-control items-center rounded
 /**
  * Floating glass pill: wordmark, six links, one primary button. After 80px of scroll it springs narrower into an island and the wordmark becomes the S emblem.
  * Under 64rem the links live in a panel the pill grows into (disclosure, not a modal). Server component; MenuButton and NavShrink are the client leaves.
+ * `bar` (the calculator page): the same header as a bar fixed across the top of the window; it never becomes an island.
  */
-export function Nav() {
+export function Nav({ variant = "float" }: { variant?: "float" | "bar" }) {
+  const bar = variant === "bar";
   return (
     <header>
       <nav
         data-nav
         aria-label={nav.mainLabel}
-        className="glass nav-width nav-morph data-small:nav-island fixed left-1/2 top-6 z-50 -translate-x-1/2 rounded-nav"
+        data-variant={variant}
+        className={bar ? "glass fixed inset-x-0 top-0 z-50" : "glass nav-width nav-morph data-small:nav-island fixed left-1/2 top-6 z-50 -translate-x-1/2 rounded-nav"}
       >
-        <div data-row className="flex items-center justify-between gap-4 py-2 pl-5 pr-2">
+        <div data-row className={`flex items-center justify-between gap-4 py-2 ${bar ? "px-4 lg:px-6" : "pl-5 pr-2"}`}>
         <div data-fit className="flex flex-1">
           <Link href="/" aria-label={nav.homeLabel} className="group press hit-area relative flex items-center rounded-pill py-2 focus-visible:outline-none">
             <picture className="focus-ring-group block rounded-pill transition-opacity dur-island ease-soft in-data-small:opacity-0">
@@ -91,7 +94,7 @@ export function Nav() {
           </div>
         </div>
       </nav>
-      <NavShrink />
+      {!bar && <NavShrink />}
     </header>
   );
 }

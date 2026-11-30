@@ -1,4 +1,3 @@
-import { CalculatorIsland } from "@/components/calculator/CalculatorIsland";
 import { ToolIsland } from "@/components/tools/ToolIsland";
 import { toolConfig } from "@/components/tools/toolConfig";
 import { Button } from "@/components/ui/Button";
@@ -14,14 +13,6 @@ const { awaiting } = toolsContent;
  */
 export function ToolBlock({ block }: { block: Extract<PageBlock, { type: "tool" }> }) {
   const lead = block.lead && <p className="max-w-lead text-lead text-tone-ink-2">{block.lead}</p>;
-  if (block.tool === "calculator") {
-    return (
-      <div className="flex flex-col gap-8">
-        {lead}
-        <CalculatorIsland />
-      </div>
-    );
-  }
   if (block.tool === "bill" || block.tool === "net-billing") {
     return (
       <div className="flex flex-col gap-8">

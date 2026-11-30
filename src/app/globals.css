@@ -572,6 +572,11 @@
   font-variation-settings: "wdth" var(--t-figure-wdth);
 }
 
+/* The calculator app: the left column fills the window under the header bar. The phone strip only sticks when the
+   window is tall enough to leave room for the options (landscape phones and 200% zoom do not). */
+@utility calc-fixed { height: calc(100svh - var(--bar)); }
+@custom-variant roomy (@media (min-height: 35rem));
+
 /* Short desktop windows (1280 by 720): the hero tightens so both cards fit. */
 @custom-variant short (@media (min-width: 64rem) and (max-height: 50rem));
 
@@ -649,6 +654,14 @@
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--spacing) * 24);
+  }
+  /* The calculator page: focus never lands under the header bar, the phone strip or the stuck summary button. */
+  html:has([data-calc-app]) { scroll-padding-top: calc(var(--bar) + var(--spacing) * 4); }
+  @media (width < 64rem) and (min-height: 35rem) {
+    html:has([data-calc-app]) {
+      scroll-padding-top: calc(var(--bar) + var(--calc-strip));
+      scroll-padding-bottom: calc(var(--spacing) * 24);
+    }
   }
   body {
     font-size: var(--t-body-size);

@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
+import { CalculatorPage } from "@/components/pages/CalculatorPage";
 import { InnerPage } from "@/components/site/InnerPage";
+import { SiteFrame } from "@/components/site/SiteFrame";
 import { pageDocs, type PageDoc } from "@/content/pages";
 import { shownList } from "@/lib/facts";
 import { metadataFor } from "@/lib/seo";
@@ -26,5 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function InnerRoute({ params }: { params: Promise<{ slug: string[] }> }) {
   const doc = find((await params).slug);
   if (!doc) notFound();
-  return <InnerPage doc={doc} />;
+  if (doc.layout === "calculator") return <CalculatorPage doc={doc} />;
+  return (
+    <SiteFrame>
+      <InnerPage doc={doc} />
+    </SiteFrame>
+  );
 }

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { InnerPage } from "@/components/site/InnerPage";
+import { SiteFrame } from "@/components/site/SiteFrame";
 import { kitPages } from "@/content/kit";
 import type { PageKind } from "@/content/pages";
 
@@ -12,5 +13,9 @@ export const generateStaticParams = () => Object.keys(kitPages).map((kind) => ({
 export default async function KitPageTemplate({ params }: { params: Promise<{ kind: string }> }) {
   const doc = kitPages[(await params).kind as PageKind];
   if (!doc) notFound();
-  return <InnerPage doc={doc} />;
+  return (
+    <SiteFrame>
+      <InnerPage doc={doc} />
+    </SiteFrame>
+  );
 }
