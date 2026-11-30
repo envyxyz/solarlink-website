@@ -34,9 +34,22 @@ const BANNED = [
   [/years in business/i, "years in business"],
   [/since\s+20\d\d/i, "years in business"],
   [/tier[\s-]?1/i, "Tier-1"],
-  [/authori[sz]ed\s+(?:dealer|installer|distributor)/i, "authorised dealer or installer"],
+  [/authori[sz]ed\s+(?:dealer|installer|distributor)/i, "authorised dealer, installer or distributor"],
 ];
 const PLACEHOLDER = "[confirm with client]";
+
+// The only claims the client fact sheet lets through, and only where the content's `source` names that sheet.
+// Everything else in BANNED applies to sourced content too.
+const SHEET = /client fact sheet/i;
+const SHEET_CLAIMS = [
+  /\b(?:2|5|12|25)[- ]?years?\s+warranty\b/gi,
+  /\bsince\s+2018\b/gi,
+  /\bauthori[sz]ed\s+distributor\b/gi,
+];
+/** Sheet phrases found in sourced content. Built HTML carries no source, so --post allows exactly these. */
+const cleared = new Set();
+const sheetPhrases = (text) => SHEET_CLAIMS.flatMap((re) => text.match(re) ?? []);
+const drop = (text, allowed) => SHEET_CLAIMS.reduce((t, re) => t.replace(re, (m) => (allowed(m) ? " " : m)), text);
 
 const claimsIn = (text, where) => {
   for (const [re, why] of BANNED) if (re.test(text)) fail(`${where}: banned claim (${why}) matches ${re}`);
@@ -57,22 +70,23 @@ const unconfirmed = new Set();
 const publicStrings = new Set();
 const textLeaves = [];
 
-function walk(v, path) {
+function walk(v, path, source = "") {
+  if (typeof v?.source === "string") source = v.source;
   if (isNode(v)) {
     if (typeof v.source !== "string" || v.source.trim().length < 5) fail(`${path}: fact has no source`);
     const own = leaves(v);
     // shownAsEstimate: unconfirmed, but the UI labels the result an estimate and names the assumption.
     const shown = v.confirmed || v.shownAsEstimate === true;
     own.forEach((s) => (shown ? publicStrings.add(s) : unconfirmed.add(s)));
-    textLeaves.push(...own.map((s) => [path, s]));
+    textLeaves.push(...own.map((s) => [path, s, source]));
     // Children inside a flagged node that are themselves facts inherit nothing: walk them too.
     return;
   }
-  if (Array.isArray(v)) return v.forEach((x, i) => walk(x, `${path}[${i}]`));
-  if (v && typeof v === "object") return Object.entries(v).forEach(([k, x]) => walk(x, `${path}.${k}`));
+  if (Array.isArray(v)) return v.forEach((x, i) => walk(x, `${path}[${i}]`, source));
+  if (v && typeof v === "object") return Object.entries(v).forEach(([k, x]) => walk(x, `${path}.${k}`, source));
   if (typeof v === "string") {
     publicStrings.add(v);
-    textLeaves.push([path, v]);
+    textLeaves.push([path, v, source]);
   }
 }
 
@@ -90,7 +104,17 @@ async function checkContent() {
   if (d.short.value.length > 160) fail(`business.descriptions.short is ${d.short.value.length} chars, max 160`);
   if (d.medium.value.length > 300) fail(`business.descriptions.medium is ${d.medium.value.length} chars, max 300`);
   if (d.long.value.length > 750) fail(`business.descriptions.long is ${d.long.value.length} chars, max 750`);
-  for (const [where, s] of textLeaves) claimsIn(s, where);
+  for (const [where, s, source] of textLeaves) {
+    const sheet = SHEET.test(source);
+    if (sheet) sheetPhrases(s).forEach((p) => cleared.add(p.toLowerCase()));
+    claimsIn(sheet ? drop(s, () => true) : s, where);
+  }
+  // Page docs are not imported here (they use path aliases): a file counts when its source line names the sheet.
+  const docs = "src/content/pages/docs";
+  for (const f of existsSync(docs) ? readdirSync(docs) : []) {
+    const code = readFileSync(join(docs, f), "utf8");
+    if (/\bsource\b\s*[:=]\s*["'`][^"'`\n]*client fact sheet/i.test(code)) sheetPhrases(code).forEach((p) => cleared.add(p.toLowerCase()));
+  }
   for (const o of c.outlets) if (/rawalpindi/i.test(JSON.stringify(o))) fail(`outlet ${o.slug}: Rawalpindi is closed`);
   if (JSON.stringify(c.outlets.map((o) => o.slug)) !== JSON.stringify(["lahore", "islamabad", "sargodha"])) fail("outlets must be Lahore, Islamabad, Sargodha");
   return c;
@@ -120,7 +144,7 @@ function checkOut(c) {
     if (text.includes(PLACEHOLDER)) fail(`${rel}: contains ${PLACEHOLDER}`);
     if (awaiting && text.includes(awaiting)) fail(`${rel}: contains the "${awaiting}" chip (review builds only)`);
     for (const [s, re] of leakRes) if (re.test(text)) fail(`${rel}: unconfirmed fact shown: ${s}`);
-    if (/\.(html|txt|xml)$/.test(p)) claimsIn(text, rel);
+    if (/\.(html|txt|xml)$/.test(p)) claimsIn(drop(text, (m) => cleared.has(m.toLowerCase())), rel);
     if (p.endsWith(".html")) {
       pages++;
       const is404 = /(^|\/)(404|_not-found)(\/index)?\.html$/.test(rel);

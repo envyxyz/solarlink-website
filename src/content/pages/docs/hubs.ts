@@ -40,14 +40,15 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
       { type: "prose", heading: "Which service fits you", paragraphs: [
         "A solar service is a bundle: the survey, the design, the equipment, the work on site and the paperwork with your electricity company. We split the pages below by who the customer is, because a home, a shop, a factory and a farm each use power at different hours and need different answers.",
         "A home mostly needs to cut a monthly bill and, in some areas, keep the fans and the fridge running through a power cut. A shop or an office uses most of its power while it's open, so the sun and the load line up. A factory has a much bigger load and often a three-phase supply. A farm cares about the pump. If you're not sure which fits, start with the page closest to you and message the shop; they'll point you the right way.",
+        "By size: homes from 1.2 kW to 25 kW, commercial systems from 25 kW to 100 kW for shops, offices and small industrial units, industrial plants from 100 kW to 1 MW for factories, and solar tubewells from 3.5 HP to 45 HP. The site survey is free and the quotation is written, as a PDF.",
         "Net metering is its own service because it's its own job. It means applications, a design file, an inspection and a two-way meter, and it moves at your electricity company's pace. We prepare and file it for you, whichever system you choose.",
       ] },
     ],
     after: [
       { type: "steps", heading: "How every job runs", items: [
         { title: "Send a recent bill", text: "A photo of your last electricity bill, or several months of units if you have them, is enough to start." },
-        { title: "Site survey", text: "We check the roof or the ground, the shade, the meter and the electrical panel." },
-        { title: "Design and quote", text: "You get the system size, the equipment by model and a written, itemised quote." },
+        { title: "Free site survey", text: "We check the roof or the ground, the shade, the meter and the electrical panel. The survey is free." },
+        { title: "Design and written PDF quotation", text: "You get the system size, the equipment by model and a written, itemised quotation as a PDF." },
         { title: "Supply and installation", text: "Panels, inverter, structure and cabling, installed on site." },
         { title: "Net metering and after-sales", text: "We file the application and look after the system once it is running." },
       ] },
@@ -69,7 +70,7 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
       { type: "prose", heading: "What a solar system costs, and why we don't print a number", paragraphs: [
         "The search is usually 'solar system price in Pakistan', and the honest answer is that no single figure is right. Panel prices, inverter prices and the rupee move, and two houses with the same size system can need different structures, cable runs and protection. A price printed here today would be wrong in a month, and it would anchor you to a system that may not fit your roof.",
         "What we can do is list what decides it. The size in kW comes first. The inverter type is next: on-grid is the cheapest, hybrid costs more because of the inverter and the battery, and off-grid needs the biggest battery. The brand and model of the panels and inverter matter, as does the mounting structure (a flat concrete roof, a tin roof and open ground all differ), the length of the cable runs, the protection gear and earthing, and the net metering paperwork. Send us a recent electricity bill and we'll turn those into one itemised quote after a survey.",
-        "Then pick the type, then the size. The three type pages explain how each system works and who it suits. The five size pages say what each kW band is typically used for.",
+        "Then pick the type, then the size. The three type pages explain how each system works and who it suits. The five size pages say what each kW band is typically used for. SolarLink supplies home systems from 1.2 kW to 25 kW, commercial systems from 25 kW to 100 kW and industrial plants from 100 kW to 1 MW, each after a free site survey and with a written PDF quotation.",
       ] },
       { type: "facts", heading: "What a system makes in a year", items: [
         { label: "3 kW", value: "About 4,400 kWh a year in Lahore" },
@@ -95,13 +96,15 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
   }),
   hub({
     path: "/products/", title: "Solar Products in Pakistan | SolarLink",
-    description: "Solar panels, inverters, batteries and mounting parts from SolarLink shops in Lahore, Islamabad and Sargodha. Ask your nearest shop what is in stock today.",
+    description: "Solar panels, inverters, batteries, structures, cables and protection from SolarLink's online store and shops in Lahore, Islamabad and Sargodha. Brands listed.",
     h1: "Solar products", heading: "What we supply", image: pics.panel, from: all.products,
-    lead: "Panels, inverters, batteries and the parts that hold a system together.",
+    lead: "Panels, inverters, batteries and the parts that hold a system together, from our online store and our shops.",
     before: [
       { type: "prose", heading: "What goes into a solar system", paragraphs: [
         "Four kinds of product make a working system. Panels turn sunlight into direct current. An inverter turns that into the power your building uses and manages the connection to the grid. A battery, on hybrid and off-grid systems, stores the surplus for the evening and for power cuts. And the structure, cables, breakers and earthing hold it all together and keep it safe. The pages below cover each in turn.",
-        "SolarLink shops supply these over the counter as well as installing them, so you can buy a part for an existing system or ask us to supply and fit a whole one. Stock and prices change often, so we don't list them online. Call or message the shop nearest you and ask for what you need.",
+        "SolarLink shops supply these over the counter as well as installing them, so you can buy a part for an existing system or ask us to supply and fit a whole one. Stock and prices change often, so we don't list them here. Browse the online store, or call or message the shop nearest you and ask for what you need.",
+        "The full range is solar panels; hybrid, on-grid and PV inverters; lithium-ion batteries and UPS; mounting structures; DC wires and AC cables; AC and DC breakers; lightning arresters; and earthing wire and earthing chemical. We sell panels from Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko, and inverters from Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech.",
+        "SolarLink is an authorised distributor for Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, WSE Batteries, Hopetrek, Voltax Power, Baykee, Novatech and Trox.",
         "When you compare quotes, compare the same things. Ask for the make and model of every panel and inverter, the rated power in watts and kW, the maker's data sheet, and the warranty in writing from the manufacturer. A low price that leaves out the structure or the protection gear isn't the same offer as a higher one that includes them.",
       ] },
     ],
@@ -110,7 +113,9 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
       { type: "brands", heading: "Brands" },
       faq("Questions about products", [
         ["Do you sell products without installing them?", "Yes. The shops supply panels, inverters, batteries and other items such as UPS units over the counter."],
-        ["Which brands do you stock?", "Stock changes, and the brand list is still being confirmed with the client. Ask the shop what is available today."],
+        ["Which brands do you sell?", "Panels: Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko. Inverters: Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech. Stock changes, so ask the shop or check the online store for what is available today."],
+        ["Which brands are you an authorised distributor for?", "Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, WSE Batteries, Hopetrek, Voltax Power, Baykee, Novatech and Trox."],
+        ["What warranty do the products carry?", "Panels carry a 12-year product warranty and a 25-year performance warranty. Inverters rated IP20 or IP21 carry 2 years on parts, and inverters rated IP65 or IP66 carry 5 years with replacement."],
         ["Can you check a quote I already have?", "Send it to us. We'll look at whether the components, the structure and the protection are all listed, and say what's missing."],
       ]),
     ],
@@ -118,12 +123,12 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
   }),
   hub({
     path: "/outlets/", title: "Outlets in Lahore, Islamabad and Sargodha | SolarLink",
-    description: "Find a SolarLink shop: head office on The Mall in Lahore, plus shops in Islamabad (I-14/3) and Sargodha (Company Bagh). Call, message or walk in.",
+    description: "Find a SolarLink shop: the Lahore shop on The Mall, plus shops in Islamabad (I-14/3) and Sargodha (Company Bagh). Call, message or walk in.",
     h1: "Outlets", heading: "Find a shop", image: pics.hero, from: all.outlets,
-    lead: "Our head office in Lahore and shops in Islamabad and Sargodha.",
+    lead: "Our shops in Lahore, Islamabad and Sargodha.",
     before: [
       { type: "prose", heading: "Where to find SolarLink", paragraphs: [
-        "SolarLink has three shops. The head office is in Lahore, on The Mall, and the other two are in Islamabad and Sargodha. Each one supplies panels, inverters and batteries, designs and installs systems, and files net metering applications with the local electricity company. Walk in, call or send a message on WhatsApp.",
+        "SolarLink has three shops: in Lahore, on The Mall, and in Islamabad and Sargodha. Each one supplies panels, inverters and batteries, designs and installs systems, and files net metering applications with the local electricity company. Walk in, call or send a message on WhatsApp.",
         `Addresses: ${outletLines.join(" ")} Phone numbers, WhatsApp numbers and opening hours sit on each shop's page.`,
         "Pick the shop nearest your property. The shop knows the local company, LESCO in Lahore, IESCO in Islamabad and FESCO in Sargodha, and how its sub-divisions handle net metering files. If you're between two, call the one you can reach more easily and ask whether they cover your area.",
       ] },
@@ -132,7 +137,7 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
       faq("Questions about our shops", [
         ["Can I just walk in?", "Yes. Opening hours are on each shop's page. A call or a message first saves a wasted trip if you want to see a particular product."],
         ["Do all shops do the same work?", "They supply products, design and install systems and file net metering applications. The Sargodha shop also works on farm and tubewell systems."],
-        ["Where is the Lahore head office?", "At Munawar Center, on The Mall, opposite the State Bank building. It is the only SolarLink shop in Lahore."],
+        ["Where is the Lahore shop?", "At Munawar Center, on The Mall, opposite the State Bank building. It is the only SolarLink shop in Lahore."],
         ["Do you have a shop where I live?", "If it isn't Lahore, Islamabad or Sargodha, message the nearest shop and ask whether we can cover your site."],
       ]),
     ],

@@ -6,6 +6,18 @@ Full evidence, with the page each claim came from:
 - `docs/research/content-inventory/claims-to-confirm.md` (843 rows: home, about, services, products, outlets, FAQs)
 - `docs/research/content-inventory/claims-to-confirm-content.md` (113 rows: projects, blog, guides, calculator)
 
+## Cleared by the client fact sheet, 30 Nov 2026
+
+Allowed only as the sheet states them (top of `../growth/Notes/Business Profile.md`), in content whose `source` names "Client fact sheet, 30 Nov 2026". This replaces the older doubts below about these points.
+
+- Warranty: panels 12 years product and 25 years performance; IP20/21 inverters 2 years parts; IP65/66 inverters 5 years replacement.
+- In the solar business since 2018 (company established 2023); team of 26 to 50; about 110 MW installed.
+- Authorised distributor for the brands the sheet lists. Never "authorised dealer" or "authorised installer".
+- Brands sold, system size ranges, tubewells 3.5 to 45 HP, FAKT Exhibition shields 2023 and 2024, Growatt Platinum Partner 2026.
+- Payment by cash, bank transfer, cheque or online transfer; free site survey; written PDF quotation.
+
+The guard lets three patterns through for sourced content: `N years warranty` (N = 2, 5, 12 or 25), `since 2018` and `authorised distributor`. It cannot tell which brand or part a phrase is about, so check that against the sheet. In built HTML it allows only phrases found in sourced content. Still banned: prices, ratings, review counts, payback and savings figures, install times, installment plans, 0% markup, "genuine", "same day", "#1", "top", "trusted", any AEDB or PSA licence claim (not registered).
+
 ## What the old site gets wrong or cannot back up
 
 | Claim | Problem found |

@@ -401,3 +401,45 @@ Open: confirm the Shopify store is live and has the collections `panels`, `inver
 - Waiting for blog posts to be published: the 10 `/blog/<slug>.html` rules still go to `/blog/`; repoint each to `/blog/<slug>/` the day that post ships (and change the blog rule in `redirects-check.mjs`). `/blog/` itself and the other targets must be built before the domain moves. Omitted projects to `/projects/` waits for Ameer.
 - `meta-check` fails on that same `out/`: `/` has no og:image, Organization has no logo, `llms.txt` missing or untitled. These come from files outside this job and were not changed.
 - `docs/GBP.md`, `CITATIONS.md`, `PRD.md`: Rawalpindi removed as an outlet; NAP blocks recopied from `src/content.ts`; PRD records the Shopify store. Open: Lahore postcode (54700 in content, 54000 in LAUNCH-BLOCKERS); Islamabad second WhatsApp 0323-5551795 is the old Rawalpindi number.
+
+## 30 Nov 2026: products and outlets from the client fact sheet
+
+Files: `src/content/pages/docs/products.ts`, `places.ts` (outlet pages only), `hubs.ts` (products and outlets hubs). No page flipped to confirmed. tsc, eslint and `check-content --pre` pass.
+- READY: `/products/solar-panels/` (panel brands, 12 and 25 year warranty from the fact sheet; rest is general background).
+- READY: `/products/inverters/` (brands, distributor list, Growatt Platinum Partner 2026, IP20/21 and IP65/66 warranty).
+- READY: `/products/batteries/` (lithium-ion and UPS sold; Jolta, GWM, WSE distributor).
+- READY: `/products/accessories/` (full parts list). Distributor brands Hopetrek, Voltax Power, Baykee, Novatech and Trox appear on the products hub only, because the sheet gives no category for them.
+- READY: `/products/` hub (range, brands, distributor list, warranty FAQ).
+- READY: `/outlets/` hub (Lahore called the shop, no head office).
+- BLOCKED: `/outlets/lahore/`, `/outlets/islamabad/`, `/outlets/sargodha/`. Each still has an "Areas around" paragraph from the old site marked [confirm with client]. Question: which neighbourhoods and towns does each shop serve? Also: do Islamabad and Sargodha open on Sunday, since Friday is off? The NEPRA net metering text on these pages is AI-compiled research to check against nepra.org.pk before launch.
+
+## 30 Nov 2026: service, system and size pages from the client fact sheet
+
+Source for every SolarLink fact added: Client fact sheet, 30 Nov 2026. Added: size ranges (homes 1.2 to 25 kW, commercial 25 to 100 kW, industrial 100 kW to 1 MW, tubewells 3.5 to 45 HP), free site survey and written PDF quotation in the process steps, warranty lengths, payment methods, brands sold and authorised-distributor lines (residential page), products installed (farm page), since 2018 and about 110 MW (industrial page). The residential confirm-with-client placeholders (warranty, after-sales) are gone. No page was flipped to confirmed. The homepage Farms card moved to confirmed:true with the fact sheet as its source (the fact sheet states tubewells).
+
+- /services/ hub: READY.
+- /services/residential-solar/: READY.
+- /services/commercial-solar/: READY.
+- /services/industrial-solar/: READY.
+- /services/agricultural-solar/: READY.
+- /services/net-metering-support/: READY (unchanged; public NEPRA background only).
+- /solar-systems/ hub: READY.
+- /solar-systems/on-grid/, /hybrid/, /off-grid/: READY.
+- /solar-systems/3kw/, 5kw/, 10kw/, 15kw/, 20kw/: READY.
+- Homepage service cards (src/content/home/services.ts): READY.
+
+Notes: after-sales terms (response time, scope) are still not stated by the client, so the pages only point to the outlet phone and WhatsApp. Install time stays out of every page. Size-page titles keep the word Price (docs/KEYWORD-MAP.md); no price is printed.
+
+## 30 Nov 2026: company pages and homepage about from the client fact sheet
+
+Files: `src/content/pages/docs/company.ts`, `src/content/home/about.ts`, `src/content.ts` (`aboutStats`, `brands`), `scripts/check-content.mjs`, `docs/BANNED-CLAIMS.md`, `CLAUDE.md` rule 9. No page doc was flipped to confirmed. The `aboutStats` facts and the brand list are now confirmed facts with the sheet as source, so production shows four homepage numbers (in place of the three-city list) and the brand belt: check both visually (no screenshots taken). The claim guard lets `N years warranty` (2, 5, 12, 25), "since 2018" and "authorised distributor" through for sheet-sourced content only; checked with a passing and a failing example. `--post` not run (no build). The financing title is now "Paying for Solar: Payment Methods | SolarLink"; `src/routes.ts` still names "solar system on installments" as its primary query.
+
+- `/about-us/`: READY.
+- `/contact-us/`: READY. The Islamabad and Sargodha hours lines in the outlet list stay hidden until the client says whether they open on Sunday; the page text only states the Friday closure.
+- `/get-quote/`: READY.
+- `/faqs/`: READY.
+- `/solar-financing/`: READY (payment methods only; no plan promised).
+- `/warranty-and-support/`: READY. Battery and workmanship terms and the claim process are not stated; the page says to ask in writing.
+- Homepage about section and stats: READY.
+
+Still says head office, pending the client's answer on Lahore: the Lahore outlet `role` and `business.descriptions.long` in `src/content.ts` (outside this job).

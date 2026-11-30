@@ -25,6 +25,7 @@ const CLIENT = "Client, WhatsApp, 16 Nov 2026";
 const AMEER = "Ameer, 13 Nov 2026 (Business Profile)";
 const WEB = "Website says (solarlink.com.pk crawl, 13 Nov 2026), Business Profile. Unconfirmed";
 const TODO = "Business Profile: nothing on file. Ask the client";
+const SHEET = "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)";
 
 const ok = <T>(value: T, source: string): Fact<T> => ({ value, confirmed: true, source });
 const web = <T>(value: T, source = WEB): Fact<T> => ({ value, confirmed: false, source });
@@ -149,9 +150,9 @@ export const business = {
 /** The homepage numbers (section 3). Only confirmed ones show as numbers; with fewer than two the section shows the cities instead. */
 export const aboutStats: { stat: Fact<string | number>; label: string }[] = [
   { stat: ok(outlets.length, CLIENT), label: "Cities with a SolarLink shop" },
-  { stat: todo(), label: "Years installing solar" },
-  { stat: todo(), label: "kW installed" },
-  { stat: todo(), label: "Projects completed" },
+  { stat: ok(2018, SHEET), label: "In the solar business since" },
+  { stat: ok("110 MW", SHEET), label: "Installed in total, approximately" },
+  { stat: ok("26 to 50", SHEET), label: "People in the team" },
 ];
 
 export type Service = Flagged & { slug: string; title: string; short: string; path: string };
@@ -167,19 +168,35 @@ export const services: Service[] = [
 /** `wdth` and `weight` set the wordmark's type (Mona Sans axes) until official logo files arrive. */
 export type Brand = Flagged & { name: string; wdth: number; weight: number };
 const brandRows: [string, number, number][] = [
-  ["Canadian Solar", 110, 650],
-  ["Growatt", 125, 800],
-  ["Fronus", 100, 700],
-  ["LONGi", 125, 800],
+  // Inverter brands sold, then panel brands sold (client fact sheet).
   ["Huawei", 90, 600],
+  ["Sungrow", 110, 700],
   ["GoodWe", 105, 700],
+  ["Growatt", 125, 800],
+  ["Solis", 100, 700],
+  ["Solax", 115, 650],
+  ["Inverex", 90, 700],
+  ["Solarmax", 110, 650],
+  ["Maxpower", 125, 800],
+  ["Infinix", 100, 600],
+  ["Fronus", 100, 700],
+  ["Crown", 110, 800],
+  ["Coretech", 90, 600],
+  ["Canadian Solar", 110, 650],
+  ["Jinko", 125, 800],
+  ["JA Solar", 105, 700],
+  ["LONGi", 125, 800],
+  ["Risen", 90, 700],
+  ["Trina", 115, 650],
+  ["Jolywood", 100, 600],
+  ["Aiko", 125, 800],
 ];
 export const brands: Brand[] = brandRows.map(([name, wdth, weight]) => ({
   name,
   wdth,
   weight,
-  confirmed: false,
-  source: "Website says (brand strip). Which brands are stocked is unconfirmed",
+  confirmed: true,
+  source: SHEET,
 }));
 
 // Products, projects, reviews and questions live in src/content/home/*.ts (re-exported below).

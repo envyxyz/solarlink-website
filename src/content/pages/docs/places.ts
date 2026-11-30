@@ -56,7 +56,7 @@ const L: Copy = {
   area: ["DHA Phases 1 to 9", "Bahria Town, all phases", "Johar Town", "Gulberg", "Model Town", "Garden Town", "Wapda Town", "Cantt and Askari", "Iqbal Town", "Allama Iqbal Town", "Valencia Town", "Shadman", "Faisal Town", "Township", "Cavalry Ground", "Pak Arab Housing Society", "Raiwind Road", "Bedian Road"],
   areaNote: "Lahore",
   title: "Solar Installation in Lahore | Solar Company | SolarLink",
-  description: "SolarLink's head office on The Mall, Lahore: solar systems, panels, inverters and batteries, with LESCO net metering filed for you. Visit, call or message.",
+  description: "SolarLink's shop on The Mall, Lahore: solar systems, panels, inverters and batteries, with LESCO net metering filed for you. Visit, call or message.",
   intro: "Walk in, call or message us about a system, a product or a LESCO net metering application.",
   sun: [
     "Lahore sits at 31.5 degrees north. The Global Solar Atlas (World Bank Group, ESMAP and Solargis, read 23 November 2026) puts a fixed, south-facing array at its best tilt, about 28 degrees, near 1,466 kWh per kW of panels a year, which is 5.1 peak sun hours a day averaged over twelve months. PVGIS, the European Commission's tool, is kinder: about 1,613 kWh per kW with 14% system losses built in. The two sources differ by roughly a tenth, so plan on the lower one.",
@@ -68,7 +68,7 @@ const L: Copy = {
     { label: "Solar for homes", text: "Rooftop systems sized from your LESCO bill, on-grid or hybrid.", href: "/services/residential-solar/" },
     { label: "Solar for business", text: "Shops, offices and commercial sites in Lahore, sized around daytime load.", href: "/services/commercial-solar/" },
     { label: "Net metering support", text: "The LESCO application, approval and commissioning, filed for you.", href: "/services/net-metering-support/" },
-    { label: "Panels, inverters and batteries", text: "Ask the shop what is in stock. Stock and prices change, so none are listed here.", href: "/products/" },
+    { label: "Panels, inverters and batteries", text: "Panels, inverters, batteries, structures, cables and protection, in the shop and on the online store. Stock and prices change, so none are listed here.", href: "/products/" },
     { label: "Solar for farms and tubewells", text: "Farm power and tubewell systems on the edge of the city and beyond. Ask the shop.", href: "/services/agricultural-solar/" },
   ],
   mode: "on-grid",
@@ -87,7 +87,7 @@ const L: Copy = {
     ["How long does a job take?", "The survey sets the schedule, because the roof, the equipment order and the size all change it. The net metering approval runs on LESCO's timetable, not ours, and the shop can tell you where your file stands."],
     ["Will my solar run during a power cut?", "Not if it's on-grid. An on-grid inverter shuts off when the grid fails, as a safety rule for line workers. A hybrid system with a battery keeps chosen loads running; the battery size decides for how long."],
     ["Is net metering available in Lahore?", "Yes, through LESCO, under the NEPRA Prosumer Regulations 2026. Exports are credited at an export rate below the retail rate, so a system sized to your own daytime use usually fits better than one sized to export. The shop files the application for you."],
-    ["Is this the only SolarLink shop in Lahore?", "Yes. The Munawar Center shop on The Mall is both the Lahore shop and the head office."],
+    ["Is this the only SolarLink shop in Lahore?", "Yes. The Munawar Center shop on The Mall is the only one in Lahore."],
   ],
 };
 
@@ -110,7 +110,7 @@ const I: Copy = {
     { label: "Solar for business", text: "Shops, offices and plazas, sized around daytime load.", href: "/services/commercial-solar/" },
     { label: "Net metering support", text: "The IESCO application, approval and commissioning, filed for you.", href: "/services/net-metering-support/" },
     { label: "Hybrid systems", text: "A battery behind a hybrid inverter keeps chosen loads on when the grid drops.", href: "/solar-systems/hybrid/" },
-    { label: "Panels, inverters and batteries", text: "Ask the shop what is in stock. Stock and prices change, so none are listed here.", href: "/products/" },
+    { label: "Panels, inverters and batteries", text: "Panels, inverters, batteries, structures, cables and protection, in the shop and on the online store. Stock and prices change, so none are listed here.", href: "/products/" },
   ],
   mode: "hybrid",
   extra: [],
@@ -123,8 +123,8 @@ const I: Copy = {
     ["Where is the SolarLink shop in Islamabad?", "House No. 514, North Service Road, Sector I-14/3, Islamabad. Phone, WhatsApp and hours are in the box at the top of this page."],
     ["Is net metering available in Islamabad?", "Yes, through IESCO, under the NEPRA Prosumer Regulations 2026. The shop prepares the file, submits it to your IESCO sub-division and follows it through inspection and the two-way meter. Exports are credited at a rate below the retail rate, so size the system to your own daytime use first."],
     ["How many solar panels does an Islamabad home need?", "It comes from your units, not from a rule. A home running two or three air conditioners often lands in the 8 kW to 10 kW range, which is 14 to 18 panels of 580 W, but a bill and a roof visit settle it. Send the last twelve months of units if you have them."],
-    ["Is there a SolarLink office in Rawalpindi?", "No. The Rawalpindi office has closed, and the Islamabad shop on North Service Road is the one to contact. Ask whether we can cover a site on the Rawalpindi side [confirm with client]."],
-    ["Can I pay for a system in parts?", "We don't publish payment terms here. Ask the shop what is available for your case, and see our financing page for what we can say today."],
+    ["Is there a SolarLink office in Rawalpindi?", "No. The Rawalpindi office has closed, and the Islamabad shop on North Service Road is the one to contact. Message the Islamabad shop to ask whether we can cover your site."],
+    ["How can I pay?", "By cash, bank transfer, cheque or online transfer. We don't publish prices: the site survey is free and you get a written quotation as a PDF."],
     ["Do you serve Bahria Town and DHA Islamabad?", "The old SolarLink site listed both, along with the F, G and E sectors. The shop confirms cover for your plot on the phone, and the survey settles it."],
     ["Which system suits Islamabad, on-grid or hybrid?", "On-grid costs less and suits a home where cuts are short and rare. Hybrid adds a battery, so fans, lights, a fridge and a router keep running through longer outages. Our hybrid page shows how the energy flows."],
   ],
@@ -149,7 +149,7 @@ const S: Copy = {
     { label: "Off-grid systems", text: "How a system with no grid connection is built, for pumps and remote sites.", href: "/solar-systems/off-grid/" },
     { label: "Solar for homes", text: "Rooftop systems for Sargodha homes, on-grid or hybrid.", href: "/services/residential-solar/" },
     { label: "Net metering support", text: "The FESCO application, approval and commissioning, filed for you.", href: "/services/net-metering-support/" },
-    { label: "Panels, inverters and batteries", text: "Ask the shop what is in stock. Stock and prices change, so none are listed here.", href: "/products/" },
+    { label: "Panels, inverters and batteries", text: "Panels, inverters, batteries, structures, cables and protection, in the shop and on the online store. Stock and prices change, so none are listed here.", href: "/products/" },
   ],
   mode: "off-grid",
   extra: [
@@ -195,7 +195,7 @@ export const outletDocs: PageDoc[] = outlets.map((o) => {
     title: c.title,
     description: c.description,
     h1: `Solar company in ${o.city}`,
-    lead: `${o.role === "head-office" ? "Our head office" : "Our shop"} in ${o.city}${area ? `, ${area}` : ""}. ${c.intro}`,
+    lead: `Our shop in ${o.city}${area ? `, ${area}` : ""}. ${c.intro}`,
     blocks: [
       { type: "facts", heading: "Visit us", items: [
         ...(address ? [{ label: "Address", value: address.join(", ") }] : []),

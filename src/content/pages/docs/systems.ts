@@ -2,6 +2,7 @@
   System pages: the three types (on-grid, hybrid, off-grid) and the five sizes (3, 5, 10, 15, 20 kW). Written 23 Nov 2026.
   The size pages carry price queries, but prices are banned (CLAUDE.md rule 9), so they explain what the size runs,
   how many panels and how much roof it takes, what decides the cost, and route to the sizing card and the WhatsApp quote.
+  SolarLink facts (free survey, written PDF quotation, warranty) come from the Client fact sheet, 30 Nov 2026.
   Yield figures are modelled values from Global Solar Atlas (World Bank Group, ESMAP, Solargis), Lahore to Islamabad,
   per docs/research/agy-2026-11-23/sun.md. Panel maths uses 580 W panels and 2.6 m2 per panel (typical for the class).
 */
@@ -44,11 +45,11 @@ const onGrid = done(make({
       "It does not touch fixed charges, taxes on what you still import, or units used after sunset. Net billing, as reported for the 2026 prosumer regulations, credits exports at a lower rate than you pay for imports, so the best results come from using solar power in the building rather than exporting it.",
     ] },
     { type: "prose", heading: "What to ask in a quote", paragraphs: [
-      "Ask for the inverter's model and its maximum input voltage and current, and the panel's rated power and temperature coefficient. Check that the panel string voltage stays inside the inverter's window on the hottest and coldest day. Ask who handles the net metering application and whether the price includes it. Ask what is covered if the inverter fails in the first years, and who comes out.",
+      "Ask for the inverter's model and its maximum input voltage and current, and the panel's rated power and temperature coefficient. Check that the panel string voltage stays inside the inverter's window on the hottest and coldest day. Ask who handles the net metering application and whether the price includes it. Ask what is covered if the inverter fails in the first years, and who comes out. SolarLink inverters rated IP20 or IP21 carry 2 years on parts; IP65 or IP66 inverters carry 5 years replacement.",
     ] },
     { type: "steps", heading: "How an on-grid job runs", items: [
       { title: "Bill and roof", text: "You send a recent bill and photos of the roof." },
-      { title: "Survey and design", text: "We check area, direction and shade, and choose the size and the inverter." },
+      { title: "Free survey and design", text: "We check area, direction and shade, and choose the size and the inverter. The survey is free." },
       { title: "Installation", text: "Structure, panels, inverter, cabling, protection and earthing." },
       { title: "Net metering", text: "Application, inspection and the bi-directional meter." },
       { title: "Switch-on", text: "The system goes live once the meter is fitted and the agreement signed." },
@@ -103,7 +104,7 @@ const hybrid = done(make({
     ] },
     { type: "steps", heading: "How a hybrid job runs", items: [
       { title: "List what must stay on", text: "Appliance by appliance, with watts and hours. The load calculator helps." },
-      { title: "Survey", text: "Roof, battery location, the electrical panel and where the backup panel can go." },
+      { title: "Free survey", text: "Roof, battery location, the electrical panel and where the backup panel can go. The survey is free." },
       { title: "Design", text: "Array, hybrid inverter, battery capacity and output, and the backup panel wiring." },
       { title: "Installation", text: "Structure, panels, inverter, battery, backup circuit, earthing and protection." },
       { title: "Net metering", text: "Filed if you want to export." },
@@ -160,7 +161,7 @@ const offGrid = done(make({
     ] },
     { type: "steps", heading: "How an off-grid job runs", items: [
       { title: "Load list", text: "Every appliance, its watts, the hours you use it and whether it has a start-up surge." },
-      { title: "Survey", text: "Site, shade, the battery place and the cable runs." },
+      { title: "Free survey", text: "Site, shade, the battery place and the cable runs. The survey is free." },
       { title: "Design", text: "Battery capacity and voltage, array size, charge controller, inverter and protection." },
       { title: "Installation", text: "Structure, panels, controller, batteries, inverter, earthing and a labelled disconnect." },
       { title: "Commissioning", text: "Charging, load tests and a briefing on what to switch off in a poor week." },
@@ -291,7 +292,9 @@ const size = (s: Size): PageDoc => {
         { label: "Roof to plan for", value: `${s.roofM2} square metres of clear roof` },
         { label: "Output, modelled", value: `${s.daily} units a day on average, ${s.yearly} kWh a year` },
         { label: "System types", value: "On-grid, hybrid or off-grid" },
-        { label: "Price", value: "Quoted in writing after a survey" },
+        { label: "Site survey", value: "Free" },
+        { label: "Price", value: "Quoted in a written PDF quotation after the survey" },
+        { label: "Warranty", value: "Panels: 12 years product, 25 years performance. Inverters: IP20/21 2 years parts, IP65/66 5 years replacement" },
       ] },
       { type: "prose", heading: `What a ${kw} kW system suits`, paragraphs: [s.suits, s.runs] },
       { type: "prose", heading: "What it makes, and what that depends on", paragraphs: [
@@ -308,12 +311,12 @@ const size = (s: Size): PageDoc => {
         "The inverter: on-grid costs the least, hybrid more, and the brand and warranty terms change it again. The battery, if any: it is often the biggest single line, and its size depends on the loads you back up. The panels: rating, type and make. The structure and roof work: a flat concrete roof, a tilted metal roof and a ground mount cost different amounts. The cabling, protection and earthing, which rise with distance and with three-phase. And the paperwork: the net metering application and meter fees from your distribution company.",
         "Market rates for panels and inverters move, so a figure quoted last year may not hold. That is why SolarLink gives a written price for your site rather than a number on a web page.",
       ] },
-      { type: "feature", heading: "Get the number for your house", text: "Use the card below to turn your bill into a rough size, then send it on WhatsApp. We confirm the size at a site survey and send a written quote you can compare.", tone: "night" },
+      { type: "feature", heading: "Get the number for your house", text: "Use the card below to turn your bill into a rough size, then send it on WhatsApp. We confirm the size at a site survey and send a written PDF quotation you can compare. The survey is free.", tone: "night" },
       sizingBlock(`Move the slider to your bill. If it lands near ${kw} kW, this page is the one to read; if not, the card will tell you which size to look at.`),
       { type: "steps", heading: "From bill to switch-on", items: [
         { title: "Send a bill", text: "A photo of a recent bill, plus roof photos if you have them." },
-        { title: "Survey", text: "We check the roof, shade, the electrical panel and the meter, and confirm the size." },
-        { title: "Written quote", text: "System size, equipment list and price, so you can compare line by line." },
+        { title: "Free survey", text: "We check the roof, shade, the electrical panel and the meter, and confirm the size. The survey is free." },
+        { title: "Written PDF quotation", text: "System size, equipment list and price, so you can compare line by line." },
         { title: "Installation", text: "Structure, panels, inverter, cabling, protection and earthing, tested before handover." },
         { title: "Net metering", text: "We prepare and file the application with your distribution company." },
       ] },

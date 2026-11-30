@@ -1,7 +1,7 @@
 /*
   Product guides: panels, inverters, batteries, accessories. Written 23 Nov 2026. These explain types and how to choose.
-  No prices, no brand-dealer or stock claims: the shop block and the brands belt stay hidden in production until the
-  client confirms what is stocked. Technical statements are general solar background.
+  No prices and no stock. Brands sold, distributor status, warranty lengths and the product list come from the client fact
+  sheet (30 Nov 2026). Other technical statements are general solar background.
 */
 import { faq, make, pics } from "./shared";
 import type { PageDoc } from "../types";
@@ -9,7 +9,7 @@ import type { PageDoc } from "../types";
 const LASTMOD = "2026-11-23";
 const done = (d: PageDoc): PageDoc => ({ ...d, lastmod: LASTMOD });
 
-const stock = "Products are sold on our online store and in our shops, so this page lists no stock or prices. Shop online, visit your nearest shop or send us a message.";
+const stock = "Products are sold on our online store and in our shops. This page lists no stock or prices: browse the online store, visit your nearest shop or send us a message.";
 
 const panels = done(make({
   path: "/products/solar-panels/", kind: "product",
@@ -33,6 +33,10 @@ const panels = done(make({
     ] },
     { type: "shop", heading: "Panels online", category: "panels" },
     { type: "brands", heading: "Brands" },
+    { type: "prose", heading: "Panel brands we sell", paragraphs: [
+      "SolarLink sells panels from Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko. Ask for the model you want, or tell us your roof and budget and we will suggest one that fits.",
+      "Panel warranty has two parts: a product warranty of 12 years and a performance warranty of 25 years. The product warranty covers defects in the panel itself. The performance warranty covers how much power it must still make as it ages. Both come from the maker, and the terms in the datasheet for the model you buy apply.",
+    ] },
     { type: "prose", heading: "Panel types in plain words", paragraphs: [
       "Almost all rooftop panels sold now are crystalline silicon. Monocrystalline cells are the standard: more efficient and a uniform dark colour. Polycrystalline panels, with a blue speckled look, are older, less efficient and now rare for new systems. You will also meet terms for newer cell designs on datasheets, such as PERC, TOPCon and half-cut cells. Half-cut cells split each cell in two, which lowers resistive losses and lets a panel lose less when a corner is shaded. TOPCon and similar designs add a little more efficiency and a lower temperature loss.",
       "Bifacial panels have a transparent or glass back and collect reflected light. They add output on a bright ground or white roof, and less on a dark roof. They cost more, so ask whether your roof surface makes it worth it.",
@@ -60,7 +64,7 @@ const panels = done(make({
       { label: "Solar calculator", text: "Turn a bill into a system size.", href: "/solar-calculator/" },
     ] },
   ],
-  related: [{ label: "All products", href: "/products/" }, { label: "Solar systems", href: "/solar-systems/" }, { label: "Inverters", href: "/products/inverters/" }, { label: "Get a quote", href: "/get-quote/" }],
+  related: [{ label: "All products", href: "/products/" }, { label: "Solar systems", href: "/solar-systems/" }, { label: "Inverters", href: "/products/inverters/" }, { label: "Our shops", href: "/outlets/" }, { label: "Get a quote", href: "/get-quote/" }],
 }));
 
 const inverters = done(make({
@@ -85,6 +89,10 @@ const inverters = done(make({
     ] },
     { type: "shop", heading: "Inverters online", category: "inverters" },
     { type: "brands", heading: "Brands" },
+    { type: "prose", heading: "Inverter brands we sell", paragraphs: [
+      "SolarLink sells inverters from Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech, in on-grid, hybrid and PV types. We are an authorised distributor for Fronus, Solarmax, Infinix and Maxpower, and Growatt named SolarLink a Platinum Partner in 2026.",
+      "Inverter warranty depends on the protection rating. Inverters rated IP20 or IP21 are for indoor mounting and carry 2 years on parts. Inverters rated IP65 or IP66 are sealed against dust and water and carry 5 years with replacement. Ask which rating the model in your quote has, and read the maker's terms for it.",
+    ] },
     { type: "prose", heading: "The three types", paragraphs: [
       "An on-grid inverter works only with the grid. It has no battery connection and shuts off when the grid fails. It is the cheapest and the simplest, and the one that goes with net metering for most homes and businesses.",
       "A hybrid inverter does that and also manages a battery. It decides between the panels, the battery and the grid, and when the grid fails it can run a backup circuit from the battery and the panels. It costs more, and it has more settings to get right.",
@@ -115,7 +123,7 @@ const inverters = done(make({
       { label: "Batteries", text: "What goes with a hybrid inverter.", href: "/products/batteries/" },
     ] },
   ],
-  related: [{ label: "All products", href: "/products/" }, { label: "Solar systems", href: "/solar-systems/" }, { label: "Solar panels", href: "/products/solar-panels/" }, { label: "Get a quote", href: "/get-quote/" }],
+  related: [{ label: "All products", href: "/products/" }, { label: "Solar systems", href: "/solar-systems/" }, { label: "Solar panels", href: "/products/solar-panels/" }, { label: "Our shops", href: "/outlets/" }, { label: "Get a quote", href: "/get-quote/" }],
 }));
 
 const batteries = done(make({
@@ -140,6 +148,9 @@ const batteries = done(make({
     ] },
     { type: "shop", heading: "Batteries online", category: "batteries" },
     { type: "brands", heading: "Brands" },
+    { type: "prose", heading: "Batteries we sell", paragraphs: [
+      "SolarLink sells lithium-ion batteries and UPS units. We are an authorised distributor for Jolta, GWM and WSE batteries. Tell us the loads you want to back up and we will suggest a battery and an inverter that work together.",
+    ] },
     { type: "prose", heading: "Lithium and lead-acid", paragraphs: [
       "Lithium iron phosphate (LiFePO4) is the usual choice for new systems. It can be discharged deeply every day, holds its capacity over many cycles, is light, and needs almost no care. A built-in battery management system watches voltage, current and temperature.",
       "Lead-acid batteries cost less per kWh at the shop counter. Solar systems use deep-cycle types, tubular flooded, gel or AGM. They are heavy, are normally run no deeper than about half their rating to last, and flooded types need topping up with distilled water. The price gap narrows once you count the usable capacity and the cycles.",
@@ -166,7 +177,7 @@ const batteries = done(make({
       { label: "Off-grid systems", text: "Systems that run on batteries alone.", href: "/solar-systems/off-grid/" },
     ] },
   ],
-  related: [{ label: "All products", href: "/products/" }, { label: "Solar systems", href: "/solar-systems/" }, { label: "Inverters", href: "/products/inverters/" }, { label: "Get a quote", href: "/get-quote/" }],
+  related: [{ label: "All products", href: "/products/" }, { label: "Solar systems", href: "/solar-systems/" }, { label: "Inverters", href: "/products/inverters/" }, { label: "Our shops", href: "/outlets/" }, { label: "Get a quote", href: "/get-quote/" }],
 }));
 
 const accessories = done(make({
@@ -179,7 +190,7 @@ const accessories = done(make({
   blocks: [
     { type: "prose", heading: "The parts that are not panels", paragraphs: [
       "A solar system is more than panels and an inverter. The parts around them decide whether it survives a storm, whether it trips for no reason and whether it is safe to touch. They are also the easiest place for a cheap quote to cut corners, because the buyer cannot see them once the job is finished.",
-      "SolarLink supplies and installs the whole system, so this page lists what a complete job includes and what to ask to see.",
+      "SolarLink supplies and installs the whole system. The shops and the online store sell mounting structures, DC wires, AC cables, AC and DC breakers, lightning arresters, earthing wire and earthing chemical, so you can buy a part for an existing system or have us supply the lot. This page lists what a complete job includes and what to ask to see.",
     ] },
     { type: "facts", heading: "What to look at", items: [
       { label: "Structure", value: "Roof or ground mounting: material, thickness, coating, tilt and fixing method" },
@@ -219,7 +230,7 @@ const accessories = done(make({
       { label: "Industrial solar", text: "How we plan large roofs and ground arrays.", href: "/services/industrial-solar/" },
     ] },
   ],
-  related: [{ label: "All products", href: "/products/" }, { label: "Solar systems", href: "/solar-systems/" }, { label: "Residential solar", href: "/services/residential-solar/" }, { label: "Get a quote", href: "/get-quote/" }],
+  related: [{ label: "All products", href: "/products/" }, { label: "Solar systems", href: "/solar-systems/" }, { label: "Residential solar", href: "/services/residential-solar/" }, { label: "Our shops", href: "/outlets/" }, { label: "Get a quote", href: "/get-quote/" }],
 }));
 
 export const products: PageDoc[] = [panels, inverters, batteries, accessories];

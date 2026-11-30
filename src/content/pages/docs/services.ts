@@ -1,7 +1,8 @@
 /*
   The five service pages. Written 23 Nov 2026. Every doc stays confirmed:false until the client signs off.
-  Public facts (sun yield, NEPRA rules) name their source in the text. No SolarLink price, warranty, time, count or
-  brand-dealer claim appears here; the sizing card and WhatsApp quote carry the price conversation.
+  Public facts (sun yield, NEPRA rules) name their source in the text. SolarLink facts (size ranges, free survey, PDF
+  quotation, warranty, brands, payment, 110 MW, since 2018) come from the Client fact sheet, 30 Nov 2026. No price,
+  install time, rating or licence claim appears here; the sizing card and WhatsApp quote carry the price conversation.
 */
 import { faq, make, pics } from "./shared";
 import type { PageBlock } from "../types";
@@ -20,7 +21,7 @@ export const services = [
     title: "Residential Solar Systems for Homes in Pakistan | SolarLink",
     description: "Residential solar for homes in Lahore, Islamabad and Sargodha: sized from your bill and roof, supplied and installed, net metering filed for you.",
     h1: "Solar for your home",
-    lead: "A system sized to your electricity bill and your roof, supplied and installed by SolarLink, with the net metering paperwork filed for you.",
+    lead: "A system sized to your electricity bill and your roof, from 1.2 kW to 25 kW, supplied and installed by SolarLink, with the net metering paperwork filed for you.",
     image: pics.homes,
     blocks: [
       { type: "prose", heading: "Why homes in Pakistan go solar", paragraphs: [
@@ -39,11 +40,20 @@ export const services = [
       { type: "steps", heading: "From first message to switch-on", items: [
         { title: "Send a recent bill", text: "A photo of your last electricity bill, or the units for the last six months, is enough to start. Summer and winter months differ, so more months give a better answer." },
         { title: "Tell us what you want from it", text: "Lower bill only, or backup through cuts as well? That one answer decides between on-grid and hybrid." },
-        { title: "Site survey", text: "An engineer checks the roof area, direction, shade, structure and the electrical panel and meter, then sizes the system." },
-        { title: "Proposal", text: "You get the system size, the equipment list and the price in writing, so you can compare it with other quotes line by line." },
+        { title: "Free site survey", text: "An engineer checks the roof area, direction, shade, structure and the electrical panel and meter, then sizes the system. The survey is free." },
+        { title: "Written PDF quotation", text: "You get the system size, the equipment list and the price in a written PDF quotation, so you can compare it with other quotes line by line." },
         { title: "Supply and installation", text: "Structure, panels, inverter, cabling, protection and earthing, installed on site and tested." },
         { title: "Net metering", text: "We prepare and file the application with your distribution company and follow it through inspection and the meter change." },
         { title: "Handover", text: "You are shown how to read the inverter app or display and what to clean, and what to do if something trips." },
+      ] },
+      { type: "facts", heading: "What SolarLink offers for homes", items: [
+        { label: "Home system sizes", value: "1.2 kW to 25 kW" },
+        { label: "System types", value: "On-grid, hybrid and off-grid" },
+        { label: "Site survey", value: "Free" },
+        { label: "Quotation", value: "Written, as a PDF" },
+        { label: "Payment", value: "Cash, bank transfer, cheque or online transfer" },
+        { label: "Panel warranty", value: "12 years product, 25 years performance" },
+        { label: "Inverter warranty", value: "IP20/21: 2 years parts. IP65/66: 5 years replacement" },
       ] },
       { type: "facts", heading: "Rough size by monthly units", items: [
         { label: "300 units a month", value: "About 3 kW, 6 panels of 580 W" },
@@ -63,7 +73,7 @@ export const services = [
       ] },
       { type: "prose", heading: "What good equipment means", paragraphs: [
         "Ask for the datasheet of the panel and inverter in the quote: rated power, efficiency, temperature coefficient, and the standards each is tested to. A panel or inverter should also be one the maker supports in Pakistan, because service access matters more at year seven than the sticker does today.",
-        "We do not list brands on this page. Which brands SolarLink stocks is a question for your nearest shop, and the answer can change between orders. Whatever is proposed, you should be able to read its model number on your quote and on the box.",
+        "SolarLink sells panels from Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko, and inverters from Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech. It is an authorised distributor for Fronus, Solarmax, Infinix and Maxpower, among other brands, and a Growatt Platinum Partner for 2026. Whatever is proposed, you should be able to read its model number on your quote and on the box.",
       ] },
       { type: "prose", heading: "What to expect on installation day", paragraphs: [
         "The crew fixes the structure to the roof first, then mounts the panels, then runs DC cables to the inverter and AC cables to your distribution board. Earthing and surge protection go in before the switch-on. Most of the noise is drilling and most of the mess is cable routing, so tell us early if a baby sleeps by day or a part of the roof is used for something else.",
@@ -74,17 +84,17 @@ export const services = [
       ] },
       sizing(),
       faq("Questions about home solar", [
-        ["How much does a residential solar system cost in Pakistan?", "It depends on the size, the equipment, whether it has a battery, and the roof work. We do not quote a price on this page because the same 5 kW can differ a great deal between an on-grid and a hybrid design. Use the sizing card or send a bill on WhatsApp and you will get a written quote for your house."],
+        ["How much does a residential solar system cost in Pakistan?", "It depends on the size, the equipment, whether it has a battery, and the roof work. We do not quote a price on this page because the same 5 kW can differ a great deal between an on-grid and a hybrid design. Use the sizing card or send a bill on WhatsApp and you will get a written PDF quotation for your house, after a free site survey."],
         ["What size solar system do I need for my home?", "Start from your monthly units. As a rule of thumb, divide the units by about 117 to get kW with the sizing card's assumptions. Then limit it by the roof area and the sanctioned load. A site survey confirms the final number."],
         ["How long does residential installation take?", "The crew time depends on the size of the system and how complicated the roof is. The schedule goes in your written proposal, and net metering approval runs on the distribution company's own timetable, which we do not control."],
         ["Will my bill really go to zero?", "No promise of that. Under the 2026 prosumer rules exports are credited at a set rate that is lower than the retail rate, and a connection still has fixed and minimum charges, taxes and the evening units you import. A well-sized system cuts the bill sharply; it does not guarantee a zero."],
         ["What happens to my solar system during load-shedding?", "An on-grid system switches off when the grid fails, as a safety rule. A hybrid system with a battery keeps the loads on the backup circuit running."],
         ["Does SolarLink help with net metering for homes?", "Yes. We prepare the documents, file the application with your distribution company, follow the inspection and attend the meter change."],
-        ["What warranty comes with the system?", "Panels and inverters carry the manufacturer's warranty, and installation work can carry the installer's. Get each term in writing in the quote, with the start date and what it covers. [confirm with client]"],
+        ["What warranty comes with the system?", "Panels carry 12 years product and 25 years performance warranty. Inverters rated IP20 or IP21 carry 2 years on parts; IP65 or IP66 inverters carry 5 years replacement. Get each term in writing in the quote, with the start date and what it covers."],
         ["How many solar panels do I need?", "Divide the system size by the panel rating. A 5 kW system with 580 W panels is 9 panels (8.6 rounded up); a 10 kW system is 18. Each panel is roughly 2.6 square metres, so 10 panels need about 26 square metres of clear roof before you allow for walkways and row spacing."],
         ["What is the payback period?", "It is the system cost divided by the yearly bill saving, so it depends on your tariff slab, how much of the output you use yourself and the price you pay. A household on a high slab with daytime load pays back faster than one on a low slab. Ask for the calculation in the proposal and check its assumptions."],
         ["Can solar panels run an AC in Pakistan?", "Yes. On-grid, the AC runs from the panels in the daytime and from the grid otherwise. A 1.5 ton inverter AC draws roughly 1 to 1.5 kW while the compressor runs, so one AC needs around 2 to 3 panels' worth of output in the sun. Running ACs at night needs a battery sized for it."],
-        ["Does SolarLink provide after-sales support?", "Call or message the shop that installed your system. The terms of support, and how quickly a visit can be arranged, are set out in the paperwork you receive. [confirm with client]"],
+        ["Does SolarLink provide after-sales support?", "Call or message the shop that installed your system. Each shop's phone and WhatsApp number is on its outlet page."],
         ["What is the best solar system for a home in Pakistan?", "There is no single best. For a house with few cuts and a high daytime load, on-grid with net metering is the lowest-cost route. For a house that loses power for hours, hybrid with a battery. The right one is the one your bill and your cuts justify."],
       ]),
       { type: "links", heading: "Read next", items: [
@@ -102,7 +112,7 @@ export const services = [
     title: "Commercial Solar Installation for Businesses | SolarLink",
     description: "Commercial solar for shops, offices, clinics and warehouses in Punjab and Islamabad: designed around daytime load, installed by SolarLink.",
     h1: "Solar for business",
-    lead: "Shops, offices, clinics, schools and warehouses use most of their power in the daytime, which is when solar makes it.",
+    lead: "Shops, offices, clinics, schools and warehouses use most of their power in the daytime, which is when solar makes it. SolarLink builds commercial systems from 25 kW to 100 kW.",
     image: pics.business,
     blocks: [
       { type: "prose", heading: "Why daytime load matters", paragraphs: [
@@ -116,12 +126,20 @@ export const services = [
       { type: "feature", heading: "Built around the hours you are open", text: "We size to the daytime load first and the roof second, so most of what the panels make is used on site.", image: pics.business, tone: "sunken" },
       { type: "steps", heading: "How a commercial job runs", items: [
         { title: "Share your bills", text: "Six to twelve months of bills show seasons, peak demand and the tariff category." },
-        { title: "Site survey", text: "Roof or ground space, structure, shade, the electrical panel, cable routes and access for a crane or lift if needed." },
-        { title: "Design and proposal", text: "System size, layout, inverter choice and protection, with the load and generation assumptions written out." },
+        { title: "Free site survey", text: "Roof or ground space, structure, shade, the electrical panel, cable routes and access for a crane or lift if needed. The survey is free." },
+        { title: "Design and written PDF quotation", text: "System size, layout, inverter choice and protection, with the load and generation assumptions written out, in a written PDF quotation." },
         { title: "Supply", text: "Panels, inverters, structure, cabling and protection are ordered for your design." },
         { title: "Installation", text: "Work is planned around trading hours where the roof allows it." },
         { title: "Net metering", text: "Application, inspection, the bi-directional meter and commissioning, filed and followed for you." },
         { title: "Monitoring and handover", text: "You get a login for generation data and a clear list of what to check each month." },
+      ] },
+      { type: "facts", heading: "What SolarLink offers businesses", items: [
+        { label: "Commercial system sizes", value: "25 kW to 100 kW, for shops, offices and small industrial units" },
+        { label: "Site survey", value: "Free" },
+        { label: "Quotation", value: "Written, as a PDF" },
+        { label: "Payment", value: "Cash, bank transfer, cheque or online transfer" },
+        { label: "Panel warranty", value: "12 years product, 25 years performance" },
+        { label: "Inverter warranty", value: "IP20/21: 2 years parts. IP65/66: 5 years replacement" },
       ] },
       { type: "facts", heading: "Systems we plan for", items: [
         { label: "Shops and retail", value: "Lights, fridges, ACs and signage on a single or three-phase connection" },
@@ -150,6 +168,7 @@ export const services = [
         ["What size commercial system do I need?", "Start from the daytime units and the peak demand in kW, then check the roof or ground area and the sanctioned load. A 10 kW array needs about 55 to 70 square metres of clear roof once you allow for spacing."],
         ["Can a business get net metering?", "Commercial consumers with a grid connection can apply under the NEPRA prosumer regulations. The size is limited by the sanctioned load, and your distribution company checks the transformer. We prepare and file the application."],
         ["How long does a commercial installation take?", "It depends on the size, the structure and the permits. The programme is part of the written proposal after the survey."],
+        ["What warranty comes with a commercial system?", "Panels carry 12 years product and 25 years performance warranty. Inverters rated IP20 or IP21 carry 2 years on parts; IP65 or IP66 inverters carry 5 years replacement."],
         ["Is solar suitable for rented premises?", "Yes, if the owner agrees in writing and the lease is long enough for the system to make sense. Ask about removal and re-fitting."],
         ["What happens to operations during installation?", "Most of the work happens on the roof. The short shutdown to connect the inverter is planned for your quietest hour."],
         ["Is solar viable with so much load-shedding?", "On-grid solar saves units but switches off in an outage. If outages cost you money, add a battery or hybrid inverter to the critical circuit only."],
@@ -170,7 +189,7 @@ export const services = [
     title: "Industrial & Large-Scale Solar Solutions | SolarLink",
     description: "Industrial solar plants for factories and large sites: designed to your load profile, roof or land and connection, then supplied and installed.",
     h1: "Solar for industry",
-    lead: "Factories and large sites need a plant designed to their load, their roof or land and their connection, not a catalogue package.",
+    lead: "Factories and large sites need a plant designed to their load, their roof or land and their connection, not a catalogue package. SolarLink builds industrial plants from 100 kW to 1 MW.",
     image: pics.business,
     blocks: [
       { type: "prose", heading: "Start with the load profile", paragraphs: [
@@ -178,6 +197,13 @@ export const services = [
         "We ask for twelve months of bills, the connection's tariff and sanctioned load, and, if you have it, a load log from the meter. With that we can model which part of the daytime demand an array covers and how much surplus there would be.",
       ] },
       { type: "feature", heading: "Planned to the load, then to the roof", text: "Every site differs, so we start with a conversation and a survey rather than a package. Roof strength, available land and the transformer decide how big the plant can be.", image: pics.business, tone: "night" },
+      { type: "facts", heading: "What SolarLink offers industry", items: [
+        { label: "Industrial plant sizes", value: "100 kW to 1 MW, for factories" },
+        { label: "Experience", value: "In the solar business since 2018, with about 110 MW installed in total" },
+        { label: "Site survey", value: "Free" },
+        { label: "Quotation", value: "Written, as a PDF" },
+        { label: "Inverter warranty", value: "IP20/21: 2 years parts. IP65/66: 5 years replacement" },
+      ] },
       { type: "facts", heading: "What we need from you", items: [
         { label: "Bills", value: "Twelve months of electricity bills, and a load log if you have one" },
         { label: "Site", value: "Roof or land available, with photos, drawings and roof material" },
@@ -187,7 +213,7 @@ export const services = [
       ] },
       { type: "steps", heading: "How an industrial project runs", items: [
         { title: "Brief and data", text: "We collect the bills, the connection details and photos, and agree what the plant must achieve." },
-        { title: "Site survey", text: "Roof structure and condition, available land, shade from chimneys and buildings, cable routes, the main panel and the transformer." },
+        { title: "Free site survey", text: "The survey is free. Roof structure and condition, available land, shade from chimneys and buildings, cable routes, the main panel and the transformer." },
         { title: "Design", text: "Array layout, string design, inverter and protection choice, cabling, earthing, lightning protection and the metering plan." },
         { title: "Approvals", text: "The application to the distribution company, and where the size requires it, the technical studies." },
         { title: "Supply and build", text: "Equipment is ordered to the design and built in phases that fit your shutdown windows." },
@@ -212,7 +238,7 @@ export const services = [
       { type: "faq", heading: "Questions about industrial solar", items: [
         { id: "q1", question: "How big can an industrial solar plant be?", answer: "Under the 2026 prosumer rules the cap on a distributed system is 1 MW, and in every case the size is limited by the sanctioned load, the transformer and the roof or land. Larger plants follow a different route, outside this page." },
         { id: "q2", question: "Will solar cover my whole factory?", answer: "Rarely. It cuts the daytime units. Night shifts, and the fixed and demand charges, stay with the grid unless you add storage, and storage at factory scale is expensive." },
-        { id: "q3", question: "How is the price decided?", answer: "By the size, the equipment, the roof or land work and the grid connection. We give a written price after the survey, with the equipment list, so it can be compared with other offers." },
+        { id: "q3", question: "How is the price decided?", answer: "By the size, the equipment, the roof or land work and the grid connection. We give a written PDF quotation after the free survey, with the equipment list, so it can be compared with other offers." },
         { id: "q4", question: "Do you handle the approvals?", answer: "Yes. We prepare and file the distribution company application and follow it through inspection and the meter change." },
         { id: "q5", question: "How long does a plant take to build?", answer: "It depends on the size, the structure and the approvals, so the programme is part of the written proposal after the survey." },
         { id: "q6", question: "Can the roof take the weight?", answer: "Often yes, but it has to be checked: sheet condition, purlin size and spacing, and the fixing method. A structural check is part of the survey." },
@@ -233,7 +259,7 @@ export const services = [
     title: "Agricultural Solar & Tubewell Solutions in Punjab | SolarLink",
     description: "Solar tube wells and farm power in Punjab: the pump runs from the sun, sized to the pump, the water depth and the field. Supplied and installed.",
     h1: "Solar for farms and tubewells",
-    lead: "A solar tubewell runs its pump from the sun, so water costs no electricity or diesel while the sun is up.",
+    lead: "A solar tubewell runs its pump from the sun, so water costs no electricity or diesel while the sun is up. SolarLink builds solar tubewells from 3.5 HP to 45 HP.",
     image: pics.farms,
     blocks: [
       { type: "prose", heading: "The farm problem solar solves", paragraphs: [
@@ -250,6 +276,13 @@ export const services = [
         "Pump power is only part of it. The three numbers that size the array are the pump's rating (in horsepower or kW), the total head, meaning how far down the water is plus the lift to where it is used plus the friction in the pipe, and the daily volume of water you need. Panels are then sized to run that pump at its rated duty during the sunniest hours, usually with some margin for dust and cloud.",
         "As a rule, the array has to be rated a little above the pump's rated power, because the pump starts slowly and panels rarely deliver their rating. The final figure comes from the pump curve, not from a rule of thumb, which is why we ask for the pump details before suggesting anything.",
       ] },
+      { type: "facts", heading: "What SolarLink offers farms", items: [
+        { label: "Solar tubewell sizes", value: "3.5 HP to 45 HP" },
+        { label: "Site survey", value: "Free" },
+        { label: "Quotation", value: "Written, as a PDF" },
+        { label: "Products", value: "Solar panels, PV inverters, mounting structures, DC wires, AC and DC breakers, lightning arresters, earthing wire and earthing chemical" },
+        { label: "Panel warranty", value: "12 years product, 25 years performance" },
+      ] },
       { type: "facts", heading: "What we need from you", items: [
         { label: "Pump", value: "Horsepower or kW, make and model if known, and whether it is a submersible or a surface pump" },
         { label: "Water depth", value: "Depth to the water in the bore, and the pipe length and lift to the field or tank" },
@@ -259,7 +292,7 @@ export const services = [
       ] },
       { type: "steps", heading: "How a farm job runs", items: [
         { title: "Send the pump details", text: "A photo of the pump nameplate and the bore depth is enough for a first answer." },
-        { title: "Site visit", text: "We measure the water level, look at the pump and pipework, and choose a spot for the panels with no shade." },
+        { title: "Free site survey", text: "The survey is free. We measure the water level, look at the pump and pipework, and choose a spot for the panels with no shade." },
         { title: "Design", text: "Array size, the VFD, the structure and the cable runs, with the daily water output we expect in different seasons." },
         { title: "Installation", text: "Ground structure on concrete or driven piles, panels, drive, cabling and protection." },
         { title: "Commissioning", text: "We run the pump, set the drive and check flow and pressure at the field." },
@@ -276,13 +309,13 @@ export const services = [
       ] },
       faq("Questions about solar tubewells", [
         ["How does a solar tubewell work?", "Panels feed a drive that runs the pump motor directly. The pump speeds up as the sun climbs and slows as it sets. Water goes to the field, a tank or a channel."],
-        ["What does a solar tubewell system cost?", "It depends on the pump rating, the depth of the water and the array size. We give a written price after we see the pump and the bore, with the VFD and the structure listed."],
+        ["What does a solar tubewell system cost?", "It depends on the pump rating, the depth of the water and the array size. We give a written PDF quotation after a free survey of the pump and the bore, with the VFD and the structure listed."],
         ["Do you serve rural areas?", "We work from Lahore, Islamabad and Sargodha, and farms around them are in reach. Tell us the village and we will say whether a site visit is practical."],
         ["Does it work at night or on cloudy days?", "No pumping at night. On a cloudy day it pumps at reduced speed. Use a tank or a channel to carry the water over, or keep the grid or diesel as a backup."],
         ["What is a VFD solar pump system?", "A pump driven through a variable-frequency drive. The drive turns panel power into the three-phase supply the pump motor needs and matches the pump speed to the sunlight."],
         ["Can I get net metering for a farm?", "If the farm has a grid connection, yes, subject to the sanctioned load and the distribution company's checks. A stand-alone pump has no grid connection and needs none."],
         ["Can panels run a tubewell for 24 hours?", "Not without storage, and storage is costly. Plan for the sunny hours and store water, not electricity."],
-        ["What size system does a tubewell need?", "It follows the pump power, the depth and the daily volume. A rough guide is an array rated a little above the pump's rating. We check it against the pump curve."],
+        ["What size system does a tubewell need?", "We build solar tubewells from 3.5 HP to 45 HP. The array follows the pump power, the depth and the daily volume. A rough guide is an array rated a little above the pump's rating. We check it against the pump curve."],
         ["Can I reuse my existing pump?", "Often yes, if it is a three-phase AC pump in good condition. A single-phase or damaged pump may be better replaced. We check at the visit."],
       ]),
       { type: "links", heading: "Related", items: [
