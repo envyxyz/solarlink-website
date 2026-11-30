@@ -1,17 +1,19 @@
 import type { CSSProperties } from "react";
-import { footer, outlets, outletsSection as section, awaiting } from "@/content";
+import { footer, outlets, outletsSection as section } from "@/content";
 import { Button } from "@/components/ui/Button";
 import { Card, CardBody } from "@/components/ui/Card";
 import { CallLink } from "@/components/quote/CallLink";
 import { Chip } from "@/components/ui/Chip";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppGlyph } from "@/components/ui/WhatsAppGlyph";
-import { preview, show } from "@/lib/facts";
+import { show } from "@/lib/facts";
 import { mapsHref, outletWhatsApp, telHref } from "@/lib/links";
 
 /**
  * Heading, then one card per shop. The confirmed address always shows; phones, WhatsApp and hours show field by field
- * once confirmed (dev builds show them all, with an "Awaiting client" chip on a card that has unconfirmed fields).
+ * once confirmed. Same technique as the footer: from lg the three cards sit side by side and share five row tracks
+ * (heading, address, phones, hours, actions) through subgrid, so every row lines up whatever a card holds; an absent
+ * field leaves an empty cell (lg only). Stacked, an absent field renders nothing, so there are no gaps.
  */
 export function Outlets() {
   const reachable = outlets.some((o) => show(o.phones) || show(o.whatsapp));
@@ -20,50 +22,51 @@ export function Outlets() {
       <div data-reveal="">
         <SectionHeading title={section.title} lead={reachable ? section.lead : section.leadWalkIn} />
       </div>
-      <ul className="grid gap-4 lg:grid-cols-3">
+      <ul className="grid gap-4 lg:grid-cols-3 lg:gap-y-0">
         {outlets.map((o, i) => {
           const address = show(o.addressLines);
           const phones = show(o.phones);
           const whatsapp = outletWhatsApp(o.slug, section.whatsappText);
           const hours = show(o.hours);
-          const pending = preview && [o.phones, o.whatsapp, o.hours].some((f) => !f.confirmed);
           return (
-            <li key={o.slug} data-reveal="" style={{ "--i": i + 1 } as CSSProperties}>
-              <Card className="@container h-full">
-                <CardBody className="h-full gap-5 p-5">
+            <li key={o.slug} data-reveal="" style={{ "--i": i + 1 } as CSSProperties} className="lg:row-span-5 lg:grid lg:grid-rows-subgrid">
+              <Card className="@container lg:row-span-5 lg:grid lg:grid-rows-subgrid">
+                <CardBody className="gap-3 p-5 lg:row-span-5 lg:grid lg:grid-rows-subgrid">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <h3 className="text-h3">{o.city}</h3>
-                    {o.role === "head-office" && <Chip>{footer.headOffice}</Chip>}
-                    {pending && <Chip>{awaiting}</Chip>}
+                    <Chip>{o.role === "head-office" ? footer.headOffice : footer.cityOffice}</Chip>
                   </div>
-                  <div className="flex flex-col gap-3 text-body">
-                    {address && <p className="text-tone-ink-2">{address.slice(0, -1).join(", ")}</p>}
-                    {phones && (
-                      <p className="flex flex-col">
-                        {phones.map((p) => (
-                          <CallLink key={p} href={telHref(p)} outlet={o.slug} place="card-number" className="focus-ring tabular inline-flex min-h-control items-center self-start rounded-pill underline-offset-4 hover:underline focus-visible:underline">
-                            {p}
-                          </CallLink>
-                        ))}
-                      </p>
-                    )}
-                    {hours && <p className="text-small text-tone-ink-2">{hours}</p>}
-                  </div>
-                  <div className="mt-auto grid grid-cols-2 gap-2 @xl:grid-cols-3">
+                  {address ? <p className="text-body text-tone-ink-2">{address.slice(0, -1).join(", ")}</p> : <div className="hidden lg:block" />}
+                  {phones ? (
+                    <p className="flex flex-col text-body">
+                      {phones.map((p) => (
+                        <CallLink key={p} href={telHref(p)} outlet={o.slug} place="card-number" className="focus-ring tabular inline-flex min-h-control items-center self-start rounded-pill underline-offset-4 hover:underline focus-visible:underline">
+                          {p}
+                        </CallLink>
+                      ))}
+                    </p>
+                  ) : (
+                    <div className="hidden lg:block" />
+                  )}
+                  {hours ? <p className="text-small text-tone-ink-2">{hours}</p> : <div className="hidden lg:block" />}
+                  <div className="grid grid-cols-1 content-end gap-2 pt-2 @xl:grid-cols-3">
                     {address && (
-                      <Button variant="dark" href={mapsHref(address)} ev={["directions_click", { outlet: o.slug }]} className="col-span-2 @xl:col-span-1">
+                      <Button variant="dark" href={mapsHref(address)} ev={["directions_click", { outlet: o.slug }]}>
                         {section.directions}
                       </Button>
                     )}
                     {phones && (
-                      <Button variant="quiet" href={telHref(phones[0])} ev={["call_click", { outlet: o.slug, place: "card" }]} className="whitespace-normal! py-2 px-3! text-center leading-tight!">
+                      <Button variant="quiet" href={telHref(phones[0])} ev={["call_click", { outlet: o.slug, place: "card" }]}>
                         {section.call}
                       </Button>
                     )}
                     {whatsapp && (
-                      <Button variant="quiet" href={whatsapp} ev={["whatsapp_click", { outlet: o.slug, place: "card" }]} className="whitespace-normal! py-2 px-3! text-center leading-tight!">
+                      <Button variant="quiet" href={whatsapp} ev={["whatsapp_click", { outlet: o.slug, place: "card" }]}>
                         <WhatsAppGlyph />
-                        {section.message}
+                        <span>
+                          {section.message}
+                          <span className="sr-only">{section.messageHidden}</span>
+                        </span>
                       </Button>
                     )}
                   </div>
