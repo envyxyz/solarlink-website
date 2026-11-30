@@ -6,11 +6,12 @@ Sources, 12 files in design/img/calculator/ (PNG, landscape 4:3, 1600 px wide or
   <project>-outside.png  <project>-room-empty.png  <project>-room-full.png     project = home, shop, factory, farm
   <project>-boxes.json   written by the integrator after looking at the full render
 Outputs in public/images/calculator/ (AVIF and WebP):
-  <project>-outside, <project>-thumb (3:2), <project>-room (the empty room), <project>-room-<appliance> (cut-outs)
+  <project>-outside, <project>-room (the empty room), <project>-room-<appliance> (cut-outs)
+  The project cards are text only (name and one line from content): no card images.
 
 == COMMANDS (from the repo root, in this order) ==
 1. node scripts/images.mjs calculator
-   (outside, thumb, room. Missing sources are skipped with a message. Plain `pnpm images` does these and all other images.)
+   (outside, room. Missing sources are skipped with a message. Plain `pnpm images` does these and all other images.)
 2. Write design/img/calculator/<project>-boxes.json.
 3. Once per project:
    node scripts/room-cut.mjs design/img/calculator/home-room-empty.png design/img/calculator/home-room-full.png design/img/calculator/home-boxes.json
@@ -18,7 +19,7 @@ Outputs in public/images/calculator/ (AVIF and WebP):
    node scripts/room-cut.mjs design/img/calculator/factory-room-empty.png design/img/calculator/factory-room-full.png design/img/calculator/factory-boxes.json
    node scripts/room-cut.mjs design/img/calculator/farm-room-empty.png design/img/calculator/farm-room-full.png design/img/calculator/farm-boxes.json
 4. Paste the printed slots into that project's `slots` in src/content/calculator.ts and add `alt` to each image.
-   Set the width and height of thumb, outside and room to the sizes step 1 printed (they are smaller than the
+   Set the width and height of outside and room to the sizes step 1 printed (they are smaller than the
    placeholders if the sources are under 1600 px wide), and replace the placeholder alt text.
 
 Options: --out dir, --name prefix (default: the empty file name without -room-empty), --width 1600, --threshold 24

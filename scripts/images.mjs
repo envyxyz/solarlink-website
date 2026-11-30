@@ -22,7 +22,6 @@ const FORMATS = { avif: { quality: 55, effort: 6 }, webp: { quality: 78, effort:
 // skipped. Appliance cut-outs come from scripts/room-cut.mjs. `node scripts/images.mjs calculator` runs only this part.
 const CALC_SHOTS = [
   { out: "outside", src: "outside", width: 1600, ratio: 3 / 4 },
-  { out: "thumb", src: "outside", width: 480, ratio: 2 / 3 },
   { out: "room", src: "room-empty", width: 1600, ratio: 3 / 4 }, // same resize as room-cut.mjs
 ];
 mkdirSync("public/images/calculator", { recursive: true });

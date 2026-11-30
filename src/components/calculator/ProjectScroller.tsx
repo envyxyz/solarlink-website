@@ -7,7 +7,6 @@ import { icon } from "@/components/ui/icons";
 import { calculatorContent } from "@/content/calculator";
 import type { ProjectType } from "@/lib/calc/types";
 import { cn } from "@/lib/cn";
-import { hideBroken } from "./RoomScene";
 
 export type ProjectScrollerProps = {
   value: ProjectType;
@@ -91,12 +90,13 @@ export function ProjectScroller({ value, onValueChange }: ProjectScrollerProps) 
         {projects.map((p) => {
           const selected = p.id === value;
           const nameId = `${id}-${p.id}`;
+          const textId = `${nameId}-text`;
           return (
             <label
               key={p.id}
               className={cn(
-                "segmented-option press relative flex w-40 shrink-0 cursor-pointer snap-start flex-col gap-2 rounded-card p-2",
-                selected ? "bg-lime-wash" : "bg-tone-surface",
+                "segmented-option press relative flex w-44 shrink-0 cursor-pointer snap-start flex-col gap-1 rounded-card border-2 p-4",
+                selected ? "border-tone-ink bg-lime-wash" : "border-tone-line bg-tone-surface",
               )}
             >
               <input
@@ -107,29 +107,20 @@ export function ProjectScroller({ value, onValueChange }: ProjectScrollerProps) 
                 onChange={() => onValueChange(p.id)}
                 onFocus={(e) => reveal(e.currentTarget.parentElement)}
                 aria-labelledby={nameId}
+                aria-describedby={textId}
                 className="sr-only"
               />
-              <picture className="block overflow-hidden rounded-tile bg-tone-sunken">
-                <source srcSet={`${p.thumb.stem}.avif`} type="image/avif" />
-                <img
-                  src={`${p.thumb.stem}.webp`}
-                  alt={p.thumb.alt}
-                  width={p.thumb.width}
-                  height={p.thumb.height}
-                  loading="lazy"
-                  decoding="async"
-                  onError={hideBroken}
-                  className="aspect-3/2 h-auto w-full object-cover"
-                />
-              </picture>
-              {/* The tick marks the choice without relying on colour. */}
+              {/* The tick and the dark edge mark the choice without relying on colour. */}
               {selected && (
-                <span aria-hidden className="absolute top-4 right-4 flex size-6 items-center justify-center rounded-pill bg-tone-ink text-tone-on-ink">
+                <span aria-hidden className="absolute top-3 right-3 flex size-6 items-center justify-center rounded-pill bg-tone-ink text-tone-on-ink">
                   <Check {...icon} />
                 </span>
               )}
-              <span id={nameId} className="flex min-h-control items-center justify-center text-center text-control text-tone-ink">
+              <span id={nameId} className="pr-8 text-control text-tone-ink">
                 {p.label}
+              </span>
+              <span id={textId} className="text-small text-tone-ink-2">
+                {p.description}
               </span>
             </label>
           );

@@ -83,8 +83,8 @@ export type ProjectConfig = {
   label: string;
   /** Caption pill under the stage, e.g. "Home". The mode is appended by `copy.caption`. */
   caption: string;
-  /** Scroller card image (small). */
-  thumb: ImageRef;
+  /** One plain line on the scroller card: what the project type covers, no claims. */
+  description: string;
   /** Outside view: the stage image in By bill mode (LCP for the default project). */
   outside: ImageRef;
   /** Empty room: the stage image in By appliances mode; cut-outs are laid over it. */

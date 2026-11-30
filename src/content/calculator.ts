@@ -3,7 +3,7 @@
   Copy written 30 Nov 2026. Each project's room `slots` list the appliances its room picture shows (the same lists as
   design/img/p-calculator.txt). The `box` values and the 320 x 320 cut-out sizes are PLACEHOLDERS: the 12 renders do not exist
   yet. When they do, paste the slots printed by scripts/room-cut.mjs over each `slotsFor(...)` call and set the real
-  thumb, outside and room sizes (steps in design/img/p-calculator.txt). Until then every image 404s and the stage shows its
+  outside and room sizes (steps in design/img/p-calculator.txt). Until then every image 404s and the stage shows its
   empty well (the components clip a missing image away).
   Estimate numbers are Facts: unconfirmed, shownAsEstimate (the page labels the result as an estimate). Rupee figure is the
   owner exception of 30 Nov 2026 (CLAUDE.md rule 9). Rawalpindi, Multan and Gilgit never appear.
@@ -28,7 +28,8 @@ const slotsFor = (id: ProjectConfig["id"], list: ApplianceId[]): RoomSlot[] =>
 const project = (
   id: ProjectConfig["id"],
   label: string,
-  alts: { thumb: string; outside: string; room: string },
+  description: string,
+  alts: { outside: string; room: string },
   bill: ProjectConfig["bill"],
   windowPoint: ProjectConfig["windowPoint"],
   slotIds: ApplianceId[],
@@ -36,7 +37,7 @@ const project = (
   id,
   label,
   caption: label,
-  thumb: img(`${id}-thumb`, 480, 320, alts.thumb),
+  description,
   outside: img(`${id}-outside`, 1600, 1200, alts.outside),
   room: img(`${id}-room`, 1600, 1200, alts.room),
   windowPoint,
@@ -108,7 +109,8 @@ export const calculatorContent: CalculatorContent = {
     project(
       "home",
       "Home",
-      { thumb: "A house with solar panels on the roof", outside: "A Pakistani house with solar panels on the roof in morning light", room: "A living room with the appliances you added" },
+      "A house and the things you run in it",
+      { outside:"A Pakistani house with solar panels on the roof in morning light", room: "A living room with the appliances you added" },
       { min: 5000, max: 300000, step: 1000, start: 45000 },
       { x: 52, y: 55 },
       ["ceiling-fan", "ac-15", "tv", "refrigerator", "washer", "microwave", "dispenser", "router", "laptop", "led-bulb", "pedestal-fan", "iron"],
@@ -116,7 +118,8 @@ export const calculatorContent: CalculatorContent = {
     project(
       "shop",
       "Shop or office",
-      { thumb: "A shop with solar panels on the roof", outside: "A shop and office building with solar panels on the roof in morning light", room: "An office with the appliances you added" },
+      "A shop, an office or both together",
+      { outside:"A shop and office building with solar panels on the roof in morning light", room: "An office with the appliances you added" },
       { min: 10000, max: 500000, step: 5000, start: 100000 },
       { x: 50, y: 58 },
       ["ceiling-fan", "ac-15", "desktop", "laptop", "dispenser", "freezer", "refrigerator", "router", "led-bulb"],
@@ -124,7 +127,8 @@ export const calculatorContent: CalculatorContent = {
     project(
       "factory",
       "Factory",
-      { thumb: "A factory with solar panels on the roof", outside: "A factory with solar panels covering the roof in morning light", room: "A factory floor with the appliances you added" },
+      "A workshop or an industrial unit",
+      { outside:"A factory with solar panels covering the roof in morning light", room: "A factory floor with the appliances you added" },
       { min: 50000, max: 2000000, step: 10000, start: 400000 },
       { x: 50, y: 55 },
       ["ceiling-fan", "pedestal-fan", "pump", "desktop", "ac-15", "dispenser", "led-bulb", "air-cooler"],
@@ -132,7 +136,8 @@ export const calculatorContent: CalculatorContent = {
     project(
       "farm",
       "Farm (tube well)",
-      { thumb: "A farm with a tube well and solar panels", outside: "A farm with a tube well powered by solar panels in morning light", room: "A farm tube well room with the appliances you added" },
+      "A farm with a tube well pump",
+      { outside:"A farm with a tube well powered by solar panels in morning light", room: "A farm tube well room with the appliances you added" },
       { min: 10000, max: 600000, step: 5000, start: 80000 },
       { x: 50, y: 55 },
       ["pump", "ceiling-fan", "pedestal-fan", "air-cooler", "refrigerator", "led-bulb"],
