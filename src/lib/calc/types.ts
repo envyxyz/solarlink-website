@@ -134,7 +134,6 @@ export type CalculatorContent = {
     periodNouns: { day: string; month: string; year: string };
     tiles: { saving: string; generated: string; system: string };
     tileUnits: { units: string; kw: string; panelOne: string; panelMany: string };
-    estimateTag: string;
     disclaimer: string;
     cappedNote: string;
     summaryButton: string;

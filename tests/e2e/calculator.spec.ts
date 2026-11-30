@@ -270,8 +270,12 @@ for (const width of WIDTHS) {
       await expect(billSlider(page)).toHaveValue(String(bill));
 
       const tiles = labelled(page, c.aria.resultTiles);
-      await expect(tiles).toContainText(c.copy.estimateTag);
+      await expect(tiles).toContainText(c.copy.tiles.saving);
       await expect(tiles).toContainText(grouped(r.saving.month));
+      // "~" on the visible figure only; the screen-reader copy is the plain amount.
+      const savingFigure = tiles.locator("p.tabular").first();
+      await expect(savingFigure.locator(":scope > [aria-hidden]")).toContainText("~");
+      await expect(savingFigure.locator(".sr-only")).not.toContainText("~");
       await expect(tiles).toContainText(grouped(r.units.month));
       await expect(tiles).toContainText(`${r.kw}`);
       await expect(tiles).toContainText(fill(r.panels === 1 ? c.copy.tileUnits.panelOne : c.copy.tileUnits.panelMany, { n: r.panels }));
