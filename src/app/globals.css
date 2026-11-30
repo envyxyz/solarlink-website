@@ -593,6 +593,23 @@
    window is tall enough to leave room for the options (landscape phones and 200% zoom do not). */
 @utility calc-fixed { height: calc(100svh - var(--bar)); }
 @custom-variant roomy (@media (min-height: 35rem));
+/* Result figures from 64rem, three tiles in one row: sized so the longest figure fits a tile. */
+@utility text-tile-figure {
+  font-size: var(--t-tile-figure-size);
+  font-weight: var(--t-h3-weight);
+  line-height: var(--t-h3-lh);
+  letter-spacing: var(--t-h3-track);
+  font-variation-settings: "wdth" var(--t-h3-wdth);
+}
+/* The options half is --surface: its cards are --sunken, and the wells and tracks inside them --surface. */
+@utility tone-on-light {
+  --tone-surface: var(--sunken);
+  --tone-sunken: var(--surface);
+}
+/* A selectable card with keyboard focus: the ring hugs the 2px border, so selected and focused is one outline, not two. */
+@utility choice-card {
+  &:has(input:focus-visible) { outline: var(--ring-width) solid var(--focus); outline-offset: 0px; }
+}
 
 /* Short desktop windows (1280 by 720): the hero tightens so both cards fit. */
 @custom-variant short (@media (min-width: 64rem) and (max-height: 50rem));

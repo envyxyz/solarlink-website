@@ -16,6 +16,7 @@ export function SegmentedControl({
   value,
   onValueChange,
   disabled,
+  size,
   className,
 }: {
   label: string;
@@ -23,6 +24,8 @@ export function SegmentedControl({
   value: string;
   onValueChange: (value: string) => void;
   disabled?: boolean;
+  /** `lg`: full width with 56px segments. */
+  size?: "lg";
   className?: string;
 }) {
   const name = useId();
@@ -31,7 +34,7 @@ export function SegmentedControl({
     <fieldset
       disabled={disabled}
       style={{ "--i": index, "--n": options.length } as CSSProperties}
-      className={cn("segmented relative inline-grid grid-flow-col auto-cols-fr rounded-pill bg-tone-track p-1", disabled && "opacity-50", className)}
+      className={cn("segmented relative inline-grid grid-flow-col auto-cols-fr rounded-pill bg-tone-track p-1", size === "lg" && "w-full", disabled && "opacity-50", className)}
     >
       <legend className="sr-only">{label}</legend>
       <span aria-hidden className="segmented-pill rounded-pill bg-surface shadow-float" />
@@ -39,7 +42,8 @@ export function SegmentedControl({
         <label
           key={o.value}
           className={cn(
-            "segmented-option press relative z-10 inline-flex min-h-control min-w-control cursor-pointer items-center justify-center whitespace-nowrap rounded-pill px-1 text-small sm:px-4 sm:text-control",
+            "segmented-option press relative z-10 inline-flex min-w-control cursor-pointer items-center justify-center whitespace-nowrap rounded-pill px-1 text-small sm:px-4 sm:text-control",
+            size === "lg" ? "min-h-14" : "min-h-control",
             o.value === value ? "text-ink" : "text-tone-ink",
           )}
         >

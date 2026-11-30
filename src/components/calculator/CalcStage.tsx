@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { calculatorContent } from "@/content/calculator";
+import { cn } from "@/lib/cn";
 import type { CalcMode, ProjectConfig, ProjectType } from "@/lib/calc/types";
 import { fill } from "@/lib/sizing";
 import { tokenEase, tokenMs } from "@/lib/tokens";
@@ -34,7 +35,7 @@ const ROOM_HIDDEN: Pose = { opacity: 0, transform: `scale(${motion.roomFrom})` }
  * touches opacity or transform again; every change is `retarget`ed from where the layer is now, so fast clicks never jump.
  * A layer mounted later (a project picked for the first time) starts hidden and fades in once its image has loaded.
  */
-function Layer({ shown, fly, hidden, firstShown, origin, children }: { shown: boolean; fly: boolean; hidden: Pose; firstShown: boolean; origin?: string; children: ReactNode }) {
+function Layer({ shown, fly, hidden, firstShown, origin, feather = false, children }: { shown: boolean; fly: boolean; hidden: Pose; firstShown: boolean; origin?: string; feather?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [first] = useState(firstShown);
   const rest = useRef(first);
@@ -60,7 +61,8 @@ function Layer({ shown, fly, hidden, firstShown, origin, children }: { shown: bo
     run();
   }, [shown, fly, hidden]);
   return (
-    <div ref={ref} aria-hidden={!shown} className="absolute inset-0" style={{ opacity: first ? 1 : 0, transformOrigin: origin }}>
+    // A room's backdrop is not perfectly flat, so its edges melt into the stage (a static mask).
+    <div ref={ref} aria-hidden={!shown} className={feather ? "absolute inset-0 mask-x-from-90% mask-y-from-95%" : "absolute inset-0"} style={{ opacity: first ? 1 : 0, transformOrigin: origin }}>
       {children}
     </div>
   );
@@ -88,19 +90,15 @@ export function CalcStage({ variant }: CalcStageProps) {
   const full = variant === "full";
 
   return (
-    <div
-      role="group"
-      aria-label={aria.stage}
-      data-variant={variant}
-      data-project={project}
-      data-mode={mode}
-      className={`relative isolate overflow-hidden rounded-stage bg-surface${full ? "mx-auto" : "aspect-21/9"}`}
-      style={full ? { aspectRatio: RATIO, width: `min(100cqw, ${100 * RATIO}cqh)` } : undefined}
-    >
-      {projects
-        .filter((p) => seen.out.includes(p.id))
-        .map((p) => {
-          return (
+    <div role="group" aria-label={aria.stage} data-variant={variant} data-project={project} data-mode={mode} className="flex flex-col items-center">
+      {/* No fill and no frame: the picture lies on the stage. The full one is as large as the size container allows. */}
+      <div
+        className={cn("relative isolate overflow-hidden", full ? "rounded-stage" : "aspect-4/3 h-36 rounded-tile")}
+        style={full ? { aspectRatio: RATIO, width: `min(100cqw, calc((100cqh - var(--calc-caption)) * ${RATIO}))` } : undefined}
+      >
+        {projects
+          .filter((p) => seen.out.includes(p.id))
+          .map((p) => (
             <Layer
               key={`outside-${p.id}`}
               shown={p.id === project && mode === "bill"}
@@ -111,19 +109,17 @@ export function CalcStage({ variant }: CalcStageProps) {
             >
               {p.outside && <Pic image={p.outside} priority={p.id === start.project} className="absolute inset-0 size-full object-cover" />}
             </Layer>
-          );
-        })}
-      {projects
-        .filter((p) => seen.room.includes(p.id))
-        .map((p) => (
-          <Layer key={`room-${p.id}`} shown={p.id === project && mode === "appliances"} fly={fly} hidden={ROOM_HIDDEN} firstShown={p.id === start.project && start.mode === "appliances"}>
-            <RoomScene project={p} appliances={state.appliances} />
-          </Layer>
-        ))}
-      <p
-        className={`glass text-caption absolute left-1/2 z-10 -translate-x-1/2 rounded-pill whitespace-nowrap text-ink ${full ? "bottom-4 px-4 py-2" : "bottom-2 px-3 py-1"}`}
-        aria-live="polite"
-      >
+          ))}
+        {projects
+          .filter((p) => seen.room.includes(p.id))
+          .map((p) => (
+            <Layer key={`room-${p.id}`} shown={p.id === project && mode === "appliances"} fly={fly} hidden={ROOM_HIDDEN} firstShown={p.id === start.project && start.mode === "appliances"} feather>
+              <RoomScene project={p} appliances={state.appliances} />
+            </Layer>
+          ))}
+      </div>
+      {/* Pulled up over the picture's empty bottom margin. */}
+      <p className={cn("glass text-caption relative z-10 rounded-pill whitespace-nowrap text-ink", full ? "-mt-4 px-4 py-2" : "-mt-2 px-3 py-1")} aria-live="polite">
         {caption}
       </p>
     </div>

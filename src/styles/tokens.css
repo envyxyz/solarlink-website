@@ -54,6 +54,7 @@
   --roll-slot: 0.88ch; /* width of one digit slot in a rolling number: a hair under the zero, so the figure fits its card (glyph side bearings are not clipped) */
   --dock-overlap: 7rem; /* how far the hero dock overlaps the image; 5.5rem from 40rem */
   --t-figure-compact-size: 2.75rem;
+  --t-tile-figure-size: clamp(1.0625rem, 1.6vw, 1.5rem); /* calculator: three result tiles in one row */
   --t-stat-size: clamp(1.0625rem, 4.6vw, 1.375rem); /* result card figures; 1.5rem from 64rem */
   --t-stat-size-lg: 1.5rem;
   --t-giant-size: 20cqw; /* footer wordmark: sized from the stage's width (the stage is a size container) */
@@ -120,6 +121,8 @@
   --control-lg: 3.25rem; /* 52px */
   --bar: 3.75rem; /* the calculator page header bar: a 44px control with 8px above and below */
   --calc-strip: 18rem; /* the calculator's sticky strip on phones, for scroll padding */
+  --calc-column: 35rem; /* the calculator's options column */
+  --calc-caption: 1.25rem; /* kept free under the stage picture for the lower part of its caption pill */
 
   /* shape */
   --r-stage: clamp(1.5rem, 3vw, 2.5rem);
@@ -174,6 +177,11 @@
   --tone-line: var(--line);
   --tone-track: var(--track);
   --focus: var(--ink);
+}
+
+/* The calculator is one light surface in both themes. Unlayered, so it beats the :root rule above. */
+html:has([data-calc-app]) {
+  color-scheme: light;
 }
 
 .night {
@@ -256,6 +264,7 @@
   --container-display: var(--measure-display);
   --container-lead: var(--measure-lead);
   --container-lead-wide: var(--measure-lead-wide);
+  --container-calc: var(--calc-column);
   --spacing-gutter: var(--gutter);
   --spacing-section: var(--section);
   --spacing-control: var(--control);

@@ -8,7 +8,7 @@ import { calculatorContent } from "@/content/calculator";
 export function ApplianceList() {
   const { state, set } = useCalc();
   return (
-    <ul aria-label={calculatorContent.aria.applianceList} className="flex flex-col">
+    <ul aria-label={calculatorContent.aria.applianceList} className="flex flex-col divide-y divide-tone-line">
       {calculatorContent.appliances.map((def) => (
         <li key={def.id}>
           <ApplianceRow

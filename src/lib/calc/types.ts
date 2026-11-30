@@ -119,6 +119,8 @@ export type CalculatorContent = {
     appliancesLabel: string;
     hoursLabel: string;
     systemLabel: string;
+    /** Heading of the last group: the result (phones) and the WhatsApp button. */
+    summaryLabel: string;
     systems: SystemOption[];
     /** {kwh} */
     batteryLine: string;

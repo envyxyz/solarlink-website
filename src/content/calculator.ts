@@ -61,6 +61,7 @@ export const calculatorContent: CalculatorContent = {
     appliancesLabel: "Appliances you run",
     hoursLabel: "Hours a day",
     systemLabel: "System type",
+    summaryLabel: "Your summary",
     systems: [
       { id: "on-grid", title: "On-grid", text: "Runs with the grid and cuts your bill in the daytime. No battery." },
       { id: "hybrid", title: "Hybrid", text: "Adds a battery so the evening and the load-shedding hours run on solar too." },

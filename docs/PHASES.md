@@ -480,3 +480,11 @@ Open:
 - The page now has less text than the live `/solar-calculator.html`, against the "never thinner than live" rule in `docs/SEO-MIGRATION.md`: the owner's request, to be confirmed before go-live.
 - Checks: `pnpm typecheck` and `pnpm lint` pass (3 old warnings). Not run: `pnpm build` and `pnpm check:content` (refused by the permission gate), so also no e2e run, screenshots or Lighthouse. The e2e specs are updated but unrun.
 - Next: run the build and e2e, import the renders, Ameer checks 1440x900, 1280x720 and 390.
+
+## 30 Nov 2026: spacious calculator layout (calculator-v2, owner request)
+
+- Merged `calc/footer`: the calculator page keeps the full-width header bar; other pages' header island fades out at the footer.
+- Five renders are in `public/` and listed in `SHIPPED`: the home outside view and four full rooms (this replaces "not in the repo yet" above). Shop, factory and farm have no outside render, so By bill shows an empty stage for them. By eye the room backdrops are not flat (their edges are feathered), and the LOG in `design/img/p-calculator.txt` notes small mark-like details and fake lettering on some: check before go-live.
+- Layout (`DESIGN.md`, "Immersive solar calculator"): light in both themes. Left half: three result tiles in one row, period toggle, a large unframed picture, caption pill. Right half: one 35rem column, six groups with large headings; project arrows sit in the heading row; one outline on a selected, focused card. New copy: `summaryLabel`.
+- Checks: `pnpm typecheck` and `pnpm lint` pass (3 old warnings). No e2e selector changed. Not run: `pnpm build` and `pnpm check:content` (refused by the permission gate), so also no e2e, axe, browser check or screenshots. The sizes at 1440x900, 1280x720 and 390 are worked out on paper, and the header contrast is judged from the token values.
+- Next: build, run e2e, Ameer checks the three sizes.

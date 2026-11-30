@@ -18,6 +18,7 @@ const link = "focus-ring dur-fast inline-flex min-h-control items-center rounded
  * Floating glass pill: wordmark, six links, one primary button. After 80px of scroll it springs narrower into an island and the wordmark becomes the S emblem.
  * Under 64rem the links live in a panel the pill grows into (disclosure, not a modal). Server component; MenuButton and NavShrink are the client leaves.
  * `bar` (the calculator page): the same header as a bar fixed across the top of the window; it never becomes an island.
+ * That page is light in both themes, so the bar takes no dark logo files.
  */
 export function Nav({ variant = "float" }: { variant?: "float" | "bar" }) {
   const bar = variant === "bar";
@@ -33,14 +34,14 @@ export function Nav({ variant = "float" }: { variant?: "float" | "bar" }) {
         <div data-fit className="flex flex-1">
           <Link href="/" aria-label={nav.homeLabel} className="group press hit-area relative flex items-center rounded-pill py-2 focus-visible:outline-none">
             <picture className="focus-ring-group block rounded-pill transition-opacity dur-island ease-soft in-data-small:opacity-0">
-              <source media="(prefers-color-scheme: dark)" type="image/webp" srcSet="/images/brand/logo-dark.webp" />
-              <source media="(prefers-color-scheme: dark)" srcSet="/images/brand/logo-dark.png" />
+              {!bar && <source media="(prefers-color-scheme: dark)" type="image/webp" srcSet="/images/brand/logo-dark.webp" />}
+              {!bar && <source media="(prefers-color-scheme: dark)" srcSet="/images/brand/logo-dark.png" />}
               <source type="image/webp" srcSet="/images/brand/logo.webp" />
               <img src="/images/brand/logo.png" width={images.logo.width} height={images.logo.height} alt="" draggable={false} className="absolute left-0 top-1/2 h-3.5 w-auto max-w-none -translate-y-1/2 select-none sm:h-5" />
             </picture>
             <picture className="focus-ring-group block rounded-pill opacity-0 transition-opacity dur-island ease-soft in-data-small:opacity-100">
-              <source media="(prefers-color-scheme: dark)" type="image/webp" srcSet="/images/brand/emblem-dark.webp" />
-              <source media="(prefers-color-scheme: dark)" srcSet="/images/brand/emblem-dark.png" />
+              {!bar && <source media="(prefers-color-scheme: dark)" type="image/webp" srcSet="/images/brand/emblem-dark.webp" />}
+              {!bar && <source media="(prefers-color-scheme: dark)" srcSet="/images/brand/emblem-dark.png" />}
               <source type="image/webp" srcSet="/images/brand/emblem.webp" />
               <img src="/images/brand/emblem.png" width={images.emblem.width} height={images.emblem.height} alt="" draggable={false} className="h-7 w-auto select-none" />
             </picture>

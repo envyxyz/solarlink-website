@@ -20,16 +20,20 @@ export type ResultTilesProps = {
   variant: "full" | "compact";
 };
 
+/** From 64rem the three tiles share three grid rows (label, figure, note), so their figures line up whatever wraps. */
+const IN_ROW = "lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:content-start lg:gap-y-1 lg:p-3 xl:p-4";
+
 /** One tile: a small label, a rolling figure and an optional line under it. The figure is also written out for screen readers (the rolling digits are hidden from them). */
-function Tile({ label, figure, note, tag, big, className }: { label: string; figure: string; note?: string; tag?: string; big?: boolean; className?: string }) {
+function Tile({ label, figure, note, tag, className }: { label: string; figure: string; note?: string; tag?: string; className?: string }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-1 rounded-tile bg-tone-surface p-4 text-tone-ink", className)}>
-      <p className="flex flex-wrap items-center gap-x-2 text-small text-tone-ink-2">
+      {/* In the row of three the tag drops to the note row, under the figure. */}
+      <p className="flex flex-wrap items-center gap-x-2 text-small text-tone-ink-2 lg:contents">
         <span>{label}</span>
-        {tag && <span className="rounded-pill bg-tone-track px-2 text-caption text-tone-ink">{tag}</span>}
+        {tag && <span className="rounded-pill bg-tone-track px-2 text-caption text-tone-ink lg:row-start-3 lg:self-start lg:justify-self-start">{tag}</span>}
       </p>
       {/* Sizes that hold the longest figure (the top factory bill per year, "Rs 24,000,000") inside the tile at each width. */}
-      <p className={cn("tabular text-h3", big && "xl:text-figure-compact")}>
+      <p className="tabular text-h3 lg:text-tile-figure">
         <RollingNumber text={figure} />
         <span className="sr-only">{figure}</span>
       </p>
@@ -54,13 +58,14 @@ export function ResultTiles({ variant }: ResultTilesProps) {
     );
   }
 
-  // The saving is the headline: a full-width tile, then energy and system size side by side.
+  // The saving comes first. From 64rem: three in a row. Under it: the saving across, then the other two side by side.
   return (
     <div data-variant="full" role="group" aria-label={aria.resultTiles} className="flex flex-col gap-3">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Tile label={copy.tiles.saving} figure={saving} tag={copy.estimateTag} big className="sm:col-span-2" />
-        <Tile label={copy.tiles.generated} figure={`${grouped(result.units[period])}${NBSP}${copy.tileUnits.units}`} />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-2 xl:gap-3">
+        <Tile label={copy.tiles.saving} figure={saving} tag={copy.estimateTag} className={cn("sm:col-span-2 lg:col-span-1", IN_ROW)} />
+        <Tile label={copy.tiles.generated} figure={`${grouped(result.units[period])}${NBSP}${copy.tileUnits.units}`} className={IN_ROW} />
         <Tile
+          className={IN_ROW}
           label={copy.tiles.system}
           figure={`${result.kw}${NBSP}${copy.tileUnits.kw}`}
           note={fill(result.panels === 1 ? copy.tileUnits.panelOne : copy.tileUnits.panelMany, { n: result.panels })}

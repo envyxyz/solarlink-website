@@ -37,7 +37,7 @@ export function ApplianceRow({ def, value, onValueChange }: ApplianceRowProps) {
   };
 
   return (
-    <div data-id={def.id} data-qty={value.qty} className="flex flex-col gap-3 py-3">
+    <div data-id={def.id} data-qty={value.qty} className="flex flex-col gap-3 py-4">
       <div className="flex items-center justify-between gap-3">
         <span className="text-body text-tone-ink">{def.name}</span>
         <div className="flex items-center gap-2">

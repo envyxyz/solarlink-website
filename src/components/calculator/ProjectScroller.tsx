@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { IconButton } from "@/components/ui/Button";
 import { icon } from "@/components/ui/icons";
@@ -9,6 +9,8 @@ import type { ProjectType } from "@/lib/calc/types";
 import { cn } from "@/lib/cn";
 
 export type ProjectScrollerProps = {
+  /** The group's heading; the arrows sit at the right of its row. */
+  heading: ReactNode;
   value: ProjectType;
   onValueChange: (project: ProjectType) => void;
 };
@@ -17,8 +19,8 @@ const { projects, copy, aria } = calculatorContent;
 
 const behavior = (): ScrollBehavior => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
-/** Horizontal scroll-snap row of project cards, faded edges, `<` `>` IconButtons that hide at each end. A native radio group, so arrow keys move and select. */
-export function ProjectScroller({ value, onValueChange }: ProjectScrollerProps) {
+/** Horizontal scroll-snap row of project cards, faded edges, `<` `>` IconButtons in the heading row that hide at each end. A native radio group, so arrow keys move and select. */
+export function ProjectScroller({ heading, value, onValueChange }: ProjectScrollerProps) {
   const id = useId();
   const row = useRef<HTMLDivElement>(null);
   const prev = useRef<HTMLSpanElement>(null);
@@ -74,68 +76,75 @@ export function ProjectScroller({ value, onValueChange }: ProjectScrollerProps) 
     el?.scrollBy({ left: direction * el.clientWidth * 0.7, behavior: behavior() });
   };
 
-  const arrow = "absolute top-1/2 z-10 -translate-y-1/2 rounded-pill shadow-float";
-
   return (
-    <fieldset className="relative min-w-0">
-      <legend className="sr-only">{aria.projectScroller}</legend>
-      <div
-        ref={row}
-        className={cn(
-          "scrollbar-none flex snap-x snap-mandatory scroll-px-12 gap-3 overflow-x-auto overscroll-x-contain p-1",
-          more.prev && "mask-l-from-85%",
-          more.next && "mask-r-from-85%",
-        )}
-      >
-        {projects.map((p) => {
-          const selected = p.id === value;
-          const nameId = `${id}-${p.id}`;
-          const textId = `${nameId}-text`;
-          return (
-            <label
-              key={p.id}
-              className={cn(
-                "segmented-option press relative flex w-44 shrink-0 cursor-pointer snap-start flex-col gap-1 rounded-card border-2 p-4",
-                selected ? "border-tone-ink bg-lime-wash" : "border-tone-line bg-tone-surface",
-              )}
-            >
-              <input
-                type="radio"
-                name={id}
-                value={p.id}
-                checked={selected}
-                onChange={() => onValueChange(p.id)}
-                onFocus={(e) => reveal(e.currentTarget.parentElement)}
-                aria-labelledby={nameId}
-                aria-describedby={textId}
-                className="sr-only"
-              />
-              {/* The tick and the dark edge mark the choice without relying on colour. */}
-              {selected && (
-                <span aria-hidden className="absolute top-3 right-3 flex size-6 items-center justify-center rounded-pill bg-tone-ink text-tone-on-ink">
-                  <Check {...icon} />
-                </span>
-              )}
-              <span id={nameId} className="pr-8 text-control text-tone-ink">
-                {p.label}
-              </span>
-              <span id={textId} className="text-small text-tone-ink-2">
-                {p.description}
-              </span>
-            </label>
-          );
-        })}
+    <div className="flex min-w-0 flex-col gap-5">
+      <div className="flex items-center justify-between gap-4">
+        {heading}
+        <div className="flex shrink-0 gap-2">
+          <span ref={prev} className={cn("flex", !more.prev && "invisible")}>
+            <IconButton label={copy.scrollPrev} onClick={() => page(-1)}>
+              <ChevronLeft {...icon} />
+            </IconButton>
+          </span>
+          <span ref={next} className={cn("flex", !more.next && "invisible")}>
+            <IconButton label={copy.scrollNext} onClick={() => page(1)}>
+              <ChevronRight {...icon} />
+            </IconButton>
+          </span>
+        </div>
       </div>
-      <span ref={prev} className={cn(arrow, "left-0", !more.prev && "invisible")}>
-        <IconButton label={copy.scrollPrev} onClick={() => page(-1)}>
-          <ChevronLeft {...icon} />
-        </IconButton>
-      </span>
-      <span ref={next} className={cn(arrow, "right-0", !more.next && "invisible")}>
-        <IconButton label={copy.scrollNext} onClick={() => page(1)}>
-          <ChevronRight {...icon} />
-        </IconButton>
-      </span>
-    </fieldset>
+      <fieldset className="tone-on-light min-w-0">
+        <legend className="sr-only">{aria.projectScroller}</legend>
+        <div
+          ref={row}
+          className={cn(
+            "scrollbar-none flex snap-x snap-mandatory scroll-px-14 gap-3 overflow-x-auto overscroll-x-contain p-1",
+            more.prev && "mask-l-from-90%",
+            more.next && "mask-r-from-90%",
+          )}
+        >
+          {projects.map((p) => {
+            const selected = p.id === value;
+            const nameId = `${id}-${p.id}`;
+            const textId = `${nameId}-text`;
+            return (
+              <label
+                key={p.id}
+                className={cn(
+                  "choice-card press relative flex min-h-32 w-52 shrink-0 cursor-pointer snap-start flex-col gap-1 rounded-card border-2 p-5",
+                  selected ? "border-tone-ink bg-lime-wash" : "border-transparent bg-tone-surface",
+                )}
+              >
+                <input
+                  type="radio"
+                  name={id}
+                  value={p.id}
+                  checked={selected}
+                  onChange={() => onValueChange(p.id)}
+                  onFocus={(e) => reveal(e.currentTarget.parentElement)}
+                  aria-labelledby={nameId}
+                  aria-describedby={textId}
+                  className="sr-only"
+                />
+                {/* The tick and the dark edge mark the choice without relying on colour. The row is kept when empty, so cards line up. */}
+                <span aria-hidden className="mb-2 flex h-6 justify-end">
+                  {selected && (
+                    <span className="flex size-6 items-center justify-center rounded-pill bg-tone-ink text-tone-on-ink">
+                      <Check {...icon} />
+                    </span>
+                  )}
+                </span>
+                <span id={nameId} className="whitespace-nowrap text-control text-tone-ink">
+                  {p.label}
+                </span>
+                <span id={textId} className="text-small text-tone-ink-2">
+                  {p.description}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+    </div>
   );
 }

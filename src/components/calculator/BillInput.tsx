@@ -20,11 +20,8 @@ export type BillInputProps = {
 export function BillInput({ value, range, onValueChange }: BillInputProps) {
   const send = (n: number) => onValueChange(clamp(Math.round(n), range.min, range.max));
   return (
-    <div className="flex flex-col gap-4 rounded-card bg-tone-surface p-6 text-tone-ink">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-small text-tone-ink-2">{copy.billLabel}</p>
-        <p className="tabular text-figure">{formatPrice(value)}</p>
-      </div>
+    <div className="flex flex-col gap-6 rounded-card bg-tone-surface p-6 text-tone-ink lg:p-8">
+      <p className="tabular text-figure">{formatPrice(value)}</p>
       <Slider label={aria.billSlider} valueText={formatPrice(value)} value={value} onValueChange={send} min={range.min} max={range.max} step={range.step} />
       <NumField label={copy.billInputLabel} value={value} onValue={send} min={range.min} max={range.max} step={range.step} />
     </div>

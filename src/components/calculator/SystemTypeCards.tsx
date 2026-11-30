@@ -22,8 +22,9 @@ export type SystemTypeCardsProps = {
 export function SystemTypeCards({ value, onValueChange, batteryKwh }: SystemTypeCardsProps) {
   const name = useId();
   return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="mb-3 text-small text-tone-ink">{copy.systemLabel}</legend>
+    <fieldset className="min-w-0">
+      {/* The group heading shows this name on screen. */}
+      <legend className="sr-only">{copy.systemLabel}</legend>
       <div className="grid gap-3 sm:grid-cols-2">
         {copy.systems.map((o) => {
           const on = o.id === value;
@@ -31,7 +32,7 @@ export function SystemTypeCards({ value, onValueChange, batteryKwh }: SystemType
             <label
               key={o.id}
               className={cn(
-                "press relative flex min-h-control-lg cursor-pointer flex-col gap-1 rounded-card border-2 p-4 text-tone-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tone-ink",
+                "choice-card press relative flex min-h-control-lg cursor-pointer flex-col gap-2 rounded-card border-2 p-6 text-tone-ink",
                 on ? "border-tone-ink bg-tone-surface" : "border-transparent bg-tone-surface",
               )}
             >

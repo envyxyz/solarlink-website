@@ -1,9 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Select } from "@/components/ui/Field";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { calculatorContent } from "@/content/calculator";
 import type { CalcMode, CityId, ProjectType } from "@/lib/calc/types";
+import { cn } from "@/lib/cn";
 import { ApplianceList } from "./ApplianceList";
 import { BillInput } from "./BillInput";
 import { useCalc } from "./CalcProvider";
@@ -17,7 +19,21 @@ const { copy, aria, cities, projects } = calculatorContent;
 const cityOptions = cities.map((c) => ({ value: c.id, label: `${c.name} (${c.company})` }));
 const modeOptions = (Object.keys(copy.modes) as CalcMode[]).map((m) => ({ value: m, ...copy.modes[m] }));
 
-/** The right column in order: project, city, mode, bill or appliances, system type, WhatsApp button and disclaimer. */
+/** Space above every group but the first. */
+const GAP = "mt-12 first:mt-0 lg:mt-20 lg:first:mt-0";
+const HEADING = "text-h3 text-tone-ink";
+
+/** One group of the column: a large heading and what it names. */
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className={cn("flex flex-col gap-6", GAP)}>
+      <h2 className={HEADING}>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+/** The right column in order: project, city, mode, bill or appliances, system type, then the summary (WhatsApp button and disclaimer). */
 export function OptionsPanel() {
   const { state, set, result } = useCalc();
   const project = projects.find((p) => p.id === state.project) ?? projects[0];
@@ -31,25 +47,40 @@ export function OptionsPanel() {
     });
 
   return (
-    <div className="flex flex-col gap-6" aria-label={aria.options} role="group">
-      <div className="flex flex-col gap-3">
-        <p className="text-small text-tone-ink">{copy.projectLabel}</p>
-        <ProjectScroller value={state.project} onValueChange={pickProject} />
-      </div>
-      <Select label={copy.cityLabel} value={state.city} onChange={(e) => set({ city: e.target.value as CityId })} options={cityOptions} />
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-small text-tone-ink">{copy.modeLabel}</p>
-        <SegmentedControl label={copy.modeLabel} options={modeOptions} value={state.mode} onValueChange={(mode) => set({ mode: mode as CalcMode })} />
-      </div>
-      {state.mode === "bill" ? <BillInput value={state.bill} range={project.bill} onValueChange={(bill) => set({ bill })} /> : <ApplianceList />}
-      <SystemTypeCards value={state.system} batteryKwh={result.batteryKwh} onValueChange={(system) => set({ system })} />
+    <div className="flex flex-col" aria-label={aria.options} role="group">
+      <section className={GAP}>
+        <ProjectScroller heading={<h2 className={HEADING}>{copy.projectLabel}</h2>} value={state.project} onValueChange={pickProject} />
+      </section>
+      <Group title={copy.cityLabel}>
+        <Select tall hideLabel label={copy.cityLabel} value={state.city} onChange={(e) => set({ city: e.target.value as CityId })} options={cityOptions} />
+      </Group>
+      <Group title={copy.modeLabel}>
+        <SegmentedControl size="lg" label={copy.modeLabel} options={modeOptions} value={state.mode} onValueChange={(mode) => set({ mode: mode as CalcMode })} />
+      </Group>
+      {state.mode === "bill" ? (
+        <Group title={copy.billLabel}>
+          <div className="tone-on-light">
+            <BillInput value={state.bill} range={project.bill} onValueChange={(bill) => set({ bill })} />
+          </div>
+        </Group>
+      ) : (
+        <Group title={copy.appliancesLabel}>
+          <ApplianceList />
+        </Group>
+      )}
+      <Group title={copy.systemLabel}>
+        <div className="tone-on-light">
+          <SystemTypeCards value={state.system} batteryKwh={result.batteryKwh} onValueChange={(system) => set({ system })} />
+        </div>
+      </Group>
+      {/* The summary is not wrapped in a section: the button must be a direct child of the column, so it can stick to the window bottom on phones until the options end. */}
+      <h2 className={cn(HEADING, GAP)}>{copy.summaryLabel}</h2>
       {/* Phones: the sticky strip holds one headline tile, so the full result and its period toggle sit here, above the button. */}
-      <div className="lg:hidden">
+      <div className="tone-on-light mt-6 lg:hidden">
         <ResultTiles variant="full" />
       </div>
-      {/* A direct child of the column, so the button can stick to the window bottom on phones until the options end. */}
       <SummaryButton />
-      <p className="-mt-3 text-caption text-tone-ink-2">{copy.disclaimer}</p>
+      <p className="mt-3 text-caption text-tone-ink-2">{copy.disclaimer}</p>
     </div>
   );
 }

@@ -12,10 +12,10 @@ const well =
 
 type Shared = { label: string; error?: string; hint?: string; loading?: boolean };
 
-function Shell({ id, label, error, hint, loading, children }: Shared & { id: string; children: ReactNode }) {
+function Shell({ id, label, hideLabel, error, hint, loading, children }: Shared & { id: string; hideLabel?: boolean; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-small text-tone-ink">
+      <label htmlFor={id} className={hideLabel ? "sr-only" : "text-small text-tone-ink"}>
         {label}
       </label>
       <div className="relative">
@@ -62,14 +62,22 @@ export function Textarea({ label, error, hint, loading, id: idProp, rows = 4, ..
   );
 }
 
-type SelectProps = Shared & Omit<SelectHTMLAttributes<HTMLSelectElement>, "className"> & { options: { value: string; label: string }[]; placeholder?: string };
+type SelectProps = Shared &
+  Omit<SelectHTMLAttributes<HTMLSelectElement>, "className"> & {
+    options: { value: string; label: string }[];
+    placeholder?: string;
+    /** 64px high. */
+    tall?: boolean;
+    /** For a select that a heading already names on screen: the label stays for assistive technology. */
+    hideLabel?: boolean;
+  };
 /** Native select (the platform picker is the best control on a phone), styled as a well. */
-export function Select({ label, error, hint, loading, id: idProp, options, placeholder, ...rest }: SelectProps) {
+export function Select({ label, error, hint, loading, id: idProp, options, placeholder, tall, hideLabel, ...rest }: SelectProps) {
   const auto = useId();
   const id = idProp ?? auto;
   return (
-    <Shell id={id} {...{ label, error, hint, loading }}>
-      <select id={id} aria-invalid={!!error || undefined} aria-describedby={describedBy(id, { label, error, hint })} aria-busy={loading || undefined} className={cn(well, "h-control-lg appearance-none pr-12")} {...rest}>
+    <Shell id={id} {...{ label, hideLabel, error, hint, loading }}>
+      <select id={id} aria-invalid={!!error || undefined} aria-describedby={describedBy(id, { label, error, hint })} aria-busy={loading || undefined} className={cn(well, tall ? "h-16" : "h-control-lg", "appearance-none pr-12")} {...rest}>
         {placeholder && (
           <option value="" disabled>
             {placeholder}
@@ -81,7 +89,7 @@ export function Select({ label, error, hint, loading, id: idProp, options, place
           </option>
         ))}
       </select>
-      {!loading && <ChevronDown {...icon} className="pointer-events-none absolute right-4 top-4 text-tone-ink-2" />}
+      {!loading && <ChevronDown {...icon} className={cn("pointer-events-none absolute right-4 text-tone-ink-2", tall ? "top-5" : "top-4")} />}
     </Shell>
   );
 }
