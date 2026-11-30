@@ -54,7 +54,7 @@ export function SummaryButton() {
   const numbers = outlets.map((o) => ({ slug: o.slug, city: o.city, whatsapp: show(o.whatsapp) }));
   const link = handoff(numbers, slug, buildSummary(state, result), sizingConfig().quoteHref);
   return (
-    <div className="mt-6 max-lg:sticky max-lg:bottom-4 max-lg:z-30">
+    <div className="mt-4 max-lg:sticky max-lg:bottom-4 max-lg:z-30">
       <Button
         href={link.href}
         size="lg"

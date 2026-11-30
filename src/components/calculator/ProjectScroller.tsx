@@ -77,7 +77,7 @@ export function ProjectScroller({ heading, value, onValueChange }: ProjectScroll
   };
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <div className="flex min-w-0 flex-col gap-4">
       <div className="flex items-center justify-between gap-4">
         {heading}
         <div className="flex shrink-0 gap-2">

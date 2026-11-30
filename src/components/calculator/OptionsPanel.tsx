@@ -22,13 +22,13 @@ const cityOptions = cities.map((c) => ({ value: c.id, label: `${c.name} (${c.com
 const modeOptions = (Object.keys(copy.modes) as CalcMode[]).map((m) => ({ value: m, ...copy.modes[m] }));
 
 /** Space above every group but the first. */
-const GAP = "mt-12 first:mt-0 lg:mt-20 lg:first:mt-0";
+const GAP = "mt-8 first:mt-0 lg:mt-16 lg:first:mt-0";
 const HEADING = "text-h3 text-tone-ink";
 
 /** One group of the column: a large heading and what it names. */
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className={cn("flex flex-col gap-6", GAP)}>
+    <section className={cn("flex flex-col gap-4", GAP)}>
       <h2 className={HEADING}>{title}</h2>
       {children}
     </section>
@@ -81,7 +81,7 @@ export function OptionsPanel() {
       {/* The summary is not wrapped in a section: the button must be a direct child of the column, so it can stick to the window bottom on phones until the options end. */}
       <h2 className={cn(HEADING, GAP)}>{copy.summaryLabel}</h2>
       {/* Phones: the sticky strip holds one headline tile, so the full result and its period toggle sit here, above the button. */}
-      <div className="tone-on-light mt-6 lg:hidden">
+      <div className="tone-on-light mt-4 lg:hidden">
         <ResultTiles variant="full" />
       </div>
       <SummaryButton />
