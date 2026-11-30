@@ -467,13 +467,22 @@
   padding-top: calc(var(--spacing) * 3);
   visibility: hidden;
   opacity: 0;
+  pointer-events: none; /* a closing panel is still visible while it fades and would recapture hover from its neighbour */
   transform: translate(-50%, calc(var(--spacing) * -2));
   transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility var(--dur-fast) step-end;
   :where(.group\/menu):hover > &, :where(.group\/menu):has(:focus-visible) > & {
     visibility: visible;
     opacity: 1;
+    pointer-events: auto;
     transform: translate(-50%, 0);
     transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility var(--dur-fast) step-start;
+  }
+  /* one menu at a time: while one is hovered, every other panel (a keyboard-focused one too) goes at once */
+  :has(> :where(.group\/menu):hover) > :where(.group\/menu):not(:hover) > & {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
   }
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
