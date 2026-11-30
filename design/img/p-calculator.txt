@@ -1,0 +1,109 @@
+SOLAR CALCULATOR IMAGES: prompts and pipeline
+Sidecar note. Prompts written 30 Nov 2026. Images: NOT GENERATED YET. When they are, add under LOG: tool, model, date, retries.
+
+== FILES ==
+Sources, 12 files in design/img/calculator/ (PNG, landscape 4:3, 1600 px wide or more if the tool allows):
+  <project>-outside.png  <project>-room-empty.png  <project>-room-full.png     project = home, shop, factory, farm
+  <project>-boxes.json   written by the integrator after looking at the full render
+Outputs in public/images/calculator/ (AVIF and WebP):
+  <project>-outside, <project>-thumb (3:2), <project>-room (the empty room), <project>-room-<appliance> (cut-outs)
+
+== COMMANDS (from the repo root, in this order) ==
+1. node scripts/images.mjs calculator
+   (outside, thumb, room. Missing sources are skipped with a message. Plain `pnpm images` does these and all other images.)
+2. Write design/img/calculator/<project>-boxes.json.
+3. Once per project:
+   node scripts/room-cut.mjs design/img/calculator/home-room-empty.png design/img/calculator/home-room-full.png design/img/calculator/home-boxes.json
+   node scripts/room-cut.mjs design/img/calculator/shop-room-empty.png design/img/calculator/shop-room-full.png design/img/calculator/shop-boxes.json
+   node scripts/room-cut.mjs design/img/calculator/factory-room-empty.png design/img/calculator/factory-room-full.png design/img/calculator/factory-boxes.json
+   node scripts/room-cut.mjs design/img/calculator/farm-room-empty.png design/img/calculator/farm-room-full.png design/img/calculator/farm-boxes.json
+4. Paste the printed slots into that project's `slots` in src/content/calculator.ts and add `alt` to each image.
+   Set the width and height of thumb, outside and room to the sizes step 1 printed (they are smaller than the
+   placeholders if the sources are under 1600 px wide), and replace the placeholder alt text.
+
+Options: --out dir, --name prefix (default: the empty file name without -room-empty), --width 1600, --threshold 24
+(0 to 255, how different a pixel must be to count), --blur 2 (feather), --max-outside 0.5 (percent).
+If you change --width, the room image from step 1 must be given the same width.
+
+== BOXES ==
+A JSON array, one entry per appliance drawn in the full render. Values are percent (0 to 100) of the room image as
+shipped (4:3; a source that is not 4:3 is centre-cropped first, so measure on <project>-room.webp or a 4:3 source).
+  [
+    { "appliance": "ac-15", "box": { "left": 12, "top": 18, "width": 20, "height": 11 } },
+    { "appliance": "tv",    "box": { "left": 55, "top": 40, "width": 18, "height": 16 } }
+  ]
+Ids are those of `appliances` in src/content/tools.ts, each at most once per room. Draw each box loosely: include the
+whole object, its shadow and its reflection, with a few percent to spare. Keep boxes from overlapping.
+The printed boxes are snapped to whole pixels: paste the printed ones, not the typed ones.
+
+Results: exit 1 and nothing written when more than --max-outside percent of the pixels outside all boxes differ
+("renders misaligned": also happens when a box is missing or too small), or when a box holds no difference.
+A warning means a box clips its object or two boxes overlap: fix the boxes and run again.
+Do not raise --max-outside or --threshold to force a bad pair through; regenerate the empty room. Fallback: edit the
+full render again with a tighter instruction, or paste the unchanged areas of the full render over the empty one.
+
+== HOW TO GENERATE ==
+Per project: (1) outside, (2) room FULL, (3) room EMPTY by EDITING the room full image. Never generate the empty
+room from text: it will not align. Use one image model for all three images of a project. The tool may save into its
+own folder: copy each result to the file name above (convert to PNG if needed). No shell commands inside the agy job.
+
+STYLE (put in front of every prompt):
+Photorealistic architectural CGI render with the clean, soft, premium look of a high-end product visualisation.
+Soft early-morning light from the left, long soft shadows, natural colours with fresh greens. Landscape 4:3, the
+largest size available. Pakistani architecture and materials. No people, no animals, no text, no numbers, no logos,
+no brand names, no watermark.
+
+OUTSIDE (STYLE, then):
+High three-quarter aerial view, camera about 35 degrees above the horizon, gentle haze, pale warm sky. The whole
+building is in frame with room to spare on all sides. One large, clearly visible window or opening sits close to the
+centre of the frame, slightly below the middle. Neat rows of dark monocrystalline solar panels on a galvanised mounting
+structure.
+The window position must match `windowPoint` in src/content/calculator.ts (about x 50 to 52%, y 55 to 58% from the top
+left); if a render puts it elsewhere, change windowPoint to the real position.
+
+  home-outside:    a modern two-storey family house in Lahore, cream plaster with red-brick accents, flat concrete roof
+                   with a low parapet carrying the panels, boundary wall and gate, small lawn, one neem tree.
+  shop-outside:    a two-storey shop with offices above on a clean Pakistani commercial street, wide glass shopfront,
+                   blank signboard, flat roof with parapet carrying the panels.
+  factory-outside: a Punjab factory building, brick and plaster walls, light metal roof with a large regular solar array
+                   in tidy blocks with walkways, a loading yard, boundary wall, flat landscape beyond.
+  farm-outside:    a small brick tube-well pump house in a green Punjab wheat field, its window and open door facing the
+                   camera, a ground-mounted solar array beside it, water pouring from a wide pipe into a concrete channel.
+
+ROOM FULL (STYLE, then):
+Isometric cut-away of one interior: floor and two walls only, no ceiling, no front walls, seen from the front corner,
+floating on a perfectly plain, flat, uniform #EEEFE9 backdrop with only a soft contact shadow beneath. The cut-away is
+centred and fills about 85 percent of the frame. Simple built-in furniture and fittings. Every appliance listed below
+appears exactly once, clearly separated from the others with clear space around it, nothing hiding or touching another
+appliance. All screens and lamps are switched off. No solar panels inside.
+
+  home-room-full:    a Pakistani family living room with an open kitchen corner and a small laundry nook. Appliances:
+                     white split air conditioner indoor unit high on a wall; ceiling fan on a short rod from a wall
+                     bracket beam; wall-mounted LED bulb in a simple holder; flat TV on a low cabinet; Wi-Fi router on a
+                     small shelf; refrigerator; microwave on the kitchen counter; water dispenser with a bottle;
+                     washing machine; clothes iron on an ironing board; pedestal fan; desktop computer on a desk.
+  shop-room-full:    a small shop and office with a counter. Appliances: large white split air conditioner on a wall;
+                     ceiling fan on a wall bracket beam; wall-mounted LED bulb; desktop computer on the counter; laptop
+                     on a second desk; Wi-Fi router on a shelf; wall TV; refrigerator; water dispenser.
+  factory-room-full: a small factory workshop floor with plain workbenches and one unbranded machine that stays in both
+                     images. Appliances: large pedestal fan; ceiling fan on a steel beam; wall-mounted LED bulb; water
+                     pump with motor and pipe stub; large air cooler; desktop computer on a supervisor's desk; split air
+                     conditioner over that desk; water dispenser.
+  farm-room-full:    a rustic brick pump-house room and farm rest room with a charpoy. Appliances: electric water pump
+                     with motor and pipe in a corner; wall-mounted LED bulb; ceiling fan on a wooden beam; pedestal fan;
+                     air cooler; refrigerator; chest deep freezer; small TV on a shelf.
+Appliance ids in order of the lists:
+  home:    ac-15, ceiling-fan, led-bulb, tv, router, refrigerator, microwave, dispenser, washer, iron, pedestal-fan, desktop
+  shop:    ac-2, ceiling-fan, led-bulb, desktop, laptop, router, tv, refrigerator, dispenser
+  factory: pedestal-fan, ceiling-fan, led-bulb, pump, air-cooler, desktop, ac-15, dispenser
+  farm:    pump, led-bulb, ceiling-fan, pedestal-fan, air-cooler, refrigerator, freezer, tv
+Appliances without a box still count in the numbers; they just have no picture.
+
+ROOM EMPTY (image edit; input = that project's room full image):
+Edit this image. Remove only these appliances, together with their shadows and reflections: <that room's list>.
+Fill each gap with the wall, floor or furniture behind it. Keep everything else exactly as it is, pixel for pixel: the
+same camera, framing, image size, walls, floor, furniture, shelves, beams, lighting, shadows, colours and the plain
+#EEEFE9 backdrop. Do not move, redraw, restyle, crop or add anything.
+
+== LOG ==
+(none yet)

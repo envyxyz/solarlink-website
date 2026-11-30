@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { loadTotals } from "../src/lib/tools/load.ts";
 import { batteryNeed } from "../src/lib/tools/battery.ts";
-import { defaultState, sanitize } from "../src/lib/tools/state.ts";
+import { defaultState, sanitize, toolView, fitProject, toCalcState, fromCalcState } from "../src/lib/tools/state.ts";
 import { handoff } from "../src/lib/tools/handoff.ts";
 import { fmt } from "../src/lib/tools/common.ts";
 import { size } from "../src/lib/sizing.ts";
@@ -64,6 +64,21 @@ assert.equal(s.battery.voltage, 48);
 assert.equal(s.battery.dod, 20);
 assert.deepEqual(sanitize(s, cfg), s); // idempotent
 assert.equal(sanitize({ bill: 60000 }, cfg).bill, 60000);
+
+// Calculator fields (v2): junk falls back, the bill follows the project's range, older tools only ever see outlet cities.
+assert.deepEqual(sanitize({ project: "x", calcMode: 1, system: "off", period: "week", city: "multan" }, cfg), defaultState(cfg));
+const f = sanitize({ project: "factory", city: "karachi", bill: 1 }, cfg);
+assert.equal(f.bill, 50000);
+assert.equal(f.city, "karachi");
+assert.equal(sanitize({ project: "factory" }, cfg).bill, 400000);
+assert.deepEqual(sanitize(f, cfg), f);
+assert.equal(toolView(f, cfg).city, "lahore");
+assert.equal(toolView({ ...f, city: "peshawar" }, cfg).city, "islamabad");
+assert.equal(sanitize(fitProject(f, { ...f, bill: 20000 }), cfg).bill, 20000);
+const u = { ...defaultState(cfg), mode: "units", bill: 900 };
+assert.equal(toCalcState(u).bill, 45000);
+assert.equal(fromCalcState(u, { ...toCalcState(u), city: "quetta" }).mode, "units");
+assert.equal(fromCalcState(u, { ...toCalcState(u), bill: 60000 }).mode, "rs");
 
 // Handoff: the chosen outlet's number goes into the wa.me link; no number falls back to the quote page.
 const outlets = [{ slug: "lahore", city: "Lahore", whatsapp: "0321-0000000" }, { slug: "islamabad", city: "Islamabad", whatsapp: null }];

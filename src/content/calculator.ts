@@ -1,30 +1,43 @@
 /*
   Copy, cities, project types and starting numbers for the immersive solar calculator (/solar-calculator/).
-  WAVE 0 PLACEHOLDERS (30 Nov 2026): the shape is final, values are placeholders. Job 2 writes the real copy; the integrator
-  fills each project's room `slots` from scripts/room-cut.mjs. Image stems do not exist until job 9 ships them.
+  Copy written 30 Nov 2026 (job 2). Each project's room `slots` list the appliances its room picture shows; the `box` values are
+  PLACEHOLDERS the integrator fills from scripts/room-cut.mjs (job 9). Image stems do not exist until job 9 ships them.
   Estimate numbers are Facts: unconfirmed, shownAsEstimate (the page labels the result as an estimate). Rupee figure is the
   owner exception of 30 Nov 2026 (CLAUDE.md rule 9). Rawalpindi, Multan and Gilgit never appear.
   Read by node (check-content): `import type` and relative `.ts` imports only; plain strings and numbers.
 */
 import type { Fact } from "../content.ts";
-import type { ApplianceDef, CalculatorContent, CityId, ImageRef, ProjectConfig } from "../lib/calc/types.ts";
+import type { ApplianceDef, ApplianceId, Box, CalculatorContent, CityId, ImageRef, ProjectConfig, RoomSlot } from "../lib/calc/types.ts";
 import { toolsContent } from "./tools.ts";
 
 const SRC = "Owner decision 30 Nov 2026: starting estimate, real tariffs not yet confirmed by the client";
 const est = <T>(value: T): Fact<T> => ({ value, confirmed: false, shownAsEstimate: true, source: SRC });
-const PLACEHOLDER_TEXT = "Placeholder";
 
 const img = (stem: string, width: number, height: number, alt: string): ImageRef => ({ stem: `/images/calculator/${stem}`, width, height, alt });
 
-const project = (id: ProjectConfig["id"], label: string, bill: ProjectConfig["bill"], windowPoint: ProjectConfig["windowPoint"]): ProjectConfig => ({
+const PLACEHOLDER_BOX: Box = { left: 0, top: 0, width: 10, height: 10 };
+const names = Object.fromEntries(toolsContent.appliances.map((a) => [a.id, a.name])) as Record<ApplianceId, string>;
+
+/** One cut-out per appliance the room picture shows. Box is a placeholder until the integrator fills it from room-cut. */
+const slotsFor = (id: ProjectConfig["id"], list: ApplianceId[]): RoomSlot[] =>
+  list.map((appliance) => ({ appliance, image: img(`${id}-room-${appliance}`, 320, 320, names[appliance]), box: PLACEHOLDER_BOX }));
+
+const project = (
+  id: ProjectConfig["id"],
+  label: string,
+  alts: { thumb: string; outside: string; room: string },
+  bill: ProjectConfig["bill"],
+  windowPoint: ProjectConfig["windowPoint"],
+  slotIds: ApplianceId[],
+): ProjectConfig => ({
   id,
   label,
   caption: label,
-  thumb: img(`${id}-thumb`, 480, 320, PLACEHOLDER_TEXT),
-  outside: img(`${id}-outside`, 1600, 1200, PLACEHOLDER_TEXT),
-  room: img(`${id}-room`, 1600, 1200, PLACEHOLDER_TEXT),
+  thumb: img(`${id}-thumb`, 480, 320, alts.thumb),
+  outside: img(`${id}-outside`, 1600, 1200, alts.outside),
+  room: img(`${id}-room`, 1600, 1200, alts.room),
   windowPoint,
-  slots: [],
+  slots: slotsFor(id, slotIds),
   bill,
 });
 
@@ -47,24 +60,24 @@ export const calculatorContent: CalculatorContent = {
     projectLabel: "Type of project",
     cityLabel: "City",
     modeLabel: "Calculate by",
-    modes: { bill: { label: "By bill" }, appliances: { label: "By appliances" } },
+    modes: { bill: { label: "By bill", short: "Bill" }, appliances: { label: "By appliances", short: "Appliances" } },
     billLabel: "Monthly bill",
     billInputLabel: "Monthly bill in rupees",
-    appliancesLabel: "Appliances",
+    appliancesLabel: "Appliances you run",
     hoursLabel: "Hours a day",
     systemLabel: "System type",
     systems: [
-      { id: "on-grid", title: "On-grid", text: "Placeholder" },
-      { id: "hybrid", title: "Hybrid", text: "Placeholder" },
+      { id: "on-grid", title: "On-grid", text: "Runs with the grid and cuts your bill in the daytime. No battery." },
+      { id: "hybrid", title: "Hybrid", text: "Adds a battery so the evening and the load-shedding hours run on solar too." },
     ],
     batteryLine: "Battery about {kwh} kWh",
     periods: { day: "Per day", month: "Per month", year: "Per year" },
-    periodLabel: "Show results",
+    periodLabel: "Show results per",
     periodNouns: { day: "day", month: "month", year: "year" },
-    tiles: { saving: "Estimated bill saving", generated: "Energy generated", system: "System" },
+    tiles: { saving: "Estimated bill saving", generated: "Energy generated", system: "System size" },
     tileUnits: { units: "units", kw: "kW", panelOne: "{n} panel", panelMany: "{n} panels" },
     estimateTag: "Estimate",
-    disclaimer: "An estimate from your inputs and a starting rate per unit. A free site survey confirms the real figures.",
+    disclaimer: "An estimate from your inputs and a starting rate per unit, not a quote. A free site survey confirms the real figures.",
     cappedNote: "A system this large needs more space than one roof: we will design a ground or multi-roof system.",
     summaryButton: "Get summary on WhatsApp",
     summaryButtonQuote: "Request a quote",
@@ -78,21 +91,49 @@ export const calculatorContent: CalculatorContent = {
     noPicture: "Counted in your result, no picture in this room",
   },
   aria: {
-    stage: "Your building",
-    resultTiles: "Your result",
+    stage: "Your building, updated as you choose",
+    resultTiles: "Your estimated result",
     projectScroller: "Type of project",
     options: "Calculator options",
-    billSlider: "Monthly bill",
+    billSlider: "Monthly bill in rupees",
     applianceList: "Appliances you run",
-    roomScene: "Room with your appliances",
+    roomScene: "Room showing the appliances you added",
   },
   cities,
   defaultCity: "lahore" satisfies CityId,
   projects: [
-    project("home", "Home", { min: 5000, max: 300000, step: 1000, start: 45000 }, { x: 52, y: 55 }),
-    project("shop", "Shop or office", { min: 10000, max: 500000, step: 5000, start: 100000 }, { x: 50, y: 58 }),
-    project("factory", "Factory", { min: 50000, max: 2000000, step: 10000, start: 400000 }, { x: 50, y: 55 }),
-    project("farm", "Farm (tube well)", { min: 10000, max: 600000, step: 5000, start: 80000 }, { x: 50, y: 55 }),
+    project(
+      "home",
+      "Home",
+      { thumb: "A house with solar panels on the roof", outside: "A Pakistani house with solar panels on the roof in morning light", room: "A living room with the appliances you added" },
+      { min: 5000, max: 300000, step: 1000, start: 45000 },
+      { x: 52, y: 55 },
+      ["ceiling-fan", "ac-15", "tv", "refrigerator", "washer", "microwave", "dispenser", "router", "laptop", "led-bulb", "pedestal-fan", "iron"],
+    ),
+    project(
+      "shop",
+      "Shop or office",
+      { thumb: "A shop with solar panels on the roof", outside: "A shop and office building with solar panels on the roof in morning light", room: "An office with the appliances you added" },
+      { min: 10000, max: 500000, step: 5000, start: 100000 },
+      { x: 50, y: 58 },
+      ["ceiling-fan", "ac-15", "desktop", "laptop", "dispenser", "freezer", "refrigerator", "router", "led-bulb"],
+    ),
+    project(
+      "factory",
+      "Factory",
+      { thumb: "A factory with solar panels on the roof", outside: "A factory with solar panels covering the roof in morning light", room: "A factory floor with the appliances you added" },
+      { min: 50000, max: 2000000, step: 10000, start: 400000 },
+      { x: 50, y: 55 },
+      ["ceiling-fan", "pedestal-fan", "pump", "desktop", "ac-15", "dispenser", "led-bulb", "air-cooler"],
+    ),
+    project(
+      "farm",
+      "Farm (tube well)",
+      { thumb: "A farm with a tube well and solar panels", outside: "A farm with a tube well powered by solar panels in morning light", room: "A farm tube well room with the appliances you added" },
+      { min: 10000, max: 600000, step: 5000, start: 80000 },
+      { x: 50, y: 55 },
+      ["pump", "ceiling-fan", "pedestal-fan", "air-cooler", "refrigerator", "led-bulb"],
+    ),
   ],
   defaultProject: "home",
   appliances: toolsContent.appliances as ApplianceDef[],
@@ -103,9 +144,9 @@ export const calculatorContent: CalculatorContent = {
   },
   whatsapp: {
     template:
-      "Hello SolarLink, I used your solar calculator.\nProject: {project}\nCity: {city} ({company})\nCalculated {mode}: {inputs}\nSystem: {system}{battery}\nSystem size: {kw}, {panels}\nEnergy generated: {generated} units per {period}\nEstimated bill saving: Rs {saving} per {period} (an estimate)\nPlease arrange a free site survey.",
+      "Hello SolarLink, I used your solar calculator.\nProject: {project}\nCity: {city} ({company})\nCalculated {mode}: {inputs}\nSystem: {system}{battery}\nSystem size: {kw} kW, {panels}\nEnergy generated: {generated} units per {period}\nEstimated bill saving: Rs {saving} per {period} (an estimate)\nPlease arrange a free site survey.",
     batteryPart: ", battery about {kwh} kWh",
-    billInputs: "monthly bill Rs {bill}",
+    billInputs: "monthly bill Rs {bill}",
     applianceInputs: "{items}",
     applianceItem: "{qty} x {name}",
   },
