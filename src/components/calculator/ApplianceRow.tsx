@@ -20,27 +20,43 @@ export type ApplianceRowProps = {
 const { copy } = calculatorContent;
 const { maxHours, hourStep } = toolsContent;
 const maxQty = 99;
-const maxTotal = maxHours * 2;
-const snap = (h: number) => Math.round(h / hourStep) * hourStep;
 
-/** Name, a `- n +` stepper and hours per day (day plus night; edits keep the day/night split). */
-export function ApplianceRow({ def, value, onValueChange }: ApplianceRowProps) {
-  const total = value.day + value.night;
+/** One hours field. What is being typed stays until blur. */
+function Hours({ label, name, value, onValueChange }: { label: string; name: string; value: number; onValueChange: (hours: number) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <div className="w-20">
+      <Field
+        compact
+        label={label}
+        aria-label={fill(copy.hoursName, { label, name })}
+        type="number"
+        inputMode="decimal"
+        min={0}
+        max={maxHours}
+        step={hourStep}
+        value={draft ?? String(value)}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          const n = e.target.valueAsNumber;
+          if (Number.isFinite(n)) onValueChange(Math.min(maxHours, Math.max(0, n)));
+        }}
+        onBlur={() => setDraft(null)}
+      />
+    </div>
+  );
+}
 
+/** Name, a `- n +` stepper, day hours and night hours. The name's fixed basis makes every row wrap alike. */
+export function ApplianceRow({ def, value, onValueChange }: ApplianceRowProps) {
   const setQty = (qty: number) => onValueChange({ ...value, qty: Math.min(maxQty, Math.max(0, qty)) });
-  const setHours = (raw: number) => {
-    const h = Math.min(maxTotal, Math.max(0, raw));
-    if (total <= 0) return onValueChange({ ...value, day: Math.min(maxHours, h), night: Math.max(0, h - maxHours) });
-    const k = h / total;
-    onValueChange({ ...value, day: Math.min(maxHours, snap(value.day * k)), night: Math.min(maxHours, snap(value.night * k)) });
-  };
 
   return (
-    <div data-id={def.id} data-qty={value.qty} className="flex flex-col gap-3 py-4">
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-body text-tone-ink">{def.name}</span>
-        <div className="flex items-center gap-2">
+    <div data-id={def.id} data-qty={value.qty} className="flex flex-wrap items-end gap-3 py-4">
+      <span className="flex min-h-control min-w-0 grow basis-40 items-center text-body text-tone-ink">{def.name}</span>
+      {/* Wraps only on very narrow screens (320px reflow). */}
+      <div className="ml-auto flex flex-wrap items-end justify-end gap-2">
+        <div className="flex items-center gap-1">
           <IconButton label={fill(copy.removeOne, { name: def.name })} disabled={value.qty <= 0} onClick={() => setQty(value.qty - 1)}>
             <Minus {...icon} />
           </IconButton>
@@ -51,24 +67,9 @@ export function ApplianceRow({ def, value, onValueChange }: ApplianceRowProps) {
             <Plus {...icon} />
           </IconButton>
         </div>
+        <Hours label={copy.dayHoursLabel} name={def.name} value={value.day} onValueChange={(day) => onValueChange({ ...value, day })} />
+        <Hours label={copy.nightHoursLabel} name={def.name} value={value.night} onValueChange={(night) => onValueChange({ ...value, night })} />
       </div>
-      {value.qty > 0 && (
-        <Field
-          label={`${copy.hoursLabel}, ${def.name}`}
-          type="number"
-          inputMode="decimal"
-          min={0}
-          max={maxTotal}
-          step={hourStep}
-          value={draft ?? String(total)}
-          onChange={(e) => {
-            setDraft(e.target.value);
-            const n = e.target.valueAsNumber;
-            if (Number.isFinite(n)) setHours(n);
-          }}
-          onBlur={() => setDraft(null)}
-        />
-      )}
     </div>
   );
 }

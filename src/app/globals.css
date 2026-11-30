@@ -606,7 +606,10 @@
   --tone-surface: var(--sunken);
   --tone-sunken: var(--surface);
 }
-/* A selectable card with keyboard focus: the ring hugs the 2px border, so selected and focused is one outline, not two. */
+/* In the calculator a segmented control marks its choice like the cards do: a 1px accent border and bolder text. */
+[data-calc-app] .segmented-pill { border: 1px solid var(--accent-line); }
+[data-calc-app] .segmented-option:has(input:checked) { font-weight: 700; }
+/* A selectable card with keyboard focus: the ring hugs the 1px border, so selected and focused is one outline, not two. */
 @utility choice-card {
   &:has(input:focus-visible) { outline: var(--ring-width) solid var(--focus); outline-offset: 0px; }
 }

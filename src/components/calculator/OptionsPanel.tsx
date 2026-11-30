@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { Select } from "@/components/ui/Field";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { calculatorContent } from "@/content/calculator";
+import { estimateConstants } from "@/lib/calc/config";
+import { estimate } from "@/lib/calc/estimate";
 import type { CalcMode, CityId, ProjectType } from "@/lib/calc/types";
 import { cn } from "@/lib/cn";
 import { ApplianceList } from "./ApplianceList";
@@ -35,8 +37,11 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 
 /** The right column in order: project, city, mode, bill or appliances, system type, then the summary (WhatsApp button and disclaimer). */
 export function OptionsPanel() {
-  const { state, set, result } = useCalc();
+  const { state, set } = useCalc();
   const project = projects.find((p) => p.id === state.project) ?? projects[0];
+
+  /* The hybrid card shows its battery size even while on-grid is picked. */
+  const hybridKwh = estimate({ ...state, system: "hybrid" }, estimateConstants()).batteryKwh ?? 0;
 
   /** A new project keeps the bill when it fits the new range, else starts at that project's start. */
   const pickProject = (id: ProjectType) =>
@@ -70,7 +75,7 @@ export function OptionsPanel() {
       )}
       <Group title={copy.systemLabel}>
         <div className="tone-on-light">
-          <SystemTypeCards value={state.system} batteryKwh={result.batteryKwh} onValueChange={(system) => set({ system })} />
+          <SystemTypeCards value={state.system} batteryKwh={hybridKwh} onValueChange={(system) => set({ system })} />
         </div>
       </Group>
       {/* The summary is not wrapped in a section: the button must be a direct child of the column, so it can stick to the window bottom on phones until the options end. */}

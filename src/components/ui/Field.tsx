@@ -12,10 +12,10 @@ const well =
 
 type Shared = { label: string; error?: string; hint?: string; loading?: boolean };
 
-function Shell({ id, label, hideLabel, error, hint, loading, children }: Shared & { id: string; hideLabel?: boolean; children: ReactNode }) {
+function Shell({ id, label, hideLabel, compact, error, hint, loading, children }: Shared & { id: string; hideLabel?: boolean; compact?: boolean; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className={hideLabel ? "sr-only" : "text-small text-tone-ink"}>
+    <div className={cn("flex flex-col", compact ? "gap-1" : "gap-2")}>
+      <label htmlFor={id} className={hideLabel ? "sr-only" : compact ? "whitespace-nowrap text-caption text-tone-ink-2" : "text-small text-tone-ink"}>
         {label}
       </label>
       <div className="relative">
@@ -39,14 +39,18 @@ function Shell({ id, label, hideLabel, error, hint, loading, children }: Shared 
 
 const describedBy = (id: string, s: Shared) => (s.error ? `${id}-error` : s.hint ? `${id}-hint` : undefined);
 
-type InputProps = Shared & Omit<InputHTMLAttributes<HTMLInputElement>, "className">;
+type InputProps = Shared &
+  Omit<InputHTMLAttributes<HTMLInputElement>, "className"> & {
+    /** A short field in a row: caption label, 44px well, tight padding. */
+    compact?: boolean;
+  };
 /** Text input with a visible label above and error text below. */
-export function Field({ label, error, hint, loading, id: idProp, ...rest }: InputProps) {
+export function Field({ label, error, hint, loading, compact, id: idProp, ...rest }: InputProps) {
   const auto = useId();
   const id = idProp ?? auto;
   return (
-    <Shell id={id} {...{ label, error, hint, loading }}>
-      <input id={id} aria-invalid={!!error || undefined} aria-describedby={describedBy(id, { label, error, hint })} aria-busy={loading || undefined} className={cn(well, "h-control-lg")} {...rest} />
+    <Shell id={id} {...{ label, compact, error, hint, loading }}>
+      <input id={id} aria-invalid={!!error || undefined} aria-describedby={describedBy(id, { label, error, hint })} aria-busy={loading || undefined} className={cn(well, compact ? "tabular h-control px-3" : "h-control-lg")} {...rest} />
     </Shell>
   );
 }

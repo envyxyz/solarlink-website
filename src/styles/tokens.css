@@ -25,6 +25,8 @@
   --lime: #7ed321;
   --lime-press: #6ac014;
   --lime-wash: light-dark(#e8f7d3, #22340f);
+  --accent-line: light-dark(#3f7a0c, #7ed321); /* selected choice: 1px border, 3:1 or better */
+  --accent-tint: light-dark(#dbedc0, #2a4012); /* selected choice card surface */
   --on-lime: #0b0f0a; /* text on a lime fill, and on any fill that is light in both themes */
   --on-ink: light-dark(#f2f4ee, #0b0f0a); /* text on an --ink fill */
   /* night sections: black on a light page, one step above the ground on a dark page so they still read as panels */
@@ -226,6 +228,8 @@ html:has([data-calc-app]) {
   --color-lime: var(--lime);
   --color-lime-press: var(--lime-press);
   --color-lime-wash: var(--lime-wash);
+  --color-accent-line: var(--accent-line);
+  --color-accent-tint: var(--accent-tint);
   --color-on-lime: var(--on-lime);
   --color-on-ink: var(--on-ink);
   --color-night: var(--night);

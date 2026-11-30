@@ -7,6 +7,7 @@ import { estimate } from "../../src/lib/calc/estimate";
 import type { ApplianceDef, ApplianceId, CalcState, CityId, ImageRef, ProjectConfig, ProjectType } from "../../src/lib/calc/types";
 import { outletWhatsApp } from "../../src/lib/links";
 import { fill } from "../../src/lib/sizing";
+import { fmt } from "../../src/lib/tools/common";
 
 // /solar-calculator/ flows. Copy, names, cities and numbers come from src/content/calculator.ts; controls are found by role or label.
 const PATH = "/solar-calculator/";
@@ -298,6 +299,91 @@ for (const width of WIDTHS) {
       await addOneButton(page, acId).click();
       await expect(quantityBadge(page, 2)).toHaveCount(badges);
       await expect(labelled(page, c.aria.applianceList)).toContainText(ac.name);
+    });
+
+    test("system cards: both carry a battery line, and selecting changes neither height", async ({ page }) => {
+      await open(page);
+      const kwh = estimate({ ...defaultCalcState(), system: "hybrid" }, estimateConstants()).batteryKwh ?? 0;
+      const card = (id: string) => page.locator(`label[data-system="${id}"]`);
+      await expect(card("on-grid")).toContainText(c.copy.noBatteryLine);
+      // Shown while on-grid is still the choice.
+      await expect(card("hybrid")).toContainText(fill(c.copy.batteryLine, { kwh: fmt(kwh, 1) }));
+      const heights = async () => [(await boxOf(card("on-grid"))).height, (await boxOf(card("hybrid"))).height];
+      const before = await heights();
+      expect(before[0]).toBe(before[1]);
+      for (const system of [c.copy.systems[1], c.copy.systems[0]]) {
+        await card(system.id).click();
+        await expect(card(system.id).getByRole("radio")).toBeChecked();
+        expect(await heights()).toEqual(before);
+        await expect(card("on-grid")).toContainText(c.copy.noBatteryLine);
+        await expect(card("hybrid")).toContainText(fill(c.copy.batteryLine, { kwh: fmt(kwh, 1) }));
+      }
+    });
+
+    test("selected cards: one 1px accent border, a tint and a bolder title, no tick", async ({ page }) => {
+      await open(page);
+      const [first, second] = c.projects;
+      const cards = [
+        [choice(page, first.label), choice(page, second.label), first.label, second.label],
+        [page.locator('label[data-system="on-grid"]'), page.locator('label[data-system="hybrid"]'), c.copy.systems[0].title, c.copy.systems[1].title],
+      ] as const;
+      for (const [on, off, onTitle, offTitle] of cards) {
+        const look = (loc: Locator, title: string) =>
+          loc.evaluate((el, text) => {
+            const s = getComputedStyle(el);
+            const name = [...el.querySelectorAll("span")].find((n) => n.textContent === text);
+            return { width: s.borderTopWidth, border: s.borderTopColor, fill: s.backgroundColor, outline: s.outlineStyle, weight: Number(name ? getComputedStyle(name).fontWeight : 0) };
+          }, title);
+        const a = await look(on, onTitle);
+        const b = await look(off, offTitle);
+        expect([a.width, b.width]).toEqual(["1px", "1px"]);
+        expect(b.border).toBe("rgba(0, 0, 0, 0)");
+        expect(a.border).not.toBe(b.border);
+        expect(a.fill).not.toBe(b.fill);
+        expect(a.weight).toBeGreaterThan(b.weight);
+        expect(a.outline).toBe("none");
+        await expect(on.locator("svg")).toHaveCount(0);
+      }
+      // Keyboard focus still draws a ring.
+      await radio(page, first.label).focus();
+      await page.keyboard.press("ArrowRight");
+      await expect.poll(() => choice(page, second.label).evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("solid");
+    });
+
+    test("by appliances: each row shows day and night hours beside the quantity, aligned, 44px", async ({ page }) => {
+      await open(page);
+      await choice(page, modeName("appliances")).click();
+      const list = labelled(page, c.aria.applianceList);
+      await expect(list.locator("details")).toHaveCount(0);
+      await expect(list.getByRole("spinbutton")).toHaveCount(c.appliances.length * 2);
+      const lefts = new Set<string>();
+      for (const def of c.appliances) {
+        const row = list.locator(`[data-id="${def.id}"]`);
+        const plus = await boxOf(addOneButton(page, def.id));
+        const xs: number[] = [Math.round(plus.x)];
+        for (const [label, hours] of [[c.copy.dayHoursLabel, def.day], [c.copy.nightHoursLabel, def.night]] as const) {
+          const field = row.getByRole("spinbutton", { name: fill(c.copy.hoursName, { label, name: def.name }), exact: true });
+          await expect(field).toBeVisible();
+          await expect(field).toHaveValue(String(hours));
+          await expect(row.getByText(label, { exact: true })).toBeVisible();
+          const box = await boxOf(field);
+          expect(box.width).toBeGreaterThanOrEqual(MIN_TARGET);
+          expect(box.height).toBeGreaterThanOrEqual(MIN_TARGET);
+          expect(Math.abs(box.y - plus.y)).toBeLessThanOrEqual(1); // same line as the stepper
+          xs.push(Math.round(box.x));
+        }
+        lefts.add(xs.join(","));
+      }
+      expect(lefts.size).toBe(1); // columns line up
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+
+      // Editing one side leaves the other alone.
+      const def = c.appliances[0];
+      const field = (label: string) => page.getByRole("spinbutton", { name: fill(c.copy.hoursName, { label, name: def.name }), exact: true });
+      await field(c.copy.dayHoursLabel).fill("3.5");
+      await field(c.copy.dayHoursLabel).press("Tab");
+      await expect(field(c.copy.dayHoursLabel)).toHaveValue("3.5");
+      await expect(field(c.copy.nightHoursLabel)).toHaveValue(String(def.night));
     });
 
     test("summary: wa.me goes to the mapped outlet and the text lists type, city, mode, inputs and results", async ({ page }) => {
