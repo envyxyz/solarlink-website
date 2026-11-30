@@ -102,7 +102,7 @@ export function Footer() {
           <div aria-hidden data-text={name} className="wordmark pointer-events-none mt-6 pb-6 select-none whitespace-nowrap text-center text-giant text-night-ink/10 md:mt-0 md:pb-0" />
         </div>
       </div>
-      <div aria-hidden id="page-end"className="pointer-events-none absolute inset-x-0 bottom-0 h-px" />
+      <div aria-hidden id="page-end" className="pointer-events-none absolute inset-x-0 bottom-0 h-4" />
     </footer>
   );
 }

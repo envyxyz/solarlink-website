@@ -20,19 +20,28 @@ export function NavFade() {
       const focused = header.contains(document.activeElement);
       header.toggleAttribute("data-hidden", atEnd && scrolls && !open && !focused);
     };
-    const io = new IntersectionObserver((entries) => {
-      atEnd = entries[entries.length - 1].isIntersecting;
-      apply();
-    });
+    // Hysteresis, so jitter at the bottom cannot toggle it: at the end once the marker (almost all, for fractional
+    // zoom) shows, away only once none of it does, unchanged in between.
+    const io = new IntersectionObserver(
+      (entries) => {
+        const e = entries[entries.length - 1];
+        if (e.intersectionRatio >= 0.9) atEnd = true;
+        else if (!e.isIntersecting) atEnd = false;
+        apply();
+      },
+      { threshold: [0, 0.9] },
+    );
     io.observe(end);
     const mo = nav ? new MutationObserver(apply) : null;
     if (nav) mo?.observe(nav, { attributes: true, attributeFilter: ["data-open"] });
+    const blur = () => requestAnimationFrame(apply);
     header.addEventListener("focusin", apply);
-    header.addEventListener("focusout", () => requestAnimationFrame(apply));
+    header.addEventListener("focusout", blur);
     return () => {
       io.disconnect();
       mo?.disconnect();
       header.removeEventListener("focusin", apply);
+      header.removeEventListener("focusout", blur);
     };
   }, []);
   return null;

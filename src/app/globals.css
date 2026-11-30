@@ -496,12 +496,12 @@
   }
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
-/* Header fades out when the page is scrolled fully down (NavFade sets data-hidden), back in on scroll up. Opacity only; inert to the pointer while hidden, still in the tab order. */
+/* Header fades out when the page is scrolled fully down (NavFade sets data-hidden), back in on scroll up. Inert to the
+   pointer while hidden, still in the tab order. Only the glass nav fades (its transition is in nav-morph): opacity on an
+   ancestor would make that ancestor the backdrop root and drop the blur mid-fade. */
 @utility nav-fade {
-  transition: opacity var(--dur) var(--ease-out);
-  &[data-hidden] { opacity: 0; pointer-events: none; }
-  &[data-hidden] * { pointer-events: none; }
-  @media (prefers-reduced-motion: reduce) { transition: none; }
+  &[data-hidden], &[data-hidden] * { pointer-events: none; }
+  &[data-hidden] nav[data-nav] { opacity: 0; }
 }
 @utility nav-width {
   width: min(100% - 2 * var(--gutter), calc(var(--page-max) - 2rem));
@@ -512,10 +512,13 @@
   width: min(var(--nav-island, 100vw), 100% - 2 * var(--gutter), calc(var(--page-max) - 2rem));
 }
 @utility nav-morph {
-  transition: width var(--dur-island) var(--ease-soft);
+  transition: width var(--dur-island) var(--ease-soft), opacity var(--dur) var(--ease-out);
   /* opening the phone menu keeps the quicker spring */
-  &[data-open], &[data-closing] { transition: width var(--dur-snappy) var(--spring-snappy); }
-  @media (prefers-reduced-motion: reduce) { transition: none; }
+  &[data-open], &[data-closing] { transition: width var(--dur-snappy) var(--spring-snappy), opacity var(--dur) var(--ease-out); }
+  /* the width is instant; the footer fade stays as a short plain crossfade */
+  @media (prefers-reduced-motion: reduce) {
+    &, &[data-open], &[data-closing] { transition: opacity var(--dur-fast) linear; }
+  }
 }
 /* Focus ring drawn on a child when its parent .group link has keyboard focus. */
 @utility focus-ring-group {
