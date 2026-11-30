@@ -166,7 +166,7 @@ Grammar:
 | `Field`, `Select`, `Textarea` | `--sunken` wells, `--r-input`, visible label above, error text below |
 | `Accordion` | FAQ; plus rotates to a cross, height animates with spring.soft |
 | `LinkDiagram` | SVG line diagram of sun, panel, inverter, home, battery, grid |
-| `Nav` | floating glass pill (radius `--r-nav`): wordmark, five links, quote button. After 80px of scroll it springs narrower into an island and the wordmark becomes the S emblem. Under 64rem the three-line button (`NavMenu`) turns into an X and the pill itself grows downward into a panel with the links, which arrive one by one; closing fades the links, then the panel shrinks back. A disclosure, not a modal. Under 40rem the quote button lives in the panel, top right, not in the header. No badges |
+| `Nav` | floating glass pill (radius `--r-nav`): wordmark, five links, quote button. After 80px of scroll it springs narrower into an island and the wordmark becomes the S emblem. Under 64rem the three-line button (`NavMenu`) turns into an X and the pill itself grows downward into a panel with the links, which arrive one by one; closing fades the links, then the panel shrinks back. A disclosure, not a modal. Under 40rem the quote button lives in the panel, top right, not in the header. No badges. `variant="bar"` (the calculator page only, 30 Nov 2026): the same glass header as a full-width bar fixed to the top, `--bar` high, square corners; it never becomes an island (`NavShrink` is not mounted) |
 | `Footer` | full-bleed night band, square corners, flush with the page bottom; its content sits on the page width: outlets from content as three columns aligned row by row with subgrid (city, "Company outlet", one-line address, one mobile number, hours; empty rows keep their space), link columns, giant faded SolarLink wordmark |
 | `Outlets` (home, "Visit a shop.") | three solid cards. From `lg` they share five row tracks by subgrid, the footer's technique (heading with chip, address, phones, hours, actions; a missing field leaves an empty cell, no fixed heights), so every row lines up. Stacked, a missing field renders nothing. The chip reads "Head office" on Lahore and "City office" on the others (the "Awaiting client" chip is not used here). Actions are one line each, stacked in the card (three across only when the card is 36rem or wider): dark "Get directions", quiet "Call this shop", quiet "WhatsApp" (official glyph; accessible name "WhatsApp this shop") |
 | `WhatsAppButton` | routes to the nearest outlet's number from content; carries a prefilled message |
@@ -323,17 +323,32 @@ Added 30 Nov 2026 (owner request):
 
 ## Immersive solar calculator (30 Nov 2026, owner request)
 
-No token changed. Components in `src/components/calculator/`, loaded as one lazy island (`CalculatorIsland`, `next/dynamic`) by the `calculator` tool block on `/solar-calculator/`, so the home JS budget is untouched. Types in `src/lib/calc/types.ts`, copy in `src/content/calculator.ts`, maths in `src/lib/calc/estimate.ts`. Ideas taken from references, the look stays ours. Owner exception: the page shows a rupee bill-saving figure, labelled as an estimate (see `CLAUDE.md` rule 9). The panel is always solar panels: no panel type option.
+Components in `src/components/calculator/`, loaded as one lazy island (`CalculatorIsland`, `next/dynamic`) on `/solar-calculator/`, so the home JS budget is untouched.
+
+The page is only the header bar and the calculator (owner, 30 Nov 2026): no visible breadcrumb, intro, content blocks, closing call, footer or dock. A page doc opts in with `layout: "calculator"`. The h1 is visually hidden; title, description, canonical, Open Graph and `BreadcrumbList` stay; no FAQ schema.
+
+| Component or token | Notes |
+|---|---|
+| `site/SiteFrame` | `Nav`, the page, `Footer`: the chrome of every other page (moved out of the root layout, so a page can leave it out) |
+| `pages/CalculatorPage` | `Nav variant="bar"`, `main` with the hidden h1, the calculator island and the page's schema |
+| `--bar` (`3.75rem`, `bar` spacing) | height of the bar header |
+| `--calc-strip` (`18rem`) | room the sticky phone strip takes, for scroll padding so a focused control is not under it |
+| `calc-fixed` utility | the window height under the bar (`100svh - --bar`) |
+| `roomy:` variant | windows 35rem high or more: only there does the phone strip stick (reflow at 200% zoom) |
+
+Scroll padding for the bar and the strip is set on `html:has([data-calc-app])` in `globals.css`.
+
+Types in `src/lib/calc/types.ts`, copy in `src/content/calculator.ts`, maths in `src/lib/calc/estimate.ts`. Ideas taken from references, the look stays ours. Owner exception: the page shows a rupee bill-saving figure, labelled as an estimate (see `CLAUDE.md` rule 9). The panel is always solar panels: no panel type option.
 
 | Component | Notes |
 |---|---|
-| `CalculatorBlock` | provider, then `CalculatorShell`. Replaces the old `SolarTool` on this page only |
-| `CalculatorShell` (split layout) | from 64rem two columns on a sunken stage: left column sticky for the viewport height (result tiles, period toggle, stage); right column scrolls normally (`position: sticky` only, no pinning, no scroll gating). Under 64rem the stage is a compact sticky strip at the top (image at reduced height, its caption pill, plus one headline tile) and the options scroll under it; the full result tiles and the period toggle sit at the end of the options, above the WhatsApp button, which sits in the dock position. The stage keeps its ratio and shrinks to fit the sticky column on short windows (size container) |
+| `CalculatorBlock` | provider, then `CalculatorShell`. The whole of the calculator page under the header |
+| `CalculatorShell` (split layout) | from 64rem two halves that reach the window edges: the left (`--tone-sunken`) is sticky and exactly fills the window under the bar (result tiles, period toggle, stage); the right is the plain page ground with its options in a centred `max-w-2xl` column, and only it moves (native page scroll, `position: sticky` only, no pinning, no scroll gating). Under 64rem the stage is a compact strip stuck under the bar (image at reduced height, its caption pill, plus one headline tile) and the options scroll under it; the full result tiles and the period toggle sit at the end of the options, above the WhatsApp button, which sits in the dock position. The stage keeps its ratio and shrinks to fit the sticky column on short windows (size container) |
 | `ResultTiles` | three `StatBlock` style tiles on `--surface`: estimated bill saving (with an "Estimate" tag) as a full-width headline tile, then energy generated and panels and kW side by side; a `SegmentedControl` Per day / Per month / Per year; figures use `RollingNumber` at `h3` (the saving at `figure-compact` from 80rem), sized so the longest figure fits. `compact` variant is the single headline tile |
-| `CalcStage` | rounded `--r-stage` image well with a fixed aspect ratio (CLS 0) and a caption pill on glass at the bottom ("Home, by bill"). By bill: the project's outside image, crossfading on project change (opacity only). By appliances: the outside image scales up toward the project's window point and fades out while the room scales 1.12 to 1 and fades in, about 700 ms, `soft` spring; switching back reverses it. Retargets on fast clicks, never jumps |
-| `RoomScene` | the empty room image plus one absolutely placed transparent `<picture>` per added appliance, placed by percentage box from content. A cut-out fades and lifts in 8px with `bubbly`; removal fades out. Appliances with no slot still count in the numbers and have no picture |
+| `CalcStage` | rounded `--r-stage` image well with a fixed aspect ratio (CLS 0) and a caption pill on glass at the bottom ("Home, by bill"). By bill: the project's outside image, crossfading on project change (opacity only). By appliances: the outside image scales up toward the project's window point and fades out while the room scales 1.12 to 1 and fades in, about 700 ms, `soft` spring; switching back reverses it. Retargets on fast clicks, never jumps. The well is `--surface`, always 4:3; a picture that is not in content yet leaves it empty (no `<img>`, no request) |
+| `RoomScene` | the empty room image plus one absolutely placed transparent `<picture>` per added appliance, placed by percentage box from content. A cut-out fades and lifts in 8px with `bubbly`; removal fades out. Appliances with no slot still count in the numbers and have no picture. This runs once content has an empty room and slots; until then the full-room render alone stands in (no cut-outs or badges) |
 | `QuantityBadge` | round badge on the top corner of a cut-out when quantity is above 1, number in a `RollingNumber`, `--ink` fill with `--on-ink` text (lime stays for the primary action) |
-| `ProjectScroller` | project cards in a horizontal scroll-snap row, edges faded with a CSS mask, small `<` `>` `IconButton`s that hide at each end, arrow keys scroll; native scrolling, no wheel hijack. Selected card uses the `--lime-wash` selected tile |
+| `ProjectScroller` | project cards in a horizontal scroll-snap row, edges faded with a CSS mask, small `<` `>` `IconButton`s that hide at each end, arrow keys scroll; native scrolling, no wheel hijack. Cards are text only: the project name and one plain line from content, no image. Selected card: `--lime-wash` fill, an ink border and a check badge (not by colour alone) |
 | `OptionsPanel` | the right column in order: project, city (`Select`, "Lahore, LESCO"), calculate by (`SegmentedControl`, By bill / By appliances), the bill or the appliances, system type, WhatsApp button, estimate disclaimer |
 | `BillInput` | the existing `Slider` plus a number `Field` for the monthly bill in rupees |
 | `SystemTypeCards` | two selectable cards, On-grid and Hybrid (radio group); Hybrid adds a battery size line from `batteryNeed` |
@@ -342,4 +357,4 @@ No token changed. Components in `src/components/calculator/`, loaded as one lazy
 
 Motion: only `transform` and `opacity`; `will-change` is set during a transition and removed after. Under `prefers-reduced-motion` every stage transition is a plain 150 ms crossfade. No new motion exception.
 
-`Stage` clips with `overflow: clip` (since 30 Nov 2026), not `hidden`: it looks the same but is no scroll container, so `position: sticky` inside a stage (the calculator columns, the tool result card) follows the window.
+`Stage` clips with `overflow: clip` (since 30 Nov 2026), not `hidden`: it looks the same but is no scroll container, so `position: sticky` inside a stage (the tool result card) follows the window.

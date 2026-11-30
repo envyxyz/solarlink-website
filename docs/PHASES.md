@@ -472,3 +472,11 @@ Open:
 - The FAQ "The system size does not change with the city" holds only while every city's rate is 50.
 - Lighthouse on `/solar-calculator/` once the images exist (LCP is the outside image).
 - Next: Ameer checks 1440 and 390, light and dark, then merge to `next-main`.
+
+## 30 Nov 2026: calculator page is only the calculator (calculator-v2, owner request)
+
+- `/solar-calculator/` renders the header and the calculator, nothing else (`layout: "calculator"` on its page doc; `Nav` and `Footer` moved from the root layout into `SiteFrame`). The header is a fixed full-width bar that never becomes an island. Desktop: the left half is fixed under it, only the options move. Project cards are text only.
+- Pictures are optional in content: no picture means an empty stage with no `<img>`; By appliances shows the full-room render until a project has an empty room and cut-outs. The five finished renders are **not in the repo yet** (the permission gate refused to copy them from `wt-images`); the steps in `design/img/p-calculator.txt` bring them in. This replaces the "every calculator image 404s" item above.
+- The page now has less text than the live `/solar-calculator.html`, against the "never thinner than live" rule in `docs/SEO-MIGRATION.md`: the owner's request, to be confirmed before go-live.
+- Checks: `pnpm typecheck` and `pnpm lint` pass (3 old warnings). Not run: `pnpm build` and `pnpm check:content` (refused by the permission gate), so also no e2e run, screenshots or Lighthouse. The e2e specs are updated but unrun.
+- Next: run the build and e2e, import the renders, Ameer checks 1440x900, 1280x720 and 390.

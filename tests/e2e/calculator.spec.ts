@@ -1,9 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { calculatorContent as c } from "../../src/content/calculator";
+import { ui } from "../../src/content/ui";
 import { defaultCalcState, estimateConstants } from "../../src/lib/calc/config";
 import { estimate } from "../../src/lib/calc/estimate";
-import type { ApplianceDef, ApplianceId, CalcState, CityId, ProjectConfig, ProjectType } from "../../src/lib/calc/types";
+import type { ApplianceDef, ApplianceId, CalcState, CityId, ImageRef, ProjectConfig, ProjectType } from "../../src/lib/calc/types";
 import { outletWhatsApp } from "../../src/lib/links";
 import { fill } from "../../src/lib/sizing";
 
@@ -50,13 +51,13 @@ const quantityBadge = (page: Page, n: number) => {
   return page.getByText(label, { exact: true }).or(page.getByLabel(label, { exact: true })).filter({ visible: true });
 };
 // The stage caption pill ("Home, by bill") on the stage that is on screen.
-const caption = (page: Page, project: string) =>
-  page.getByText(fill(c.copy.caption, { project, mode: c.copy.modeWord.bill }), { exact: true }).filter({ visible: true });
-const roomAc =(id: ProjectType): ApplianceId => {
-  const slot = projectOf(id).slots.find((s) => s.appliance.startsWith("ac-"));
-  if (!slot) throw new Error(`The ${id} room shows no AC`);
-  return slot.appliance;
-};
+const caption = (page: Page, project: string, mode: keyof typeof c.copy.modeWord = "bill") =>
+  page.getByText(fill(c.copy.caption, { project, mode: c.copy.modeWord[mode] }), { exact: true }).filter({ visible: true });
+// Pictures are optional in content. A project shows cut-outs once it has an empty room and slots, else the full-room render.
+const hasCutOuts = (p: ProjectConfig) => p.room !== null && p.slots.length > 0;
+const roomPicture = (p: ProjectConfig) => (hasCutOuts(p) ? p.room : p.roomFull);
+// The AC to add: the one the room has a cut-out for, else the 1.5 ton one (it only counts in the numbers).
+const roomAc = (id: ProjectType): ApplianceId => projectOf(id).slots.find((s) => s.appliance.startsWith("ac-"))?.appliance ?? "ac-15";
 
 // Opacity of the image with this alt, multiplied up the tree (crossfades animate opacity on a parent too). 0 when not mounted.
 const effectiveOpacity = (page: Page, alt: string) =>
@@ -67,6 +68,14 @@ const effectiveOpacity = (page: Page, alt: string) =>
     for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
     return o;
   });
+
+// A shipped picture is fully shown, or fully hidden. A null picture has nothing to wait for (the image test covers it).
+async function expectShown(page: Page, picture: ImageRef | null, shown = true) {
+  if (!picture) return;
+  const opacity = expect.poll(() => effectiveOpacity(page, picture.alt));
+  if (shown) await opacity.toBeGreaterThan(0.99);
+  else await opacity.toBeLessThan(0.01);
+}
 
 const boxOf = async (loc: Locator) => {
   const box = await loc.boundingBox();
@@ -84,6 +93,30 @@ async function open(page: Page) {
 async function expectNoAxeViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+}
+
+for (const [width, height] of [[1440, 900], [1280, 720]] as const) {
+  test(`desktop ${width}x${height}: the left column is whole under the header and only the options move`, async ({ browser }) => {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await open(page);
+    const column = labelled(page, c.aria.stage);
+    const header = await boxOf(page.locator('nav[data-variant="bar"]'));
+    for (const y of [0, 500]) {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+      await page.waitForTimeout(300);
+      const box = await boxOf(column);
+      expect(box.x).toBe(0);
+      expect(Math.abs(box.y - header.height)).toBeLessThanOrEqual(1);
+      expect(box.y + box.height).toBeLessThanOrEqual(height + 1);
+      // Nothing inside the column is cut off or needs its own scroll.
+      expect(await column.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+    }
+    const options = await boxOf(labelled(page, c.aria.options));
+    const client = await page.evaluate(() => document.documentElement.clientWidth);
+    expect(Math.abs(options.x + options.width - client)).toBeLessThanOrEqual(1);
+    expect(options.y).toBeLessThan(0); // it scrolled with the page
+    await page.close();
+  });
 }
 
 for (const width of WIDTHS) {
@@ -145,15 +178,73 @@ for (const width of WIDTHS) {
       }
     });
 
+    test("the page is only the header and the calculator", async ({ page }) => {
+      await open(page);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("main")).toHaveCount(1);
+      await expect(page.locator('a[href="#main"]')).toHaveCount(1);
+      await expect(page.locator("footer")).toHaveCount(0);
+      await expect(page.getByRole("navigation", { name: ui.breadcrumb.label, exact: true })).toHaveCount(0);
+      await expect(page.locator(".quote-dock")).toHaveCount(0);
+      // Everything in main is the calculator, apart from the h1.
+      expect(await page.locator("main > :not(h1):not(script):not([data-calc-app])").count()).toBe(0);
+
+      const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join("");
+      expect(ld).toContain("BreadcrumbList");
+      expect(ld).not.toContain("FAQPage");
+    });
+
+    test("the header is a full-width bar fixed at the top, before and after scrolling", async ({ page }) => {
+      await open(page);
+      const header = page.locator('nav[data-variant="bar"]');
+      const client = await page.evaluate(() => document.documentElement.clientWidth);
+      const before = await boxOf(header);
+      expect(before.x).toBe(0);
+      expect(before.y).toBe(0);
+      expect(before.width).toBe(client);
+      await page.evaluate(() => window.scrollTo(0, 600));
+      await page.waitForTimeout(700); // longer than the island transition it must not have
+      expect(await boxOf(header)).toEqual(before);
+      await expect(header).not.toHaveAttribute("data-small");
+      const stage = await boxOf(labelled(page, c.aria.stage));
+      expect(stage.y).toBeGreaterThanOrEqual(before.height - 1); // not hidden behind the header
+    });
+
+    test("project cards have no image, and no picture request or <img> points at a missing file", async ({ page }) => {
+      const failed: string[] = [];
+      page.on("response", (r) => {
+        if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
+      });
+      await open(page);
+      await expect(page.locator("[data-calc-app] label img")).toHaveCount(0);
+      for (const p of c.projects) await expect(page.getByText(p.description, { exact: true })).toBeVisible();
+
+      for (const mode of ["bill", "appliances"] as const) {
+        await choice(page, modeName(mode)).click();
+        for (const p of c.projects) {
+          await choice(page, p.label).click();
+          await expect(caption(page, p.label, mode)).toBeVisible();
+          await expectShown(page, mode === "bill" ? p.outside : roomPicture(p));
+        }
+      }
+      await page.waitForLoadState("networkidle");
+      expect(failed).toEqual([]);
+
+      const shipped = c.projects.flatMap((p) => [p.outside, roomPicture(p), ...(hasCutOuts(p) ? p.slots.map((s) => s.image) : [])]);
+      const stems = new Set(shipped.flatMap((i) => (i ? [`${i.stem}.webp`] : [])));
+      const sources = await page.locator("[data-calc-app] img").evaluateAll((els) => els.map((el) => el.getAttribute("src") ?? ""));
+      expect(sources.filter((src) => !stems.has(src))).toEqual([]);
+    });
+
     test("each project type changes the image and the caption", async ({ page }) => {
       await open(page);
       for (const p of c.projects) {
         await choice(page, p.label).click();
         await expect(caption(page, p.label)).toBeVisible();
-        await expect.poll(() => effectiveOpacity(page, p.outside.alt)).toBeGreaterThan(0.99);
+        await expectShown(page, p.outside);
         for (const other of c.projects) {
           if (other.id === p.id) continue;
-          await expect.poll(() => effectiveOpacity(page, other.outside.alt)).toBeLessThan(0.01);
+          await expectShown(page, other.outside, false);
         }
       }
     });
@@ -164,7 +255,7 @@ for (const width of WIDTHS) {
       await radio(page, first.label).focus();
       await page.keyboard.press("ArrowRight");
       await expect(caption(page, second.label)).toBeVisible();
-      await expect.poll(() => effectiveOpacity(page, second.outside.alt)).toBeGreaterThan(0.99);
+      await expectShown(page, second.outside);
     });
 
     test("by bill: the bill updates the tiles and matches estimate()", async ({ page }) => {
@@ -189,22 +280,23 @@ for (const width of WIDTHS) {
       await expect(tiles).toContainText(grouped(r.saving.year));
     });
 
-    test("by appliances: one AC then a second shows the 2 badge and the room", async ({ page }) => {
+    test("by appliances: the room shows, and with cut-outs a second AC shows the 2 badge", async ({ page }) => {
       await open(page);
-      // The AC the home room picture shows (only an appliance with a room slot gets a cut-out and a badge).
+      const home = projectOf("home");
       const acId = roomAc("home");
       const ac = applianceOf(acId);
-      const room = projectOf("home").room;
-      const outside = projectOf("home").outside;
+      // Only an appliance with a cut-out gets a badge; the full-room stand-in has none.
+      const badges = hasCutOuts(home) && home.slots.some((s) => s.appliance === acId) ? 1 : 0;
 
       await choice(page, modeName("appliances")).click();
-      await expect.poll(() => effectiveOpacity(page, room.alt)).toBeGreaterThan(0.99);
-      await expect.poll(() => effectiveOpacity(page, outside.alt)).toBeLessThan(0.01);
+      await expect(caption(page, home.label, "appliances")).toBeVisible();
+      await expectShown(page, roomPicture(home));
+      await expectShown(page, home.outside, false);
 
       await addOneButton(page, acId).click();
       await expect(quantityBadge(page, 2)).toHaveCount(0);
       await addOneButton(page, acId).click();
-      await expect(quantityBadge(page, 2)).toBeVisible();
+      await expect(quantityBadge(page, 2)).toHaveCount(badges);
       await expect(labelled(page, c.aria.applianceList)).toContainText(ac.name);
     });
 
@@ -251,7 +343,8 @@ for (const width of WIDTHS) {
         await open(page);
         await expectNoAxeViolations(page);
         await choice(page, modeName("appliances")).click();
-        await expect(labelled(page, c.aria.roomScene)).toBeAttached();
+        await expect(caption(page, projectOf("home").label, "appliances")).toBeVisible();
+        if (hasCutOuts(projectOf("home"))) await expect(labelled(page, c.aria.roomScene)).toBeAttached();
         await expectNoAxeViolations(page);
       }
     });
@@ -269,11 +362,12 @@ for (const width of WIDTHS) {
 
         await choice(page, modeName("appliances")).click();
         durations.push(...(await sample()));
-        await expect.poll(() => effectiveOpacity(page, projectOf("home").room.alt)).toBeGreaterThan(0.99);
+        await expect(caption(page, projectOf("home").label, "appliances")).toBeVisible();
+        await expectShown(page, roomPicture(projectOf("home")));
 
         await choice(page, projectOf("shop").label).click();
         durations.push(...(await sample()));
-        // An appliance the shop room shows, so a cut-out animates too.
+        // An appliance the shop room shows, so a cut-out (once there is one) animates too.
         await addOneButton(page, roomAc("shop")).click();
         durations.push(...(await sample()));
 
