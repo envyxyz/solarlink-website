@@ -22,7 +22,7 @@ const cityOptions = cities.map((c) => ({ value: c.id, label: `${c.name} (${c.com
 const modeOptions = (Object.keys(copy.modes) as CalcMode[]).map((m) => ({ value: m, ...copy.modes[m] }));
 
 /** Space above every group but the first. */
-const GAP = "mt-8 first:mt-0 lg:mt-16 lg:first:mt-0";
+const GAP = "mt-8 first:mt-0 lg:mt-12 lg:first:mt-0";
 const HEADING = "text-h3 text-tone-ink";
 
 /** One group of the column: a large heading and what it names. */
