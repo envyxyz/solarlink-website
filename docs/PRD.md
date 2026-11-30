@@ -96,7 +96,8 @@ Order and specs are in `docs/HOMEPAGE.md`: nav, live sizing hero, brand belt, ab
 
 ### 6.3 Product catalogue and priceMode
 - `products` in content; `ProductCard` and `Price` read them. `priceMode` per site and per product: `show` (Rs amount), `ask` ("Ask for today's rate" plus WhatsApp), `hidden` (nothing). Launch default is `ask` until the client confirms rates.
-- Store-ready fields: brand, model, category, spec line, watts or kW or Ah, stock, warranty, price per watt, image, WhatsApp text. Cart and checkout are out of scope.
+- Store-ready fields: brand, model, category, spec line, watts or kW or Ah, stock, warranty, price per watt, image, WhatsApp text. Cart and checkout are out of scope for this website.
+- **Online store (30 Nov 2026):** a separate Shopify store at `store.solarlink.com.pk`. Subfolder or subdomain is still being decided by Ameer. Real products, prices and payment belong in that store, not on this website.
 - Category pages are real pages with text, not just grids. Filters by brand and type when the list is long enough to need them.
 
 ### 6.4 Reviews
@@ -104,7 +105,7 @@ Order and specs are in `docs/HOMEPAGE.md`: nav, live sizing hero, brand belt, ab
 - Google review text and the count are captured from the listings. [confirm with client which listings and permission to quote]
 
 ### 6.5 Outlets
-- Lahore (head office), Islamabad, Sargodha. Each: address, phone, WhatsApp, hours, directions, map link, schema. Map pins and the Lahore postcode are to confirm. Per-outlet WhatsApp numbers route the buttons.
+- Lahore (head office), Islamabad, Sargodha. Each: address, phone, WhatsApp, hours, directions, map link, schema. Map pins are to confirm; open points on postcodes and hours are in `docs/CITATIONS.md`. Per-outlet WhatsApp numbers route the buttons.
 
 ### 6.6 Link diagram
 - `LinkDiagram` explains sun, panel, inverter, home, battery and grid, with On-grid, Hybrid and Off-grid views. Reused on service and guide pages.
@@ -159,14 +160,14 @@ Cart, checkout and payments; customer accounts; installment plan calculators; a 
 
 Nothing below goes on the site until answered.
 1. Legal name, NTN, year founded, team size (all "website says" or empty).
-2. Hours for each outlet, including Friday and holidays. Phones and WhatsApp numbers: confirm each.
-3. Lahore postcode (54000 or 54700), the "Munawar" spelling, and map pins for all three outlets.
+2. Sunday hours for Islamabad and Sargodha (both close Friday), and holiday hours.
+3. Lahore postcode (54000 or 54700: the two records differ), the Islamabad and Sargodha postcodes, and map pins for all three outlets.
 4. Which brands are stocked and any dealer status (Canadian Solar, Growatt, Fronus, LONGi, Huawei, GoodWe).
 5. Rate per unit, sun hours and panel wattage for the sizing tool; whether to show prices at all.
 6. Workmanship warranty (1 or 2 years) and install time (1 to 2 or 2 to 5 days).
 7. Installment plans: do they exist, in which cities, on what terms.
 8. Real install photos and permission to use them; logo files.
-9. Is the Rawalpindi project page acceptable as built work?
+9. Is the PWD project page (a job in Rawalpindi, where the outlet is now closed) acceptable as built work?
 10. Who owns Google Search Console, GA4 `G-50GMQWKL7R` and the Google Business Profiles; who receives quote alerts.
 11. Google reviews: permission to quote, and which listings count.
 12. Product list for the shop: models, stock, rates.

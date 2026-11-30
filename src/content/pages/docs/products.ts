@@ -9,7 +9,7 @@ import type { PageDoc } from "../types";
 const LASTMOD = "2026-11-23";
 const done = (d: PageDoc): PageDoc => ({ ...d, lastmod: LASTMOD });
 
-const stock = "Stock and prices change, so they are not listed here. Ask your nearest shop or send us a message and we will tell you what is available.";
+const stock = "Products are sold on our online store and in our shops, so this page lists no stock or prices. Shop online, visit your nearest shop or send us a message.";
 
 const panels = done(make({
   path: "/products/solar-panels/", kind: "product",
@@ -31,7 +31,7 @@ const panels = done(make({
       { label: "Size and weight", value: "Length, width and kilograms, which decide the structure and how many fit" },
       { label: "Fit", value: "Roof space, direction and shade" },
     ] },
-    { type: "shop", heading: "Panels in the shops", category: "panels" },
+    { type: "shop", heading: "Panels online", category: "panels" },
     { type: "brands", heading: "Brands" },
     { type: "prose", heading: "Panel types in plain words", paragraphs: [
       "Almost all rooftop panels sold now are crystalline silicon. Monocrystalline cells are the standard: more efficient and a uniform dark colour. Polycrystalline panels, with a blue speckled look, are older, less efficient and now rare for new systems. You will also meet terms for newer cell designs on datasheets, such as PERC, TOPCon and half-cut cells. Half-cut cells split each cell in two, which lowers resistive losses and lets a panel lose less when a corner is shaded. TOPCon and similar designs add a little more efficiency and a lower temperature loss.",
@@ -83,7 +83,7 @@ const inverters = done(make({
       { label: "Voltage window", value: "The range of panel string voltage it can use, in cold and in heat" },
       { label: "Monitoring", value: "App or portal, and how it connects: wifi, a data stick or a cable" },
     ] },
-    { type: "shop", heading: "Inverters in the shops", category: "inverters" },
+    { type: "shop", heading: "Inverters online", category: "inverters" },
     { type: "brands", heading: "Brands" },
     { type: "prose", heading: "The three types", paragraphs: [
       "An on-grid inverter works only with the grid. It has no battery connection and shuts off when the grid fails. It is the cheapest and the simplest, and the one that goes with net metering for most homes and businesses.",
@@ -138,7 +138,7 @@ const batteries = done(make({
       { label: "Cycle life", value: "Cycles to a stated end-of-life capacity at a stated depth of discharge" },
       { label: "Protection", value: "Battery management system, breakers and temperature limits" },
     ] },
-    { type: "shop", heading: "Batteries in the shops", category: "batteries" },
+    { type: "shop", heading: "Batteries online", category: "batteries" },
     { type: "brands", heading: "Brands" },
     { type: "prose", heading: "Lithium and lead-acid", paragraphs: [
       "Lithium iron phosphate (LiFePO4) is the usual choice for new systems. It can be discharged deeply every day, holds its capacity over many cycles, is light, and needs almost no care. A built-in battery management system watches voltage, current and temperature.",

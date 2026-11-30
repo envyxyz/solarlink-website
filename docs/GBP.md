@@ -1,6 +1,6 @@
 # Google Business Profile to-do list for the owner
 
-Do this once per staffed outlet: Lahore, Islamabad, Rawalpindi, Sargodha. Use the approved block in `docs/CITATIONS.md`; do not type details from memory. Nothing here is a decision yet: values marked [client to confirm] wait for you.
+Do this once per staffed outlet: Lahore, Islamabad, Sargodha. Rawalpindi is closed: do not create or claim a profile to run it. If one exists, mark it "Permanently closed" from the owner's account (or report it with "Suggest an edit"), and do not point its website link at a new page. Use the approved block in `docs/CITATIONS.md`; do not type details from memory. Nothing here is a decision yet: values marked [client to confirm] wait for you.
 
 ## Steps, in order (repeat for each outlet)
 
@@ -11,7 +11,7 @@ Do this once per staffed outlet: Lahore, Islamabad, Rawalpindi, Sargodha. Use th
 5. Pin. Drag the map pin onto the shop entrance, not the street or the building next door. Zoom in fully. Success: on satellite view the pin sits on the door.
 6. Phone. Enter the landline from the approved block as the main number. Add the mobile or WhatsApp number as the second number only if the owner agrees.
 7. Hours. Enter the approved hours. If the shop closes for Friday prayer, add the break. Add special hours for holidays and Eid before each one. Never mark the shop open when it is shut.
-8. Website link. Use that outlet's page with tracking tags. Lahore: `https://solarlink.com.pk/outlets/lahore/?utm_source=google&utm_medium=organic&utm_campaign=gbp-lahore`. Other cities: change the page and `gbp-<city>` the same way (islamabad, rawalpindi, sargodha). The page must be live before you add the link.
+8. Website link. Use that outlet's page with tracking tags. Lahore: `https://solarlink.com.pk/outlets/lahore/?utm_source=google&utm_medium=organic&utm_campaign=gbp-lahore`. Other cities: change the page and `gbp-<city>` the same way (islamabad, sargodha). The page must be live before you add the link.
 9. Services. Add each real service as a separate item with one plain line: residential solar, commercial solar, industrial solar, agricultural solar, net metering support. Keep only those this outlet does [client to confirm]. No prices unless real and approved.
 10. Description. Limit 750 characters. No links, no offers, no claims about years, ratings, certification or "best". Template: "SolarLink is a solar installation company at [address line] in [city]. We install [list the confirmed systems] for [homes, shops, farms, factories]. Visit the shop, call [landline] or message us on WhatsApp for a quote." [client to confirm wording]
 11. Photos. Real photos only, taken on a phone: shop front by day and by night, inside, the team (with each person's permission), real installations. Never AI-generated or edited images, never mock-ups, never stock. Add a few every month.
@@ -30,7 +30,6 @@ Write these down for each outlet before the new site goes live, with the date. W
 |---|---|---|---|---|---|
 | Lahore | | | | | |
 | Islamabad | | | | | |
-| Rawalpindi | | | | | |
 | Sargodha | | | | | |
 
 ## Multan and Gilgit

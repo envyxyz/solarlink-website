@@ -50,7 +50,9 @@ export type Outlet = {
   path: string;
 };
 
-const hours = () => ok("Mon to Sat 9:00 AM to 6:00 PM, Sunday closed", "Ameer, 30 Nov 2026: live site and Google listing, all outlets");
+const hours = () => ok("Mon to Sat 10:00 AM to 8:00 PM, Sunday closed", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)");
+/** Islamabad and Sargodha take Friday off (fact sheet); whether they open on Sunday instead is still to confirm. */
+const hoursFriOff = () => web("Mon to Thu and Sat 10:00 AM to 8:00 PM, Friday closed", "Client fact sheet, 30 Nov 2026: same hours, Friday off. Sunday to confirm");
 const noGeo = (): Fact<{ lat: number; lng: number } | null> => ({ value: null, confirmed: false, source: "Map pins: ask the client" });
 const noMap = (): Fact<string | null> => ({ value: null, confirmed: false, source: "Map link: ask the client" });
 
@@ -65,9 +67,9 @@ export const outlets: Outlet[] = [
       "Client, on WhatsApp, 16 Nov 2026 (Munawar Center is the only Lahore shop)",
     ),
     area: ok("The Mall", "Client, on WhatsApp, 16 Nov 2026 (Munawar Center, The Mall)"),
-    postcode: ok("54000", "Client, on WhatsApp, 30 Nov 2026 (Google listing shared by client)"),
-    phones: ok(["042-37117713", "042-37117714"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),
-    whatsapp: ok("0321-8425777", "Ameer, 30 Nov 2026: live site wa.me links, client outlet list on WhatsApp"),
+    postcode: ok("54700", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    phones: ok(["042-37117713", "042-37117714", "0321-8425777"], "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    whatsapp: ok("0325-8425777", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
     hours: hours(),
     geo: { value: { lat: 31.5651, lng: 74.3578 }, confirmed: false, source: "Old site schema, unverified" },
     mapUrl: noMap(),
@@ -82,8 +84,8 @@ export const outlets: Outlet[] = [
     area: ok("I-14", "Client, on WhatsApp, 16 Nov 2026 (Sector I-14/3)"),
     postcode: web("44000"),
     phones: ok(["051-5204555", "0339-3555000"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),
-    whatsapp: ok("0339-3555000", "Ameer, 30 Nov 2026: live site wa.me links, client outlet list on WhatsApp"),
-    hours: hours(),
+    whatsapp: ok("0339-3555111", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)" + ". Second WhatsApp 0323-5551795"),
+    hours: hoursFriOff(),
     geo: noGeo(),
     mapUrl: noMap(),
     path: "/outlets/islamabad/",
@@ -97,8 +99,8 @@ export const outlets: Outlet[] = [
     area: ok("Company Bagh", "Client, on WhatsApp, 16 Nov 2026 (near Company Bagh)"),
     postcode: web("40100"),
     phones: ok(["048-3720111", "0313-7084973"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),
-    whatsapp: ok("0313-7084973", "Ameer, 30 Nov 2026: live site wa.me links, client outlet list on WhatsApp"),
-    hours: hours(),
+    whatsapp: ok("0313-7084973", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    hours: hoursFriOff(),
     geo: noGeo(),
     mapUrl: noMap(),
     path: "/outlets/sargodha/",
@@ -111,21 +113,21 @@ export const business = {
   name: ok("SolarLink", "Business Profile, Identity: name confirmed, keep"),
   legalName: todo(),
   ntn: todo(),
-  founded: web(2018),
-  teamSize: todo(),
+  founded: ok(2018, "Client fact sheet, 30 Nov 2026: in the solar business since 2018; company established 2023"),
+  teamSize: ok("26 to 50 people", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
   domain: ok("solarlink.com.pk", "Business Profile, Identity"),
   siteUrl: ok("https://solarlink.com.pk", "Business Profile, Identity (apex, https)"),
-  email: web("info@solarlink.com.pk"),
-  contactPerson: ok("Abdul Gaffar", `${AMEER}. Role to confirm`),
+  email: ok("info@solarlink.com.pk", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+  contactPerson: ok("Abdul Gaffar", `${AMEER}. Managing Director and co-founder (client fact sheet, 30 Nov 2026)`),
   ga4Id: web("G-50GMQWKL7R", "docs/PRD.md open question 10: confirm the client owns this property"),
   locale: "en-PK",
   socials: [
-    web({ name: "Facebook", url: "https://facebook.com/solarlinkpk" }),
-    web({ name: "Instagram", url: "https://instagram.com/solarlinkpk" }),
-    web({ name: "LinkedIn", url: "https://linkedin.com/company/solarlinkpk" }),
-    web({ name: "Pinterest", url: "https://pinterest.com/solarlinkpk" }),
-    web({ name: "TikTok", url: "https://tiktok.com/@solarlink.pk" }),
-    web({ name: "YouTube", url: "https://youtube.com/@Solarlinkcompanyofficial" }),
+    ok({ name: "Facebook", url: "https://facebook.com/solarlinkpk" }, "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    ok({ name: "Instagram", url: "https://instagram.com/solarlinkpk" }, "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    ok({ name: "LinkedIn", url: "https://linkedin.com/company/solarlinkpk" }, "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    ok({ name: "Pinterest", url: "https://pinterest.com/solarlinkpk" }, "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    ok({ name: "TikTok", url: "https://tiktok.com/@solarlink.pk" }, "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    ok({ name: "YouTube", url: "https://youtube.com/@Solarlinkcompanyofficial" }, "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
   ],
   // Written from confirmed facts only: services listed by Ameer (13 Nov 2026) and outlets confirmed 16 Nov 2026.
   descriptions: {
@@ -248,7 +250,7 @@ export { hero, belt } from "./content/home.ts";
 export { about } from "./content/home/about.ts";
 export { servicesSection } from "./content/home/services.ts";
 export { link } from "./content/home/link.ts";
-export { shopSection, type Product, type ShopCategory } from "./content/home/shop.ts";
+export { shopSection, type ShopCategory } from "./content/home/shop.ts";
 export { projectsSection, type ProjectItem } from "./content/home/projects.ts";
 export { reviewsSection, type ReviewItem } from "./content/home/reviews.ts";
 export { outletsSection } from "./content/home/outlets.ts";

@@ -1,0 +1,1504 @@
+{
+ "site": "https://solarlink.com.pk",
+ "fetchedFrom": "https://solarlink.com.pk",
+ "recorded": "2026-11-30T13:25:37.293Z",
+ "pages": [
+  {
+   "path": "/",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/",
+   "hops": [],
+   "title": "Solarlink — Premier Solar Solutions & Tier-1 Installations in Pakistan",
+   "description": "Power your home, business, or farm with Solarlink. Premium Tier-1 solar systems, net-metering approvals, zero-bill savings, and lifetime support across Punjab & Islamabad.",
+   "canonical": "https://solarlink.com.pk/",
+   "h1": [
+    "Custom Solar Systems for Punjab Homes & Businesses"
+   ],
+   "words": 1022,
+   "internalLinks": [
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/about-us.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/about-us.html",
+   "hops": [],
+   "title": "About Solarlink – Punjab's Trusted Solar Company",
+   "description": "Solarlink has been installing solar systems across Punjab since 2018. 5 locations, 51–200 staff, Tier-1 equipment only. Learn our story.",
+   "canonical": "https://solarlink.com.pk/about-us/",
+   "h1": [
+    "About Solarlink – Punjab's Local Solar Experts"
+   ],
+   "words": 1036,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/",
+   "hops": [],
+   "title": "Solar Energy Blog – Tips, News & Guides | Solarlink",
+   "description": "Practical solar guides for Pakistan — system sizing, net metering applications, equipment comparisons, and buying advice from Solarlink's technical team.",
+   "canonical": "https://solarlink.com.pk/blog/",
+   "h1": [
+    "Solar Energy Tips, Net Metering News & Pakistan Buying Guides"
+   ],
+   "words": 276,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/growatt-vs-fronus-inverter-comparison.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/growatt-vs-fronus-inverter-comparison.html",
+   "hops": [],
+   "title": "Growatt vs Fronus Inverter: Which Should You Choose for Pakistan? — Coming Soon | SolarLink",
+   "description": "Head-to-head comparison of Growatt and Fronus hybrid and on-grid inverters — features, warranties, price points, and which suits load-shedding-heavy areas.",
+   "canonical": "https://solarlink.com.pk/blog/growatt-vs-fronus-inverter-comparison/",
+   "h1": [
+    "Growatt vs Fronus Inverter: Which Should You Choose for Pakistan?"
+   ],
+   "words": 202,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/how-to-size-solar-system-pakistan.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/how-to-size-solar-system-pakistan.html",
+   "hops": [],
+   "title": "How to Size a Solar System in Pakistan: kW Calculator & Rules of Thumb — Coming Soon | SolarLink",
+   "description": "Calculate the exact kW capacity your home or business needs based on monthly kWh consumption — not just your bill amount. Includes worked examples for Lahore and Islamabad.",
+   "canonical": "https://solarlink.com.pk/blog/how-to-size-solar-system-pakistan/",
+   "h1": [
+    "How to Size a Solar System in Pakistan: kW Calculator & Rules of Thumb"
+   ],
+   "words": 217,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/net-metering-common-mistakes-pakistan.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/net-metering-common-mistakes-pakistan.html",
+   "hops": [],
+   "title": "7 Net Metering Mistakes That Delay Your Application in Pakistan — Coming Soon | SolarLink",
+   "description": "The most common documentation and procedural errors that slow down DISCO approvals — and exactly how to avoid each one.",
+   "canonical": "https://solarlink.com.pk/blog/net-metering-common-mistakes-pakistan/",
+   "h1": [
+    "7 Net Metering Mistakes That Delay Your Application in Pakistan"
+   ],
+   "words": 201,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/net-metering-lesco-application-guide.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/net-metering-lesco-application-guide.html",
+   "hops": [],
+   "title": "LESCO Net Metering Application: Documents, Process & Timeline (2026) — Coming Soon | SolarLink",
+   "description": "Step-by-step guide to submitting your net metering application with LESCO — required documents, inspection stages, and how long approval actually takes.",
+   "canonical": "https://solarlink.com.pk/blog/net-metering-lesco-application-guide/",
+   "h1": [
+    "LESCO Net Metering Application: Documents, Process & Timeline (2026)"
+   ],
+   "words": 202,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/net-metering-vs-battery-storage-pakistan.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/net-metering-vs-battery-storage-pakistan.html",
+   "hops": [],
+   "title": "Net Metering vs Battery Storage: Which Saves More Money in Pakistan? — Coming Soon | SolarLink",
+   "description": "Side-by-side comparison of earning net metering credits versus storing surplus energy in a battery — with real-world payback calculations for 2026 tariff rates.",
+   "canonical": "https://solarlink.com.pk/blog/net-metering-vs-battery-storage-pakistan/",
+   "h1": [
+    "Net Metering vs Battery Storage: Which Saves More Money in Pakistan?"
+   ],
+   "words": 205,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/on-grid-vs-hybrid-vs-off-grid-pakistan.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/on-grid-vs-hybrid-vs-off-grid-pakistan.html",
+   "hops": [],
+   "title": "On-Grid vs Hybrid vs Off-Grid Solar: Which is Right for Pakistan in 2026? — Coming Soon | SolarLink",
+   "description": "A plain-English breakdown of the three solar system types — how each handles load-shedding, net metering, and battery backup — with cost comparisons.",
+   "canonical": "https://solarlink.com.pk/blog/on-grid-vs-hybrid-vs-off-grid-pakistan/",
+   "h1": [
+    "On-Grid vs Hybrid vs Off-Grid Solar: Which is Right for Pakistan in 2026?"
+   ],
+   "words": 209,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/solar-installation-red-flags-pakistan.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/solar-installation-red-flags-pakistan.html",
+   "hops": [],
+   "title": "10 Red Flags When Choosing a Solar Company in Pakistan — Coming Soon | SolarLink",
+   "description": "How to tell a reliable solar installer from a fly-by-night operator — documentation gaps, vague proposals, and warranty tricks to watch out for.",
+   "canonical": "https://solarlink.com.pk/blog/solar-installation-red-flags-pakistan/",
+   "h1": [
+    "10 Red Flags When Choosing a Solar Company in Pakistan"
+   ],
+   "words": 207,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/solar-panel-brands-comparison-pakistan.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/solar-panel-brands-comparison-pakistan.html",
+   "hops": [],
+   "title": "Tier-1 Solar Panel Brands in Pakistan 2026: Canadian Solar, JA Solar & More — Coming Soon | SolarLink",
+   "description": "What \"Tier-1 solar panel\" actually means, which brands are commonly used by reputable installers in Pakistan, and what to check on any equipment proposal.",
+   "canonical": "https://solarlink.com.pk/blog/solar-panel-brands-comparison-pakistan/",
+   "h1": [
+    "Tier-1 Solar Panel Brands in Pakistan 2026: Canadian Solar, JA Solar & More"
+   ],
+   "words": 212,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/solar-panel-cleaning-maintenance-pakistan.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/solar-panel-cleaning-maintenance-pakistan.html",
+   "hops": [],
+   "title": "Solar Panel Cleaning & Maintenance in Pakistan: What You Actually Need to Do — Coming Soon | SolarLink",
+   "description": "How often to clean solar panels in Punjab, what to check each year, and which maintenance tasks SolarLink handles vs. what you can do yourself.",
+   "canonical": "https://solarlink.com.pk/blog/solar-panel-cleaning-maintenance-pakistan/",
+   "h1": [
+    "Solar Panel Cleaning & Maintenance in Pakistan: What You Actually Need to Do"
+   ],
+   "words": 208,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/blog/solar-roi-payback-period-pakistan.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/blog/solar-roi-payback-period-pakistan.html",
+   "hops": [],
+   "title": "Solar ROI in Pakistan 2026: Real Payback Period Calculations — Coming Soon | SolarLink",
+   "description": "How to calculate your actual return on investment for a solar system in Pakistan — accounting for current tariff rates, net metering credits, and system degradation.",
+   "canonical": "https://solarlink.com.pk/blog/solar-roi-payback-period-pakistan/",
+   "h1": [
+    "Solar ROI in Pakistan 2026: Real Payback Period Calculations"
+   ],
+   "words": 208,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/contact-us.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/contact-us.html",
+   "hops": [],
+   "title": "Contact Solarlink – Lahore, Islamabad, Rawalpindi & Sargodha",
+   "description": "Reach Solarlink in Lahore, Islamabad, Rawalpindi or Sargodha. WhatsApp, call, or request a free solar quote online today.",
+   "canonical": "https://solarlink.com.pk/contact-us/",
+   "h1": [
+    "Contact Solarlink – We're Here to Help"
+   ],
+   "words": 288,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/outlets/islamabad.html",
+    "/outlets/lahore.html",
+    "/outlets/rawalpindi.html",
+    "/outlets/sargodha.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/faqs.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/faqs.html",
+   "hops": [],
+   "title": "Frequently Asked Questions (FAQs) | Solarlink",
+   "description": "Everything you need to know about solar energy in Pakistan — answered by Solarlink's team. 67 questions across 7 categories.",
+   "canonical": "https://solarlink.com.pk/faqs.html",
+   "h1": [
+    "Frequently Asked Questions About Solar in Pakistan"
+   ],
+   "words": 3636,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/products/batteries.html",
+    "/products/inverters.html",
+    "/products/solar-panels.html",
+    "/projects/",
+    "/resources.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/get-quote.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/get-quote.html",
+   "hops": [],
+   "title": "Get a Free Solar Quote | SolarLink",
+   "description": "Request your free, no-obligation solar assessment from Solarlink. Custom system design for your home or business in Pakistan.",
+   "canonical": "https://solarlink.com.pk/get-quote/",
+   "h1": [
+    "Get Your Free Solar Assessment"
+   ],
+   "words": 134,
+   "internalLinks": [
+    "/blog/",
+    "/faqs.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/how-solar-works.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/how-solar-works.html",
+   "hops": [],
+   "title": "How Solar Panels Work in Pakistan – Simple Guide | Solarlink",
+   "description": "Learn how solar panels generate electricity, what an inverter does, how net metering works in Pakistan, and how to size your system.",
+   "canonical": "https://solarlink.com.pk/how-solar-works/",
+   "h1": [
+    "How Solar Works"
+   ],
+   "words": 1877,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/resources.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/net-metering-guide.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/net-metering-guide.html",
+   "hops": [],
+   "title": "Net Metering Guide Pakistan – Step by Step | Solarlink",
+   "description": "Step-by-step net metering guide for Pakistan: NEPRA policy, DISCO documents, bi-directional meter timeline, and how Solarlink handles it.",
+   "canonical": "https://solarlink.com.pk/net-metering-guide/",
+   "h1": [
+    "Net Metering Guide for Pakistan"
+   ],
+   "words": 2150,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/resources.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/outlets/",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/outlets/",
+   "hops": [],
+   "title": "Index of /outlets/",
+   "description": null,
+   "canonical": null,
+   "h1": [
+    "Index of /outlets/"
+   ],
+   "words": 43,
+   "internalLinks": [
+    "/",
+    "/outlets/",
+    "/outlets/gilgit.html",
+    "/outlets/islamabad.html",
+    "/outlets/lahore.html",
+    "/outlets/multan.html",
+    "/outlets/rawalpindi.html",
+    "/outlets/sargodha.html"
+   ]
+  },
+  {
+   "path": "/outlets/gilgit.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/outlets/gilgit.html",
+   "hops": [],
+   "title": "SolarLink Gilgit | Gilgit Branch",
+   "description": "Visit SolarLink's Gilgit branch for solar installation, consulting, and after-sales support.",
+   "canonical": "https://solarlink.com.pk/outlets/gilgit.html",
+   "h1": [
+    "SolarLink Gilgit"
+   ],
+   "words": 22,
+   "internalLinks": [
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html"
+   ]
+  },
+  {
+   "path": "/outlets/islamabad.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/outlets/islamabad.html",
+   "hops": [],
+   "title": "Solar Installation in Islamabad | SolarLink — Islamabad Outlet",
+   "description": "SolarLink's Islamabad branch serving Sector I-14/3 and surrounding areas. Expert solar installation for homes, businesses & farms in Islamabad with flexible installment plans.",
+   "canonical": "https://solarlink.com.pk/outlets/islamabad.html",
+   "h1": [
+    "Solar Installation in Islamabad"
+   ],
+   "words": 1203,
+   "internalLinks": [
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/net-metering-guide/",
+    "/outlets/lahore.html",
+    "/outlets/sargodha.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/installment-plans/",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/outlets/lahore.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/outlets/lahore.html",
+   "hops": [],
+   "title": "Solar Installation in Lahore | SolarLink — Lahore",
+   "description": "SolarLink's founding city and main outlet. Expert solar installation in Lahore for homes, businesses & farms. Located at Shop No. 05, Munawar Center, Mall Road. Get a free quote today.",
+   "canonical": "https://solarlink.com.pk/outlets/lahore.html",
+   "h1": [
+    "Solar Installation in Lahore"
+   ],
+   "words": 1239,
+   "internalLinks": [
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/net-metering-guide/",
+    "/outlets/islamabad.html",
+    "/outlets/sargodha.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/outlets/multan.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/outlets/multan.html",
+   "hops": [],
+   "title": "SolarLink Multan | Multan Branch",
+   "description": "Visit SolarLink's Multan branch for solar installation, consulting, and after-sales support.",
+   "canonical": "https://solarlink.com.pk/outlets/multan.html",
+   "h1": [
+    "SolarLink Multan"
+   ],
+   "words": 22,
+   "internalLinks": [
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html"
+   ]
+  },
+  {
+   "path": "/outlets/rawalpindi.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/outlets/rawalpindi.html",
+   "hops": [],
+   "title": "Solar Installation in Rawalpindi | SolarLink — Rawalpindi Branch",
+   "description": "Visit SolarLink's Rawalpindi branch on PWD Main Road. Expert solar installation for homes, businesses & farms in Rawalpindi with flexible installment plans. Located at Shop No. 05, PWD Main Road, Opp. Shaafi Hospital.",
+   "canonical": "https://solarlink.com.pk/outlets/rawalpindi.html",
+   "h1": [
+    "Solar Installation in Rawalpindi"
+   ],
+   "words": 314,
+   "internalLinks": [
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/installment-plans/",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/outlets/sargodha.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/outlets/sargodha.html",
+   "hops": [],
+   "title": "Solar Installation in Sargodha | SolarLink — Sargodha Branch",
+   "description": "Visit SolarLink's Sargodha branch near Company Bagh. Solar installation in Sargodha specializing in agricultural solar, tubewells, homes & businesses. Located at Block No. 05, Aslahy Wali Gali.",
+   "canonical": "https://solarlink.com.pk/outlets/sargodha.html",
+   "h1": [
+    "Solar Installation in Sargodha"
+   ],
+   "words": 1231,
+   "internalLinks": [
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/net-metering-guide/",
+    "/outlets/islamabad.html",
+    "/outlets/lahore.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/installment-plans/",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/products/",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/products/",
+   "hops": [],
+   "title": "Solar Products in Pakistan | Solarlink",
+   "description": "Tier-1 solar panels, inverters, batteries & accessories from Solarlink. Quality equipment for homes and businesses across Pakistan.",
+   "canonical": "https://solarlink.com.pk/products/",
+   "h1": [
+    "Solar Products in Pakistan"
+   ],
+   "words": 261,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/products/accessories.html",
+    "/products/batteries.html",
+    "/products/inverters.html",
+    "/products/solar-panels.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/products/accessories.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/products/accessories.html",
+   "hops": [],
+   "title": "Solar Accessories & Mounting Structures | Solarlink",
+   "description": "Mounting structures, UV-rated cables, surge protectors and all accessories for a complete solar installation in Pakistan. Contact Solarlink for pricing.",
+   "canonical": "https://solarlink.com.pk/products/accessories/",
+   "h1": [
+    "Solar Accessories"
+   ],
+   "words": 82,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/products/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/products/batteries.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/products/batteries.html",
+   "hops": [],
+   "title": "Solar Batteries & Storage Solutions Pakistan | Solarlink",
+   "description": "Solar battery storage solutions for homes and businesses in Pakistan. Keep power flowing during load-shedding. Get a free quote from Solarlink.",
+   "canonical": "https://solarlink.com.pk/products/batteries/",
+   "h1": [
+    "Batteries"
+   ],
+   "words": 82,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/products/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/products/inverters.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/products/inverters.html",
+   "hops": [],
+   "title": "Growatt & Fronus Inverters – Best Price Pakistan | Solarlink",
+   "description": "Growatt and Fronus inverters available at Solarlink. Best prices in Lahore, Islamabad, Rawalpindi and Sargodha. Request a quote or visit our office.",
+   "canonical": "https://solarlink.com.pk/products/inverters/",
+   "h1": [
+    "Growatt & Fronus Inverters in Pakistan"
+   ],
+   "words": 349,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/products/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/products/solar-panels.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/products/solar-panels.html",
+   "hops": [],
+   "title": "Tier-1 Solar Panels in Pakistan – Canadian & More | Solarlink",
+   "description": "Canadian Solar, Tier-1 panels available in Pakistan. 25-year performance warranty. Contact Solarlink for pricing and installation.",
+   "canonical": "https://solarlink.com.pk/products/solar-panels/",
+   "h1": [
+    "Tier-1 Solar Panels in Pakistan"
+   ],
+   "words": 96,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/products/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/",
+   "hops": [],
+   "title": "Solar Installation Projects in Punjab & Islamabad | Solarlink",
+   "description": "Browse Solarlink's completed solar installations across Lahore, Islamabad, Rawalpindi, and Sargodha. Real before/after bill data, equipment details, and customer testimonials.",
+   "canonical": "https://solarlink.com.pk/projects/",
+   "h1": [
+    "Recent Installations Across Punjab & Islamabad"
+   ],
+   "words": 547,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/bahria-town-phase-2-lahore-10kw.html",
+    "/projects/bahria-town-phase-6-islamabad-10kw.html",
+    "/projects/company-bagh-sargodha-10kw-farm.html",
+    "/projects/company-bagh-sargodha-4-5kw.html",
+    "/projects/dha-phase-5-lahore-15kw.html",
+    "/projects/gulberg-iii-lahore-20kw-commercial.html",
+    "/projects/johar-town-lahore-4-5kw.html",
+    "/projects/model-town-lahore-6kw.html",
+    "/projects/pwd-rawalpindi-12kw-hybrid.html",
+    "/projects/sector-i14-islamabad-8kw-hybrid.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/bahria-town-phase-2-lahore-10kw.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/bahria-town-phase-2-lahore-10kw.html",
+   "hops": [],
+   "title": "Bahria Town Phase 2, Lahore — 10kW On-Grid Solar | SolarLink",
+   "description": "10kW on-grid residential system that slashed the monthly bill by over 98%. Installed by SolarLink in Bahria Town Phase 2, Lahore. Before: ₨ 45,000 / month → After: ₨ 800 / month.",
+   "canonical": "https://solarlink.com.pk/projects/bahria-town-phase-2-lahore-10kw/",
+   "h1": [
+    "Bahria Town Phase 2, Lahore — 10kW On-Grid"
+   ],
+   "words": 261,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/bahria-town-phase-6-islamabad-10kw.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/bahria-town-phase-6-islamabad-10kw.html",
+   "hops": [],
+   "title": "Bahria Town Phase 6, Islamabad — 10kW On-Grid Solar | SolarLink",
+   "description": "10kW on-grid system in Bahria Islamabad — over 97% bill reduction achieved. Installed by SolarLink in Bahria Town Phase 6, Islamabad. Before: ₨ 42,000 / month → After: ₨ 1,200 / month.",
+   "canonical": "https://solarlink.com.pk/projects/bahria-town-phase-6-islamabad-10kw/",
+   "h1": [
+    "Bahria Town Phase 6, Islamabad — 10kW On-Grid"
+   ],
+   "words": 260,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/company-bagh-sargodha-10kw-farm.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/company-bagh-sargodha-10kw-farm.html",
+   "hops": [],
+   "title": "Near Company Bagh, Sargodha — 10kW On-Grid Solar | SolarLink",
+   "description": "10kW agricultural on-grid system powering a tubewell — eliminating fuel & grid costs. Installed by SolarLink in Near Company Bagh, Sargodha. Before: WAPDA-dependent (high tubewell costs) → After: Solar-powered (near-zero running cost).",
+   "canonical": "https://solarlink.com.pk/projects/company-bagh-sargodha-10kw-farm/",
+   "h1": [
+    "Near Company Bagh, Sargodha — 10kW On-Grid"
+   ],
+   "words": 253,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/company-bagh-sargodha-4-5kw.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/company-bagh-sargodha-4-5kw.html",
+   "hops": [],
+   "title": "Near Company Bagh, Sargodha — 4.5kW On-Grid Solar | SolarLink",
+   "description": "4.5kW on-grid residential system close to Sargodha's Company Bagh area. Installed by SolarLink in Near Company Bagh, Sargodha. Before: ₨ 16,000 / month → After: ₨ 350 / month.",
+   "canonical": "https://solarlink.com.pk/projects/company-bagh-sargodha-4-5kw/",
+   "h1": [
+    "Near Company Bagh, Sargodha — 4.5kW On-Grid"
+   ],
+   "words": 248,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/dha-phase-5-lahore-15kw.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/dha-phase-5-lahore-15kw.html",
+   "hops": [],
+   "title": "DHA Phase 5, Lahore — 15kW On-Grid Solar | SolarLink",
+   "description": "Large 15kW on-grid system for a premium DHA villa — virtually zero bill. Installed by SolarLink in DHA Phase 5, Lahore. Before: ₨ 65,000 / month → After: ₨ 1,500 / month.",
+   "canonical": "https://solarlink.com.pk/projects/dha-phase-5-lahore-15kw/",
+   "h1": [
+    "DHA Phase 5, Lahore — 15kW On-Grid"
+   ],
+   "words": 262,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/gulberg-iii-lahore-20kw-commercial.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/gulberg-iii-lahore-20kw-commercial.html",
+   "hops": [],
+   "title": "Gulberg III, Lahore — 20kW On-Grid Solar | SolarLink",
+   "description": "20kW commercial on-grid installation cutting business operating costs by 70%. Installed by SolarLink in Gulberg III, Lahore. Before: ₨ 95,000 / month → After: ₨ 28,000 / month.",
+   "canonical": "https://solarlink.com.pk/projects/gulberg-iii-lahore-20kw-commercial/",
+   "h1": [
+    "Gulberg III, Lahore — 20kW On-Grid"
+   ],
+   "words": 246,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/johar-town-lahore-4-5kw.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/johar-town-lahore-4-5kw.html",
+   "hops": [],
+   "title": "Johar Town, Lahore — 4.5kW On-Grid Solar | SolarLink",
+   "description": "Compact 4.5kW on-grid system perfectly sized for a mid-size Johar Town home. Installed by SolarLink in Johar Town, Lahore. Before: ₨ 18,000 / month → After: ₨ 400 / month.",
+   "canonical": "https://solarlink.com.pk/projects/johar-town-lahore-4-5kw/",
+   "h1": [
+    "Johar Town, Lahore — 4.5kW On-Grid"
+   ],
+   "words": 251,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/model-town-lahore-6kw.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/model-town-lahore-6kw.html",
+   "hops": [],
+   "title": "Model Town, Lahore — 6kW On-Grid Solar | SolarLink",
+   "description": "6kW on-grid residential system for a Model Town household with net metering. Installed by SolarLink in Model Town, Lahore. Before: ₨ 24,000 / month → After: ₨ 600 / month.",
+   "canonical": "https://solarlink.com.pk/projects/model-town-lahore-6kw/",
+   "h1": [
+    "Model Town, Lahore — 6kW On-Grid"
+   ],
+   "words": 251,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/pwd-rawalpindi-12kw-hybrid.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/pwd-rawalpindi-12kw-hybrid.html",
+   "hops": [],
+   "title": "PWD Housing Scheme, Rawalpindi — 12kW Hybrid Solar | SolarLink",
+   "description": "12kW hybrid system with battery storage for uninterrupted power in Rawalpindi. Installed by SolarLink in PWD Housing Scheme, Rawalpindi. Before: ₨ 52,000 / month → After: ₨ 1,100 / month.",
+   "canonical": "https://solarlink.com.pk/projects/pwd-rawalpindi-12kw-hybrid/",
+   "h1": [
+    "PWD Housing Scheme, Rawalpindi — 12kW Hybrid"
+   ],
+   "words": 252,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/projects/sector-i14-islamabad-8kw-hybrid.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/projects/sector-i14-islamabad-8kw-hybrid.html",
+   "hops": [],
+   "title": "Sector I-14/3, Islamabad — 8kW Hybrid Solar | SolarLink",
+   "description": "8kW hybrid system with battery backup — full independence from load-shedding. Installed by SolarLink in Sector I-14/3, Islamabad. Before: ₨ 35,000 / month → After: ₨ 900 / month.",
+   "canonical": "https://solarlink.com.pk/projects/sector-i14-islamabad-8kw-hybrid/",
+   "h1": [
+    "Sector I-14/3, Islamabad — 8kW Hybrid"
+   ],
+   "words": 246,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/resources.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/resources.html",
+   "hops": [],
+   "title": "Solar Resources | Guides, FAQs & Net Metering Help — SolarLink Pakistan",
+   "description": "Everything you need to understand, plan, and get solar in Pakistan. Pillar guides, 57 FAQs, a savings calculator, and a free quote — by SolarLink.",
+   "canonical": "https://solarlink.com.pk/resources/",
+   "h1": [
+    "Solar Guides, Answers & Net Metering Help"
+   ],
+   "words": 233,
+   "internalLinks": [
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/services/",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/services/",
+   "hops": [],
+   "title": "Solar Services in Pakistan | Solarlink",
+   "description": "Residential, commercial & agricultural solar installation across Lahore, Islamabad, Rawalpindi & Sargodha. Free site survey and custom quote.",
+   "canonical": "https://solarlink.com.pk/services/",
+   "h1": [
+    "Solar Services in Pakistan"
+   ],
+   "words": 300,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/services/agricultural-solar.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/services/agricultural-solar.html",
+   "hops": [],
+   "title": "Agricultural Solar & Tubewell Solutions in Punjab | Solarlink",
+   "description": "Power your tubewells and farms with reliable solar energy. Agricultural solar solutions for Punjab farmers. Contact us for a free consultation.",
+   "canonical": "https://solarlink.com.pk/services/agricultural-solar/",
+   "h1": [
+    "Agricultural Solar & Tubewell Solutions in Punjab"
+   ],
+   "words": 1310,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/services/commercial-solar.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/services/commercial-solar.html",
+   "hops": [],
+   "title": "Commercial Solar Installation for Businesses | Solarlink",
+   "description": "Reduce operating costs with a commercial solar system designed for your business. Trusted by businesses across Punjab. Get a free energy assessment.",
+   "canonical": "https://solarlink.com.pk/services/commercial-solar/",
+   "h1": [
+    "Commercial Solar Installation for Businesses"
+   ],
+   "words": 1318,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/services/industrial-solar.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/services/industrial-solar.html",
+   "hops": [],
+   "title": "Industrial & Large-Scale Solar Solutions | Solarlink",
+   "description": "100kW+ solar systems engineered for factories, plants, warehouses and large commercial facilities across Punjab & Islamabad. Free load audit and custom engineering proposal.",
+   "canonical": "https://solarlink.com.pk/services/industrial-solar/",
+   "h1": [
+    "Industrial & large-scale solar for factories & plants"
+   ],
+   "words": 1053,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/services/net-metering-support.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/services/net-metering-support.html",
+   "hops": [],
+   "title": "Net Metering Pakistan – Apply & Save More | Solarlink",
+   "description": "Sell excess solar power back to the grid and reduce your WAPDA bill further. Solarlink helps you apply for net metering. Learn how.",
+   "canonical": "https://solarlink.com.pk/services/net-metering-support/",
+   "h1": [
+    "Net Metering in Pakistan – Sell Back to the Grid"
+   ],
+   "words": 1057,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/projects/",
+    "/services/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/services/residential-solar.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/services/residential-solar.html",
+   "hops": [],
+   "title": "Residential Solar Systems for Homes in Pakistan | Solarlink",
+   "description": "Cut your electricity bill by up to 90% with a custom home solar system. Free site survey, Tier-1 equipment, professional install. Request a free quote.",
+   "canonical": "https://solarlink.com.pk/services/residential-solar/",
+   "h1": [
+    "Residential Solar Systems for Pakistan Homes"
+   ],
+   "words": 2032,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/outlets/lahore.html",
+    "/products/inverters.html",
+    "/services/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  },
+  {
+   "path": "/sitemap.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/sitemap.html",
+   "hops": [],
+   "title": "Website Sitemap | SolarLink",
+   "description": "Find all pages on solarlink.com.pk — organised by section for easy navigation and search engine discovery.",
+   "canonical": "https://solarlink.com.pk/sitemap/",
+   "h1": [
+    "Solarlink Website Sitemap"
+   ],
+   "words": 276,
+   "internalLinks": [
+    "/",
+    "/about-us.html",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/outlets/islamabad.html",
+    "/outlets/lahore.html",
+    "/outlets/sargodha.html",
+    "/products/",
+    "/products/accessories.html",
+    "/products/batteries.html",
+    "/products/inverters.html",
+    "/products/solar-panels.html",
+    "/projects/",
+    "/projects/bahria-town-phase-2-lahore-10kw.html.html",
+    "/projects/bahria-town-phase-6-islamabad-10kw.html.html",
+    "/projects/company-bagh-sargodha-10kw-farm.html.html",
+    "/projects/company-bagh-sargodha-4-5kw.html.html",
+    "/projects/dha-phase-5-lahore-15kw.html.html",
+    "/projects/gulberg-iii-lahore-20kw-commercial.html.html",
+    "/projects/johar-town-lahore-4-5kw.html.html",
+    "/projects/model-town-lahore-6kw.html.html",
+    "/projects/pwd-rawalpindi-12kw-hybrid.html.html",
+    "/projects/sector-i14-islamabad-8kw-hybrid.html.html",
+    "/services/",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html",
+    "/terms.html"
+   ]
+  },
+  {
+   "path": "/solar-calculator.html",
+   "status": 200,
+   "finalStatus": 200,
+   "finalUrl": "https://solarlink.com.pk/solar-calculator.html",
+   "hops": [],
+   "title": "Solar Savings & System Sizing Calculator | Solarlink Pakistan",
+   "description": "Calculate your solar savings, recommended system size (kW), and payback period with Solarlink's instant ROI calculator based on verified LESCO/IESCO tariff rates and official package pricing.",
+   "canonical": "https://solarlink.com.pk/solar-calculator/",
+   "h1": [
+    "Solar Savings & System Sizing Calculator"
+   ],
+   "words": 665,
+   "internalLinks": [
+    "/",
+    "/blog/",
+    "/contact-us.html",
+    "/faqs.html",
+    "/get-quote.html",
+    "/how-solar-works.html",
+    "/net-metering-guide.html",
+    "/resources.html",
+    "/services/agricultural-solar.html",
+    "/services/commercial-solar.html",
+    "/services/industrial-solar.html",
+    "/services/net-metering-support.html",
+    "/services/residential-solar.html",
+    "/solar-calculator.html"
+   ]
+  }
+ ]
+}

@@ -31,11 +31,25 @@ async function quote(request: Request, env: Env): Promise<Response> {
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return json({ error: "size" }, 413);
 
   // Ceiling: 5 submissions a minute per IP (the binding's limit lives in wrangler.jsonc). Before parsing, so a flood stays cheap.
+  // Fails closed: a missing binding or a throwing limiter is logged loudly (alert on "RATELIMIT_UNAVAILABLE") and refused.
+  // Only a review build (SHOW_UNCONFIRMED=1, e.g. bare `wrangler dev`) runs without a limiter.
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
-  if (env.RATE && !(await env.RATE.limit({ key: rateKey(ip) })).success) return json({ error: "rate" }, 429);
+  if (env.RATE) {
+    let allowed: boolean;
+    try {
+      allowed = (await env.RATE.limit({ key: rateKey(ip) })).success;
+    } catch (e) {
+      console.error("RATELIMIT_UNAVAILABLE: limiter threw", e instanceof Error ? e.message : "unknown");
+      return json({ error: "unavailable" }, 503);
+    }
+    if (!allowed) return json({ error: "rate" }, 429);
+  } else if (env.SHOW_UNCONFIRMED !== "1") {
+    console.error("RATELIMIT_UNAVAILABLE: RATE binding missing");
+    return json({ error: "unavailable" }, 503);
+  }
 
   const text = await request.text();
-  if (text.length > MAX_BODY_BYTES) return json({ error: "size" }, 413);
+  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return json({ error: "size" }, 413);
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -50,7 +64,8 @@ async function quote(request: Request, env: Env): Promise<Response> {
   const outlet = outlets.find((o) => o.slug === q.city);
   if (!outlet) return json({ error: "invalid", fields: ["city"] }, 400);
 
-  // Store first, WhatsApp second. A storage failure never blocks the visitor: log it (no personal data) and carry on.
+  // Store first, WhatsApp second. A storage failure never strands the visitor (the link still comes back) but it is
+  // never a success: 502 with stored:false, and a log line to alert on ("LEAD_STORE_FAILED", no personal data).
   const id = `${new Date().toISOString()}_${crypto.randomUUID()}`;
   const { website: _honeypot, elapsed: _elapsed, ...lead } = q;
   let stored = true;
@@ -58,13 +73,13 @@ async function quote(request: Request, env: Env): Promise<Response> {
     await env.LEADS.put(`lead:${id}`, JSON.stringify({ ...lead, outlet: outlet.slug, receivedAt: new Date().toISOString() }), { expirationTtl: LEAD_TTL_SECONDS });
   } catch (e) {
     stored = false;
-    console.error("quote: storing the lead failed", e instanceof Error ? e.message : "unknown");
+    console.error("LEAD_STORE_FAILED", outlet.slug, e instanceof Error ? e.message : "unknown");
   }
 
   // The visitor's own text goes in the wa.me link. An unconfirmed number is not handed out unless this is a review build.
   const number = outlet.whatsapp.confirmed || env.SHOW_UNCONFIRMED === "1" ? outlet.whatsapp.value : null;
   const whatsapp = number ? waHref(number, quoteMessage({ ...q, city: outlet.city })) : null;
-  return json({ whatsapp, stored });
+  return stored ? json({ whatsapp, stored }) : json({ error: "store", whatsapp, stored }, 502);
 }
 
 export default {

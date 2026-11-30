@@ -377,3 +377,27 @@ Decision (Ameer): the online store is a separate Shopify store at `https://store
 - Sample products stay hidden in production. Both shop sections now still render there, with headings and store links only.
 
 Open: confirm the Shopify store is live and has the collections `panels`, `inverters`, `batteries` (and `ups`) before launch; check the nav with six links and both shop sections in a preview of the production build.
+
+
+## 30 Nov 2026: store split
+
+- Products are sold on the separate Shopify store, so the website lists no products, prices or sample items. Removed the twelve sample products, `ProductCard` and `ShopCarousel`.
+- Homepage shop and each `ShopBlock` are now category panels (name, image, one line, "Shop <category> online" link to `storeUrl` + `/collections/<slug>`). They render in production.
+- `products.ts` stock wording points to the online store and the shops. `/products/*` needs lines in `src/routes.ts` no longer ask for brands, models or prices; `/contact-us/` need cleared. `Product` type export removed from `src/content.ts`.
+
+## 30 Nov 2026: quote flow hardening
+- Worker: rate limiter fails closed (503, log `RATELIMIT_UNAVAILABLE`) when `RATE` is unbound or throws; only `SHOW_UNCONFIRMED=1` review builds run without it. Failed KV write now returns 502 `{error:"store", stored:false, whatsapp}` and logs `LEAD_STORE_FAILED` (outlet slug only): alert on both strings. Body size checked in UTF-8 bytes.
+- QuoteForm: 400/403/413/415/429 (honeypot, time trap, limit, origin) show an error and no longer open WhatsApp. 502, 503, 404 and offline still reach WhatsApp, but the done screen says the details were not saved (`ui.quoteFlow.notSaved`).
+- Units toggle: bill control full width on phones, Choice wrapper `min-w-0 items-stretch` (not visually verified at 390).
+- `call_click` (outlet slug and place) on raw tel links in outlet cards (`card-number`) and the footer (`footer`) via new `src/components/quote/CallLink.tsx` (needs a DESIGN.md line).
+- `worker/selfcheck.mjs` extended (limiter, KV failure, logs); not run here: `zod` is not installed under `worker/` or the root.
+
+## 30 Nov 2026: SEO launch checks
+- New `scripts/seo/{snapshot,diff,hops}.mjs` (shared parser `page.mjs`); `seo:snapshot`, `seo:diff`, `seo:hops` in `package.json`. Their arguments differ from the commands under "Checks" in `docs/SEO-MIGRATION.md`: `diff.mjs` takes one snapshot and reads `out/`.
+- Live snapshot `docs/qa/seo-snapshot-live-2026-11-30.json`: all 50 table URLs end on 200.
+- `diff.mjs` against the `out/` present today (home only): 50 FAIL, 2 WARN. 49 are missing pages; the home page is 96 words against 1022 live, with a new title and h1. Rerun after a fresh build. Home internal links did not fail.
+- HTML sitemap (`extra.ts`) lists the home page and the docs that pass `shownList`, labelled with each page's h1. In a preview load: 68 links, none matching the banned list. In production it ships only once its own doc is confirmed.
+- `public/_redirects`: added `/terms.html` to `/terms/` (live page is a meta refresh to a 404). Add that row to `docs/SEO-MIGRATION.md`. The snapshot also found live links to `/services/installment-plans/` and nine `/projects/*.html.html` URLs; both forms tested (one project) answer 404 today, so no rule. `redirects-check` ok (63 rules).
+- Waiting for blog posts to be published: the 10 `/blog/<slug>.html` rules still go to `/blog/`; repoint each to `/blog/<slug>/` the day that post ships (and change the blog rule in `redirects-check.mjs`). `/blog/` itself and the other targets must be built before the domain moves. Omitted projects to `/projects/` waits for Ameer.
+- `meta-check` fails on that same `out/`: `/` has no og:image, Organization has no logo, `llms.txt` missing or untitled. These come from files outside this job and were not changed.
+- `docs/GBP.md`, `CITATIONS.md`, `PRD.md`: Rawalpindi removed as an outlet; NAP blocks recopied from `src/content.ts`; PRD records the Shopify store. Open: Lahore postcode (54700 in content, 54000 in LAUNCH-BLOCKERS); Islamabad second WhatsApp 0323-5551795 is the old Rawalpindi number.

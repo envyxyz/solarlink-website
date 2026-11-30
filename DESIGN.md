@@ -152,9 +152,10 @@ Grammar:
 | `Chip` | pill, small; `static`, `selectable` (lime-wash when selected), `stat` (number + label, glass variant) |
 | `Stage` | rounded inset panel; variants `image`, `night`, `sunken`; holds any section |
 | `Card` | `--surface`, `--r-card`, 8px image padding so the tile radius is concentric |
-| `ProductCard` | image tile on `--sunken`, brand, model, one spec line, price or "Ask for today's rate", pill action + round WhatsApp button. Store-ready: accepts stock, warranty, price per watt |
+| `CategoryCard` (in `home/ShopPreview`) | image tile on `--sunken`, category name, one line, dark pill linking to the online-store collection. No products, prices or stock: products are sold on the separate store |
 | `Services` row | homepage service cards in one `snap-row snap-row-inset` scroll row with faded edges, narrower `row-slide-narrow` slides (about 2.8 visible from 64rem) |
 | Nav `Resources` dropdown | desktop: `nav-drop`, a solid surface panel under the link, opens on hover and focus within (Tab walks in); phones: the children sit indented under Resources in the sheet. Products left the nav on 30 Nov (footer keeps it) |
+| `CallLink` | server-rendered `tel:` link with a tiny client leaf that sends `call_click` (outlet slug and place, no number or personal data). Outlet cards and footer |
 | `ProjectCard` | image with bottom caption on glass, city and system size chips. On the homepage the cards sit in one scroll-snap row (`snap-row`), equal width and height; the slide snapped at the start edge is active (`ActiveSlide`, a client leaf): its caption grows and shows "See the project" (`slide-more`). The inner-page grid keeps the featured first card |
 | `StatBlock` | `figure` number + one-line label; source is required in content |
 | `SectionHeading` | h2 left, lead or text link right; spans its container, a link sits at the right edge on the title's last baseline; `above` holds a status chip only |
@@ -291,12 +292,12 @@ Components (all in `src/components/pages/`, used only by `InnerPage`):
 | `blocks/DiagramBlock` | `LinkDiagram` opened on the page's system type (`initial`) |
 | `blocks/SizingBlock` | the home `SizingCard` (`slot` prop) in a solid card; config from `sizingConfig()` (moved out of `Hero`) |
 | `blocks/QuoteFormBlock` | the `QuoteForm` island (`src/components/quote/`, new 23 Nov 2026) in a solid card on a sunken stage: name, phone, outlet and property as `SegmentedControl`s, optional bill and message in `Field` and `Textarea`. Posts to the Worker, then opens WhatsApp; errors in a `role="alert"` line and under each field. Hides the dock while on screen (one lime per view) |
-| `blocks/ShopBlock` | night stage, one shop category's `ProductCard`s in a snap row |
+| `blocks/ShopBlock` | night stage, one shop category's `CategoryCard` with its store link |
 | `blocks/ProjectsBlock` | the home projects as `ProjectCard`s |
 | `blocks/BrandsBlock` | the brand `Marquee` with its pause button |
 | `blocks/FeatureBlock` | a statement on its own sunken or night stage, optionally with a render (never the hero's own) |
 
-Shop, projects and brands are samples or unconfirmed, so a production build renders none of them.
+Projects and brands are unconfirmed, so a production build renders none of them. Shop renders in production: it holds category panels only, linking to the online store.
 
 `LinkDiagram` now picks its wide or tall layout from its own width (container query `@3xl`, 48rem), not the window, so it reads in a narrow reading column. Utilities: `quote-dock`, `dock-safe`, `step-link` (connector between step cards from 80rem), `scrollbar-none` (a scroll row inside a stage).
 

@@ -29,6 +29,8 @@
 /services/net-metering-support.html /services/net-metering-support/ 301
 /services/residential-solar.html /services/residential-solar/ 301
 /sitemap.html /sitemap/ 301
+# Linked from live pages, not in the migration table (found by the 30 Nov 2026 snapshot)
+/terms.html /terms/ 301
 /solar-calculator.html /solar-calculator/ 301
 /services/industrial-solar.html /services/industrial-solar/ 301
 /outlets/rawalpindi.html /outlets/islamabad/ 301

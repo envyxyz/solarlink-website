@@ -7,6 +7,7 @@ import { Field, Textarea } from "@/components/ui/Field";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { WhatsAppGlyph } from "@/components/ui/WhatsAppGlyph";
 import { quote } from "@/content/quote";
+import { ui } from "@/content/ui";
 import { track } from "@/lib/analytics";
 import { BILL_MODES, cleanPhone, LIMITS, PHONE_RE, quoteMessage } from "@/lib/quote";
 import { fill } from "@/lib/sizing";
@@ -22,7 +23,7 @@ const TIMEOUT_MS = 8000;
 
 /** A visible label above a segmented control (its legend is screen-reader only, so this copy is hidden from them). */
 const Choice = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="flex flex-col gap-2">
+  <div className="flex min-w-0 flex-col items-stretch gap-2">
     <span aria-hidden className="text-small text-tone-ink">
       {label}
     </span>
@@ -101,10 +102,17 @@ export function QuoteForm({ outlets }: { outlets: QuoteOutlet[] }) {
         const known = body.fields.filter((f: string) => f === "name" || f === "phone" || f === "bill");
         setSending(false);
         return fail(Object.fromEntries(known.map((f: "name" | "phone" | "bill") => [f, quote.errors[f]])), known.length ? quote.errors.summary : quote.errors.send);
+      } else if (res.status === 502 && body?.error === "store") {
+        // The Worker could not save the lead: still hand over its WhatsApp link, flagged as not stored.
+        url = body.whatsapp ?? null;
+      } else if ([400, 403, 413, 415, 429].includes(res.status)) {
+        // Refused by the rate limit, honeypot, time trap or origin check: no way round it through WhatsApp from here.
+        setSending(false);
+        return fail({}, fill(ui.quoteFlow.refused, { city: outlet.city }));
       }
-      // Any other answer (404 in a static preview, 429, 5xx): keep the direct link built above.
+      // Anything else (404 in a static preview, 503, other 5xx, offline below): direct link built above, flagged as not stored.
     } catch {
-      // Offline or no Worker: same direct link.
+      // Offline or no Worker: same direct link, not stored.
     }
     setSending(false);
     track("quote_submit", { outlet: outlet.slug, property, stored });
@@ -118,6 +126,7 @@ export function QuoteForm({ outlets }: { outlets: QuoteOutlet[] }) {
       <div ref={result} tabIndex={-1} role="status" className="flex flex-col items-start gap-4 text-tone-ink outline-none">
         <h3 className="text-h3">{fill(quote.done.heading, vars)}</h3>
         <p className="text-body">{fill(done.url ? quote.done.opening : done.stored ? quote.done.saved : quote.done.noNumber, vars)}</p>
+        {done.url && !done.stored && <p className="text-body">{fill(ui.quoteFlow.notSaved, vars)}</p>}
         {done.url && (
           <Button href={done.url} variant="dark">
             <WhatsAppGlyph />
@@ -154,7 +163,7 @@ export function QuoteForm({ outlets }: { outlets: QuoteOutlet[] }) {
       </Choice>
       <div className="flex flex-col gap-3">
         <Choice label={quote.bill.label}>
-          <SegmentedControl label={quote.bill.label} options={[...quote.bill.modes]} value={billMode} onValueChange={setBillMode} />
+          <SegmentedControl label={quote.bill.label} options={[...quote.bill.modes]} value={billMode} onValueChange={setBillMode} className="w-full sm:w-auto" />
         </Choice>
         <Field
           label={quote.bill.amount[billMode as "rs" | "units"]}

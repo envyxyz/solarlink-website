@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { footer, outlets, outletsSection as section, awaiting } from "@/content";
 import { Button } from "@/components/ui/Button";
 import { Card, CardBody } from "@/components/ui/Card";
+import { CallLink } from "@/components/quote/CallLink";
 import { Chip } from "@/components/ui/Chip";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppGlyph } from "@/components/ui/WhatsAppGlyph";
@@ -40,9 +41,9 @@ export function Outlets() {
                     {phones && (
                       <p className="flex flex-col">
                         {phones.map((p) => (
-                          <a key={p} href={telHref(p)} className="focus-ring tabular inline-flex min-h-control items-center self-start rounded-pill underline-offset-4 hover:underline focus-visible:underline">
+                          <CallLink key={p} href={telHref(p)} outlet={o.slug} place="card-number" className="focus-ring tabular inline-flex min-h-control items-center self-start rounded-pill underline-offset-4 hover:underline focus-visible:underline">
                             {p}
-                          </a>
+                          </CallLink>
                         ))}
                       </p>
                     )}

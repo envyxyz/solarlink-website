@@ -36,4 +36,9 @@ export const ui = {
     /* Parent crumb by first path segment; guides at the top level sit under Resources. */
     parents: { services: "Services", "solar-systems": "Solar systems", products: "Products", projects: "Projects", outlets: "Outlets", blog: "Blog", resources: "Resources", tools: "Tools" } as Record<string, string>,
   },
+  /* Quote form: shown when WhatsApp is reachable but the lead was not stored, or when the Worker refused the send. */
+  quoteFlow: {
+    notSaved: "We could not save your details on our side. Please send the WhatsApp message so the {city} outlet gets your request.",
+    refused: "Too many requests or a check failed. Wait a minute and try again, or call the {city} outlet.",
+  },
 };

@@ -1,37 +1,19 @@
+import { shownList } from "@/lib/facts";
 import { routes } from "@/routes";
 import type { PageBlock, PageDoc } from "../types";
+import { articles1 } from "./blog-1";
+import { articles2 } from "./blog-2";
+import { companyDocs } from "./company";
+import { hubs } from "./hubs";
+import { outletDocs, projectDocs } from "./places";
+import { products } from "./products";
+import { guides } from "./reading";
+import { services } from "./services";
 import { faq, make, pics } from "./shared";
+import { systems } from "./systems";
+import { tools } from "./tools";
 
 const PENDING = "The full text is being finalised and will be published here.";
-
-/* Sitemap: built from src/routes.ts so it never lists a path that does not exist. */
-const label = (primary: string) => {
-  const s = primary.replace(/\bpakistan\b/g, "Pakistan").replace(/\bkw\b/g, "kW").replace(/\bnepra\b/gi, "NEPRA");
-  return s.charAt(0).toUpperCase() + s.slice(1);
-};
-
-const sections: [string, (p: string) => boolean][] = [
-  ["Company", (p) => p === "/" || ["/about-us/", "/contact-us/", "/get-quote/", "/faqs/", "/solar-financing/", "/terms/", "/privacy-policy/", "/sitemap/"].includes(p)],
-  ["Services", (p) => p.startsWith("/services/")],
-  ["Solar systems", (p) => p.startsWith("/solar-systems/")],
-  ["Products", (p) => p.startsWith("/products/")],
-  ["Outlets", (p) => p.startsWith("/outlets/")],
-  ["Projects and blog", (p) => p === "/projects/" || p === "/blog/"],
-  ["Guides", (p) => p === "/resources/" || p === "/net-metering-guide/" || p === "/how-solar-works/"],
-  ["Tools", (p) => p.startsWith("/tools/") || p === "/solar-calculator/"],
-];
-
-const launch = routes.filter((r) => r.stage === "launch");
-
-const sitemapBlocks: PageBlock[] = sections.map(([heading, match]) => ({
-  type: "links" as const,
-  heading,
-  items: launch.filter((r) => match(r.path)).map((r) => ({
-    label: r.path === "/" ? "Home" : label(r.primary),
-    text: r.path === "/" ? "The SolarLink home page" : `Page about ${r.primary}`,
-    href: r.path,
-  })),
-})).filter((b) => b.items.length > 0);
 
 const legalFacts = (heading: string, items: [string, string][]): PageBlock => ({
   type: "facts",
@@ -39,7 +21,7 @@ const legalFacts = (heading: string, items: [string, string][]): PageBlock => ({
   items: items.map(([label, value]) => ({ label, value })),
 });
 
-export const legalDocs: PageDoc[] = [
+const policyDocs: PageDoc[] = [
   make({
     path: "/terms/", kind: "legal",
     title: "SolarLink Terms | SolarLink",
@@ -83,15 +65,6 @@ export const legalDocs: PageDoc[] = [
       { type: "prose", heading: "The full policy", paragraphs: [`How this information is kept, who receives it and for how long is not set out here yet. ${PENDING}`, "If you have a question about your details, ask your nearest outlet."] },
     ],
     related: [{ label: "Terms", href: "/terms/" }, { label: "Contact us", href: "/contact-us/" }],
-  }),
-  make({
-    path: "/sitemap/", kind: "legal",
-    title: "SolarLink Sitemap | SolarLink",
-    description: "Every page on the SolarLink website in one list, grouped by section.",
-    h1: "Sitemap",
-    lead: "Every page on the website, grouped by section.",
-    blocks: sitemapBlocks,
-    related: [{ label: "Home", href: "/" }, { label: "Contact us", href: "/contact-us/" }],
   }),
 ];
 
@@ -141,3 +114,51 @@ export const brandDocs: PageDoc[] = brands.map(([path, name, title, , pic, lead,
     ],
   });
 });
+
+/*
+  HTML sitemap: lists a page only when it ships, by the same test the build uses (shownList). The home page always
+  ships. The lists mirror src/content/pages/index.ts, which cannot be imported from here without a cycle.
+  Labels are each page's own h1, so a search phrase (and any claim word in it) never becomes link text.
+*/
+const lists = { services, systems, products, outlets: outletDocs, projects: projectDocs, guides, articles: [...articles1, ...articles2] };
+const shipped = new Map(
+  shownList([...Object.values(lists).flat(), ...hubs(lists), ...companyDocs, ...policyDocs, ...brandDocs, ...tools]).map((d) => [d.path, d]),
+);
+
+const sections: [string, (p: string) => boolean][] = [
+  ["Company", (p) => ["/", "/about-us/", "/contact-us/", "/get-quote/", "/faqs/", "/solar-financing/", "/warranty-and-support/", "/terms/", "/privacy-policy/"].includes(p)],
+  ["Services", (p) => p.startsWith("/services/")],
+  ["Solar systems", (p) => p.startsWith("/solar-systems/")],
+  ["Products", (p) => p.startsWith("/products/")],
+  ["Outlets", (p) => p.startsWith("/outlets/")],
+  ["Projects and blog", (p) => p.startsWith("/projects/") || p.startsWith("/blog/")],
+  ["Guides", (p) => p === "/resources/" || p === "/net-metering-guide/" || p === "/how-solar-works/"],
+  ["Tools", (p) => p.startsWith("/tools/") || p === "/solar-calculator/"],
+];
+
+const sitemapBlocks: PageBlock[] = sections
+  .map(([heading, match]) => ({
+    type: "links" as const,
+    heading,
+    items: routes
+      .filter((r) => match(r.path))
+      .flatMap((r) => {
+        if (r.path === "/") return [{ label: "Home", text: "The SolarLink home page", href: r.path }];
+        const d = shipped.get(r.path);
+        return d ? [{ label: d.h1, text: d.description, href: d.path }] : [];
+      }),
+  }))
+  .filter((b) => b.items.length > 0);
+
+export const legalDocs: PageDoc[] = [
+  ...policyDocs,
+  make({
+    path: "/sitemap/", kind: "legal",
+    title: "SolarLink Sitemap | SolarLink",
+    description: "Every page on the SolarLink website in one list, grouped by section.",
+    h1: "Sitemap",
+    lead: "Every page on the website, grouped by section.",
+    blocks: sitemapBlocks,
+    related: [{ label: "Home", href: "/" }, { label: "Contact us", href: "/contact-us/" }],
+  }),
+];

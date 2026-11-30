@@ -45,7 +45,7 @@ export const routes: Route[] = [
   /* Home and company */
   { path: "/", kind: "home", primary: "solar company in pakistan", stage: "launch", legacy: ["/index.html", "/home_facelift.html"] },
   { path: "/about-us/", kind: "company", primary: "solarlink pakistan", stage: "launch", needs: "Real team names and photos, registration details, founding story." },
-  { path: "/contact-us/", kind: "company", primary: "solarlink contact number", stage: "launch", needs: "Approved address, phone and hours for every outlet." },
+  { path: "/contact-us/", kind: "company", primary: "solarlink contact number", stage: "launch" },
   { path: "/get-quote/", kind: "company", primary: "solar quotation", stage: "launch", legacy: ["/solar-quote-punjab.html"] },
   { path: "/faqs/", kind: "guide", primary: "solar system faqs pakistan", stage: "launch", legacy: ["/faqs.html"] },
   { path: "/solar-financing/", kind: "service", primary: "solar system on installments", stage: "launch", needs: "Whether installments are offered, in which cities, through which bank or in-house, and the terms." },
@@ -72,10 +72,10 @@ export const routes: Route[] = [
 
   /* Products */
   { path: "/products/", kind: "hub", primary: "solar products in pakistan", stage: "launch" },
-  { path: "/products/solar-panels/", kind: "product", primary: "solar panel price in pakistan", stage: "launch", needs: "Brands and models actually stocked; price policy." },
-  { path: "/products/inverters/", kind: "product", primary: "solar inverter price in pakistan", stage: "launch", needs: "Brands and models actually stocked; price policy." },
-  { path: "/products/batteries/", kind: "product", primary: "solar battery price in pakistan", stage: "launch", needs: "Brands and models actually stocked; price policy." },
-  { path: "/products/accessories/", kind: "product", primary: "solar mounting structure", stage: "launch", needs: "What is supplied: structures, cables, breakers, earthing." },
+  { path: "/products/solar-panels/", kind: "product", primary: "solar panel price in pakistan", stage: "launch", needs: "Check the online store collection link works." },
+  { path: "/products/inverters/", kind: "product", primary: "solar inverter price in pakistan", stage: "launch", needs: "Check the online store collection link works." },
+  { path: "/products/batteries/", kind: "product", primary: "solar battery price in pakistan", stage: "launch", needs: "Check the online store collection link works." },
+  { path: "/products/accessories/", kind: "product", primary: "solar mounting structure", stage: "launch", needs: "Confirm what is supplied: structures, cables, breakers, earthing." },
   { path: "/products/inverters/growatt/", kind: "product", primary: "growatt inverter price in pakistan", stage: "next", needs: "Dealer status and the models stocked." },
   { path: "/products/inverters/fronus/", kind: "product", primary: "fronus inverter price in pakistan", stage: "next", needs: "Dealer status and the models stocked." },
   { path: "/products/solar-panels/longi/", kind: "product", primary: "longi solar panel price in pakistan", stage: "next", needs: "Dealer status and the models stocked." },

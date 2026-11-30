@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { business, footer, outlets } from "@/content";
+import { CallLink } from "@/components/quote/CallLink";
 import { external } from "@/lib/external";
 import { show } from "@/lib/facts";
 import { telHref } from "@/lib/links";
@@ -41,9 +42,9 @@ export function Footer() {
                   {phones && (
                     <p className="flex flex-col gap-1 text-small">
                       {phones.map((p) => (
-                        <a key={p} href={telHref(p)} className={`${numberClass} hit-area self-start`}>
+                        <CallLink key={p} href={telHref(p)} outlet={o.slug} place="footer" className={`${numberClass} hit-area self-start`}>
                           {p}
-                        </a>
+                        </CallLink>
                       ))}
                     </p>
                   )}
