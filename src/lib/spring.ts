@@ -53,7 +53,17 @@ export function installSprings() {
 /** Plays frames, then writes the end state into the element's style so animations do not pile up. */
 function play(el: HTMLElement, frames: Keyframe[], options: KeyframeAnimationOptions) {
   const a = el.animate(frames, { ...options, fill: "both" });
-  a.finished.then(() => { a.commitStyles(); a.cancel(); }, () => {});
+  a.finished.then(() => {
+    try {
+      a.commitStyles();
+    } catch {
+      // commitStyles throws on a non-rendered element (display: none): write the last frame by hand so it is right when shown.
+      const end = { ...frames[frames.length - 1] };
+      delete end.offset;
+      Object.assign(el.style, end);
+    }
+    a.cancel();
+  }, () => {});
   return a;
 }
 
