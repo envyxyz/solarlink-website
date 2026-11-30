@@ -1,7 +1,7 @@
 // Converts design/img sources to public/images as AVIF + WebP at explicit widths (never upscaled)
 // and writes src/content/images.ts with each output's real width and height.
 import sharp from "sharp";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 
 const JOBS = [
   { key: "hero", name: "hero", src: "design/img/hero.jpg", widths: [1376, 768] },
@@ -17,6 +17,33 @@ const JOBS = [
   // Project photos: the client's own, 640 px wide at source (watermarked), kept at 16:10 and never upscaled.
 ];
 const FORMATS = { avif: { quality: 55, effort: 6 }, webp: { quality: 78, effort: 6 } };
+
+// Solar calculator (src/content/calculator.ts): one size per stem, no width suffix, never upscaled. A missing source is
+// skipped. Appliance cut-outs come from scripts/room-cut.mjs. `node scripts/images.mjs calculator` runs only this part.
+const CALC_SHOTS = [
+  { out: "outside", src: "outside", width: 1600, ratio: 3 / 4 },
+  { out: "thumb", src: "outside", width: 480, ratio: 2 / 3 },
+  { out: "room", src: "room-empty", width: 1600, ratio: 3 / 4 }, // same resize as room-cut.mjs
+];
+mkdirSync("public/images/calculator", { recursive: true });
+for (const id of ["home", "shop", "factory", "farm"]) {
+  for (const { out, src, width, ratio } of CALC_SHOTS) {
+    const source = `design/img/calculator/${id}-${src}.png`;
+    if (!existsSync(source)) {
+      console.log(`skipped ${id}-${out}: missing ${source} (see design/img/p-calculator.txt)`);
+      continue;
+    }
+    const meta = await sharp(source).metadata();
+    // room-cut.mjs also caps the room at the full render's width, so keep both sources the same size or larger.
+    const w = Math.min(width, meta.width);
+    for (const [fmt, opts] of Object.entries(FORMATS)) {
+      const file = `public/images/calculator/${id}-${out}.${fmt}`;
+      const info = await sharp(source).resize({ width: w, height: Math.round(w * ratio), fit: "cover", position: "centre" })[fmt](opts).toFile(file);
+      console.log(`${file} ${info.width}x${info.height} ${(info.size / 1024).toFixed(0)} KB`);
+    }
+  }
+}
+if (process.argv[2] === "calculator") process.exit(0);
 
 mkdirSync("public/images", { recursive: true });
 const meta = {};
