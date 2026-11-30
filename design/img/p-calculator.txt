@@ -2,13 +2,9 @@ SOLAR CALCULATOR IMAGES: prompts and pipeline
 Sidecar note. Prompts written 30 Nov 2026. Add under LOG for every render: tool, model, date, retries.
 
 == STATUS, 30 Nov 2026 ==
-Five renders are finished but NOT YET IN THIS REPO: home-outside, home-room-full, shop-room-full, factory-room-full,
-farm-room-full (JPG, 1200 x 896), in ../wt-images/design/img/calculator/. The session's permission gate refused to copy
-them. Until they are in, SHIPPED in src/content/calculator.ts is empty and the stage is a clean empty surface.
-To bring them in:
-  a. Copy those five .jpg files, unchanged, into design/img/calculator/.
-  b. node scripts/images.mjs calculator      (expect 1194x896 for each)
-  c. Add the five stems to SHIPPED in src/content/calculator.ts. Sizes, alt text and windowPoint are already set.
+In the repo and listed in SHIPPED: home-outside, home-room-full, shop-room-full, factory-room-full, farm-room-full
+(sources JPG 1200 x 896 in design/img/calculator/, each built at 1194x896). The room backdrops are close to #EEEFE9
+but not flat (soft gradients and cast shadows, judged by eye, pixels not sampled), so the stage feathers their edges.
 Still missing: shop-outside, factory-outside, farm-outside and all four <project>-room-empty.
 
 == WHAT THE STAGE SHOWS ==

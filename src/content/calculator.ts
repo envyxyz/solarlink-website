@@ -15,7 +15,7 @@ const SRC = "Owner decision 30 Nov 2026: starting estimate, real tariffs not yet
 const est = <T>(value: T): Fact<T> => ({ value, confirmed: false, shownAsEstimate: true, source: SRC });
 
 /** Stems whose AVIF and WebP are in public/images/calculator/. Add one after `node scripts/images.mjs calculator` has built it. */
-const SHIPPED: ReadonlySet<string> = new Set<string>([]);
+const SHIPPED: ReadonlySet<string> = new Set<string>(["home-outside", "home-room-full", "shop-room-full", "factory-room-full", "farm-room-full"]);
 
 /** Width and height are the built file's pixels (1194 x 896 from a 1200 x 896 render). */
 const shot = (stem: string, alt: string, width = 1194, height = 896): ImageRef | null =>
