@@ -99,10 +99,10 @@ Rules:
 
 | Token | Value | Use |
 |---|---|---|
-| `--r-stage` | `clamp(1.5rem, 3vw, 2.5rem)` | hero and feature stages |
-| `--r-card` | `1.75rem` | cards |
-| `--r-tile` | `1.25rem` | tiles and images inside cards (card radius minus 8px padding) |
-| `--r-input` | `1rem` | inputs, small wells |
+| `--r-stage` | `clamp(1rem, 2.2vw, 1.75rem)` | hero and feature stages |
+| `--r-card` | `1.25rem` | cards |
+| `--r-tile` | `0.75rem` | tiles and images inside cards (card radius minus 8px padding) |
+| `--r-input` | `0.75rem` | inputs, small wells |
 | `--r-pill` | `999px` | buttons, chips, nav, sliders |
 
 Corners are concentric: inner radius = outer radius minus the padding between them.
