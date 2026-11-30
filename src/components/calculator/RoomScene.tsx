@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { calculatorContent } from "@/content/calculator";
 import type { ApplianceId, ApplianceState, ImageRef, ProjectConfig, RoomSlot } from "@/lib/calc/types";
 import { fill } from "@/lib/sizing";
@@ -47,15 +47,6 @@ export function retarget(el: HTMLElement, to: Pose, opts: { duration: number; ea
   );
 }
 
-/**
- * onError for a calculator image whose file is not shipped (the renders arrive after the code): clip it away, so no broken-image
- * icon or alt text shows over the stage. The element stays in the tree, so its opacity animation and alt text are untouched.
- * Never runs once the files exist.
- */
-export const hideBroken = (e: SyntheticEvent<HTMLImageElement>) => {
-  e.currentTarget.style.clipPath = "inset(100%)";
-};
-
 /** AVIF then WebP from the content stem. Loaded as soon as it is mounted; the caller decides when that is. */
 export function Pic({ image, className, priority = false }: { image: ImageRef; className: string; priority?: boolean }) {
   return (
@@ -70,7 +61,6 @@ export function Pic({ image, className, priority = false }: { image: ImageRef; c
         loading="eager"
         decoding="async"
         fetchPriority={priority ? "high" : undefined}
-        onError={hideBroken}
         className={className}
       />
     </picture>
@@ -115,11 +105,17 @@ function CutOut({ slot, quantity }: { slot: RoomSlot; quantity: number }) {
   );
 }
 
-/** The empty room image with one absolutely placed `<picture>` cut-out per added appliance, each with a QuantityBadge above 1. Appliances without a slot show nothing. */
+/**
+ * With an empty room and slots: that image with one absolutely placed `<picture>` cut-out per added appliance, each with a
+ * QuantityBadge above 1 (appliances without a slot show nothing). Until then the full-room render alone, no cut-outs or
+ * badges; with no render at all, nothing.
+ */
 export function RoomScene({ project, appliances }: RoomSceneProps) {
+  const empty = project.slots.length > 0 ? project.room : null;
+  if (!empty) return project.roomFull && <Pic image={project.roomFull} className="absolute inset-0 size-full object-cover" />;
   return (
     <div role="group" aria-label={aria.roomScene} data-project={project.id} className="relative size-full">
-      <Pic image={project.room} className="absolute inset-0 size-full object-cover" />
+      <Pic image={empty} className="absolute inset-0 size-full object-cover" />
       {project.slots.map((slot) => (
         <CutOut key={slot.appliance} slot={slot} quantity={appliances[slot.appliance]?.qty ?? 0} />
       ))}

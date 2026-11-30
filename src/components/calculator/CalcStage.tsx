@@ -8,7 +8,10 @@ import { tokenEase, tokenMs } from "@/lib/tokens";
 import { useCalc } from "./CalcProvider";
 import { Pic, retarget, RoomScene, type Pose } from "./RoomScene";
 
-const { copy, aria, motion, projects, defaultProject } = calculatorContent;
+const { copy, aria, motion, projects } = calculatorContent;
+
+/** scripts/images.mjs crops every calculator picture to 4:3, so the frame keeps its shape with or without a picture. */
+const RATIO = 4 / 3;
 
 export type CalcStageProps = {
   /** full: the desktop stage with its caption pill. compact: the reduced-height mobile strip image. */
@@ -80,8 +83,7 @@ export function CalcStage({ variant }: CalcStageProps) {
   if (last.project !== project || last.mode !== mode) setLast({ project, mode, fly: last.mode !== mode });
   const fly = last.fly;
 
-  const base = projects.find((p) => p.id === defaultProject) ?? projects[0];
-  const current = projects.find((p) => p.id === project) ?? base;
+  const current = projects.find((p) => p.id === project) ?? projects[0];
   const caption = fill(copy.caption, { project: current.caption, mode: copy.modeWord[mode] });
   const full = variant === "full";
 
@@ -93,11 +95,7 @@ export function CalcStage({ variant }: CalcStageProps) {
       data-project={project}
       data-mode={mode}
       className={`relative isolate overflow-hidden rounded-stage bg-surface${full ? "mx-auto" : "aspect-21/9"}`}
-      style={
-        full
-          ? { aspectRatio: `${base.outside.width} / ${base.outside.height}`, width: `min(100cqw, ${(100 * base.outside.width) / base.outside.height}cqh)` }
-          : undefined
-      }
+      style={full ? { aspectRatio: RATIO, width: `min(100cqw, ${100 * RATIO}cqh)` } : undefined}
     >
       {projects
         .filter((p) => seen.out.includes(p.id))
@@ -111,7 +109,7 @@ export function CalcStage({ variant }: CalcStageProps) {
               firstShown={p.id === start.project && start.mode === "bill"}
               origin={`${p.windowPoint.x}% ${p.windowPoint.y}%`}
             >
-              <Pic image={p.outside} priority={p.id === start.project} className="absolute inset-0 size-full object-cover" />
+              {p.outside && <Pic image={p.outside} priority={p.id === start.project} className="absolute inset-0 size-full object-cover" />}
             </Layer>
           );
         })}

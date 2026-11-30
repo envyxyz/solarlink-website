@@ -22,19 +22,21 @@ const FORMATS = { avif: { quality: 55, effort: 6 }, webp: { quality: 78, effort:
 // skipped. Appliance cut-outs come from scripts/room-cut.mjs. `node scripts/images.mjs calculator` runs only this part.
 const CALC_SHOTS = [
   { out: "outside", src: "outside", width: 1600, ratio: 3 / 4 },
-  { out: "room", src: "room-empty", width: 1600, ratio: 3 / 4 }, // same resize as room-cut.mjs
+  { out: "room", src: "room-empty", width: 1600, ratio: 3 / 4 }, // same 4:3 centre crop as room-cut.mjs
+  { out: "room-full", src: "room-full", width: 1600, ratio: 3 / 4 }, // the stand-in while the empty room is missing
 ];
 mkdirSync("public/images/calculator", { recursive: true });
 for (const id of ["home", "shop", "factory", "farm"]) {
   for (const { out, src, width, ratio } of CALC_SHOTS) {
-    const source = `design/img/calculator/${id}-${src}.png`;
-    if (!existsSync(source)) {
-      console.log(`skipped ${id}-${out}: missing ${source} (see design/img/p-calculator.txt)`);
+    const stem = `design/img/calculator/${id}-${src}`;
+    const source = [`${stem}.png`, `${stem}.jpg`].find((file) => existsSync(file));
+    if (!source) {
+      console.log(`skipped ${id}-${out}: missing ${stem}.png or .jpg (see design/img/p-calculator.txt)`);
       continue;
     }
     const meta = await sharp(source).metadata();
-    // room-cut.mjs also caps the room at the full render's width, so keep both sources the same size or larger.
-    const w = Math.min(width, meta.width);
+    // Neither side is upscaled. Cut-out boxes are percentages, so room-cut.mjs lines up whatever width ships.
+    const w = Math.min(width, meta.width, Math.floor(meta.height / ratio));
     for (const [fmt, opts] of Object.entries(FORMATS)) {
       const file = `public/images/calculator/${id}-${out}.${fmt}`;
       const info = await sharp(source).resize({ width: w, height: Math.round(w * ratio), fit: "cover", position: "centre" })[fmt](opts).toFile(file);

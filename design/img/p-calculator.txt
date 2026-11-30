@@ -1,26 +1,47 @@
 SOLAR CALCULATOR IMAGES: prompts and pipeline
-Sidecar note. Prompts written 30 Nov 2026. Images: NOT GENERATED YET. When they are, add under LOG: tool, model, date, retries.
+Sidecar note. Prompts written 30 Nov 2026. Add under LOG for every render: tool, model, date, retries.
+
+== STATUS, 30 Nov 2026 ==
+Five renders are finished but NOT YET IN THIS REPO: home-outside, home-room-full, shop-room-full, factory-room-full,
+farm-room-full (JPG, 1200 x 896), in ../wt-images/design/img/calculator/. The session's permission gate refused to copy
+them. Until they are in, SHIPPED in src/content/calculator.ts is empty and the stage is a clean empty surface.
+To bring them in:
+  a. Copy those five .jpg files, unchanged, into design/img/calculator/.
+  b. node scripts/images.mjs calculator      (expect 1194x896 for each)
+  c. Add the five stems to SHIPPED in src/content/calculator.ts. Sizes, alt text and windowPoint are already set.
+Still missing: shop-outside, factory-outside, farm-outside and all four <project>-room-empty.
+
+== WHAT THE STAGE SHOWS ==
+By bill: the outside render if shipped, else an empty surface (no <img>, no request).
+By appliances: the empty room with cut-outs once a project has both `room` and `slots`; until then the full-room render
+as a temporary stand-in (no cut-outs or badges); with neither, the empty surface.
+
+== WHEN A MISSING RENDER ARRIVES (content is the only code that changes) ==
+Outside: put the source in design/img/calculator/, run step 1 below, add "<project>-outside" to SHIPPED, check the alt text,
+set windowPoint from the render. If step 1 printed a size other than 1194x896, pass it to that shot(...) call.
+Empty room: steps 1 to 4 below.
 
 == FILES ==
-Sources, 12 files in design/img/calculator/ (PNG, landscape 4:3, 1600 px wide or more if the tool allows):
-  <project>-outside.png  <project>-room-empty.png  <project>-room-full.png     project = home, shop, factory, farm
+Sources in design/img/calculator/ (PNG or JPG, landscape, cropped to 4:3, 1600 px wide or more if the tool allows):
+  <project>-outside  <project>-room-empty  <project>-room-full     project = home, shop, factory, farm
   <project>-boxes.json   written by the integrator after looking at the full render
 Outputs in public/images/calculator/ (AVIF and WebP):
-  <project>-outside, <project>-room (the empty room), <project>-room-<appliance> (cut-outs)
+  <project>-outside, <project>-room (the empty room), <project>-room-full, <project>-room-<appliance> (cut-outs)
   The project cards are text only (name and one line from content): no card images.
 
 == COMMANDS (from the repo root, in this order) ==
 1. node scripts/images.mjs calculator
-   (outside, room. Missing sources are skipped with a message. Plain `pnpm images` does these and all other images.)
+   (outside, room, room-full. Missing sources are skipped with a message. Plain `pnpm images` does these and all other
+   images.)
 2. Write design/img/calculator/<project>-boxes.json.
-3. Once per project:
+3. Once per project (use .jpg in a path where that source is a JPG):
    node scripts/room-cut.mjs design/img/calculator/home-room-empty.png design/img/calculator/home-room-full.png design/img/calculator/home-boxes.json
    node scripts/room-cut.mjs design/img/calculator/shop-room-empty.png design/img/calculator/shop-room-full.png design/img/calculator/shop-boxes.json
    node scripts/room-cut.mjs design/img/calculator/factory-room-empty.png design/img/calculator/factory-room-full.png design/img/calculator/factory-boxes.json
    node scripts/room-cut.mjs design/img/calculator/farm-room-empty.png design/img/calculator/farm-room-full.png design/img/calculator/farm-boxes.json
-4. Paste the printed slots into that project's `slots` in src/content/calculator.ts and add `alt` to each image.
-   Set the width and height of outside and room to the sizes step 1 printed (they are smaller than the
-   placeholders if the sources are under 1600 px wide), and replace the placeholder alt text.
+4. In src/content/calculator.ts paste the printed slots into that project's `cutOuts(...)` (alt text is added from the
+   appliance name) and add "<project>-room" to SHIPPED. If step 1 printed a size other than 1194x896 for the room,
+   pass it to that shot(...) call.
 
 Options: --out dir, --name prefix (default: the empty file name without -room-empty), --width 1600, --threshold 24
 (0 to 255, how different a pixel must be to count), --blur 2 (feather), --max-outside 0.5 (percent).
@@ -93,7 +114,7 @@ appliance. All screens and lamps are switched off. No solar panels inside.
   farm-room-full:    a rustic brick pump-house room and farm rest room with a charpoy. Appliances: electric water pump
                      with motor and pipe in a corner; wall-mounted LED bulb; ceiling fan on a wooden beam; pedestal fan;
                      air cooler; refrigerator.
-Appliance ids in order of the lists (these are the `slots` in src/content/calculator.ts: change both together):
+Appliance ids in order of the lists (use these in <project>-boxes.json):
   home:    ac-15, ceiling-fan, led-bulb, tv, router, refrigerator, microwave, dispenser, washer, iron, pedestal-fan, laptop
   shop:    ac-15, ceiling-fan, led-bulb, desktop, laptop, router, freezer, refrigerator, dispenser
   factory: pedestal-fan, ceiling-fan, led-bulb, pump, air-cooler, desktop, ac-15, dispenser
@@ -107,4 +128,12 @@ same camera, framing, image size, walls, floor, furniture, shelves, beams, light
 #EEEFE9 backdrop. Do not move, redraw, restyle, crop or add anything.
 
 == LOG ==
-(none yet)
+30 Nov 2026: five renders received in ../wt-images (tool, model and retries not recorded here). Looked at each: no people
+and no readable text or brand name. To fix or accept:
+  home-room-full     tiny brand-like mark on the fridge door.
+  shop-room-full     tiny logo-like marks on the air conditioner and chest freezer; the left end of the fan beam floats
+                     unsupported; the lamp is an LED tube, not a bulb.
+  factory-room-full  fake lettering on the air cooler front (like a brand name); tiny mark on the air conditioner; the
+                     left end of the fan beam floats; LED tube, not a bulb.
+  farm-room-full     the left end of the fan beam floats.
+  home-outside       nothing found. Its central window is about x 50%, y 52%.

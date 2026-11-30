@@ -85,10 +85,12 @@ export type ProjectConfig = {
   caption: string;
   /** One plain line on the scroller card: what the project type covers, no claims. */
   description: string;
-  /** Outside view: the stage image in By bill mode (LCP for the default project). */
-  outside: ImageRef;
-  /** Empty room: the stage image in By appliances mode; cut-outs are laid over it. */
-  room: ImageRef;
+  /** Outside view: the stage image in By bill mode (LCP for the default project). null: not shipped, the stage stays empty. */
+  outside: ImageRef | null;
+  /** Room with every appliance drawn in: the By appliances stand-in while `room` or `slots` is missing. */
+  roomFull: ImageRef | null;
+  /** Empty room: with `slots`, the stage image in By appliances mode, cut-outs laid over it. */
+  room: ImageRef | null;
   /** Where the fly-in zooms to, percent of the outside image (the window). */
   windowPoint: { x: number; y: number };
   slots: RoomSlot[];
