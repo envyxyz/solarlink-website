@@ -706,17 +706,83 @@
 }
 /* Keeps the dock clear of the home indicator on phones. */
 @utility dock-safe { padding-bottom: calc(var(--spacing) * 4 + env(safe-area-inset-bottom)); }
-/* A thin connector between two step cards in a row (80rem and up, where the steps sit side by side). */
-@utility step-link {
-  @media (min-width: 80rem) {
-    &:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 100%;
-      width: calc(var(--spacing) * 4);
-      height: 1px;
-      background: var(--tone-line);
+/*
+  Steps roadmap (blocks/StepsBlock). Default: the path runs down with nodes on the left. With data-across, from 64rem it
+  winds across: --n stages on n+1 equal columns, each stage spanning two, so a node sits on its stage's centre line and the
+  next node is exactly one column (half a stage) to the right. Each .road-seg runs from its node to the next one.
+*/
+@utility steps-road {
+  .road-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--control-lg) minmax(0, 1fr);
+    column-gap: calc(var(--spacing) * 4);
+    align-content: start;
+  }
+  .road-stage:not(:last-child) { padding-bottom: calc(var(--spacing) * 8); }
+  .road-node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    align-self: start;
+    width: var(--control-lg);
+    height: var(--control-lg);
+    border: 2px solid var(--tone-ink-2);
+    border-radius: var(--r-pill);
+    background: var(--tone-surface);
+    color: var(--tone-ink);
+  }
+  .road-stage:is(:first-child, :last-child) .road-node { border-color: var(--tone-ink); background: var(--tone-ink); color: var(--tone-on-ink); }
+  .road-stage:last-child .road-node { outline: 2px solid var(--tone-ink); outline-offset: var(--spacing); }
+  .road-seg {
+    position: absolute;
+    top: var(--control-lg);
+    bottom: 0;
+    left: calc(var(--control-lg) / 2 - 1px);
+    border-left: 2px solid var(--tone-ink-2);
+    > svg { display: none; }
+  }
+  .road-text { padding-top: calc(var(--spacing) * 3); }
+
+  @media (min-width: 64rem) {
+    &[data-across] {
+      --road: calc(var(--control-lg) + var(--spacing) * 14);
+      display: grid;
+      grid-template-columns: repeat(calc(var(--n) + 1), minmax(0, 1fr));
+      grid-template-rows: auto var(--road) auto;
+      .road-stage {
+        grid-column: var(--col) / span 2;
+        grid-row: 1 / span 3;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: subgrid;
+        padding: 0;
+      }
+      .road-node { grid-area: 2 / 1; justify-self: center; }
+      .road-stage:nth-child(even) .road-node { align-self: end; }
+      .road-seg {
+        position: relative;
+        inset: auto;
+        grid-area: 2 / 1;
+        justify-self: end;
+        width: 50%;
+        margin-block: calc(var(--control-lg) / 2);
+        border: 0;
+        > svg {
+          display: block;
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: visible;
+          fill: none;
+          stroke: var(--tone-ink-2);
+          stroke-width: 2px;
+        }
+      }
+      .road-text { padding: 0 calc(var(--spacing) * 2); text-align: center; }
+      .road-stage:nth-child(odd) .road-text { grid-area: 1 / 1; align-self: end; padding-bottom: calc(var(--spacing) * 4); }
+      .road-stage:nth-child(even) .road-text { grid-area: 3 / 1; align-self: start; padding-top: calc(var(--spacing) * 4); }
     }
   }
 }

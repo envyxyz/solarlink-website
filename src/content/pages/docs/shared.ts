@@ -24,7 +24,17 @@ export const pics = {
 /** Fills the fields every doc shares. */
 export const make = (d: Omit<PageDoc, "lastmod" | "confirmed" | "source">): PageDoc => ({ ...d, lastmod: LASTMOD, confirmed: false, source: SRC });
 
-export const faq = (heading: string, rows: [string, string][]) => ({
+/** The free site survey tile in facts blocks: the value books it on WhatsApp. */
+export const freeSurvey = {
+  label: "Site survey",
+  value: "Free",
+  whatsapp: {
+    message: "Assalam o Alaikum SolarLink. I would like to book the free site survey.",
+    ariaLabel: "Free: book the free site survey on WhatsApp",
+  },
+};
+
+export const faq =(heading: string, rows: [string, string][]) => ({
   type: "faq" as const,
   heading,
   items: rows.map(([question, answer], i) => ({ id: `q${i + 1}`, question, answer })),

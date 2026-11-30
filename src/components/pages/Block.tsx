@@ -8,6 +8,8 @@ import { QuoteFormBlock } from "@/components/pages/blocks/QuoteFormBlock";
 import { ProjectsBlock } from "@/components/pages/blocks/ProjectsBlock";
 import { ShopBlock } from "@/components/pages/blocks/ShopBlock";
 import { SizingBlock } from "@/components/pages/blocks/SizingBlock";
+import { StepsBlock } from "@/components/pages/blocks/StepsBlock";
+import { FactLink } from "@/components/pages/blocks/FactLink";
 import { ToolBlock } from "@/components/pages/blocks/ToolBlock";
 import { Accordion } from "@/components/ui/Accordion";
 import { Card, CardBody } from "@/components/ui/Card";
@@ -16,6 +18,7 @@ import { icon } from "@/components/ui/icons";
 import type { PageBlock } from "@/content/pages";
 import type { PageImage } from "@/content/pages/types";
 import { cn } from "@/lib/cn";
+import { outletWhatsApp } from "@/lib/links";
 
 export type Ground = "plain" | "sunken" | "night";
 
@@ -36,7 +39,7 @@ function Pic({ image, className }: { image: PageImage; className: string }) {
   );
 }
 
-function Body({ block, featured, side }: { block: PageBlock; featured?: boolean; side?: boolean }) {
+function Body({ block, wide, featured, side }: { block: PageBlock; wide: boolean; featured?: boolean; side?: boolean }) {
   switch (block.type) {
     case "prose":
       return (
@@ -51,25 +54,27 @@ function Body({ block, featured, side }: { block: PageBlock; featured?: boolean;
     case "facts":
       return (
         <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {block.items.map((f, i) => (
-            <div key={f.label} data-reveal="" style={rise(i)} className="flex flex-col-reverse justify-end gap-2 rounded-card bg-tone-surface p-5 text-tone-ink">
-              <dt className="text-small text-tone-ink-2">{f.label}</dt>
-              <dd className={cn("tabular", f.value.length <= SHORT_VALUE ? "text-h3" : "text-title")}>{f.value}</dd>
-            </div>
-          ))}
+          {block.items.map((f, i) => {
+            const href = f.whatsapp ? outletWhatsApp("lahore", f.whatsapp.message) : null;
+            return (
+              <div key={f.label} data-reveal="" style={rise(i)} className="flex flex-col-reverse justify-end gap-2 rounded-card bg-tone-surface p-5 text-tone-ink">
+                <dt className="text-small text-tone-ink-2">{f.label}</dt>
+                <dd className={cn("tabular", f.value.length <= SHORT_VALUE ? "text-h3" : "text-title")}>
+                  {href && f.whatsapp ? (
+                    <FactLink href={href} label={f.whatsapp.ariaLabel} outlet="lahore">
+                      {f.value}
+                    </FactLink>
+                  ) : (
+                    f.value
+                  )}
+                </dd>
+              </div>
+            );
+          })}
         </dl>
       );
     case "steps":
-      return (
-        <ol className="grid gap-4 sm:grid-cols-2 xl:flex">
-          {block.items.map((s, i) => (
-            <li key={s.title} data-reveal="" style={rise(i)} className="step-link relative flex flex-col gap-2 rounded-card bg-tone-surface p-6 text-tone-ink xl:flex-1">
-              <h3 className="text-title">{s.title}</h3>
-              <p className="text-small text-tone-ink-2">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      );
+      return <StepsBlock block={block} wide={wide} />;
     case "links":
       return (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -176,7 +181,7 @@ export function Block({ block, ground, wide, featured }: { block: PageBlock; gro
   const heading = block.heading;
   const side = wide && (block.type === "prose" || block.type === "facts" || block.type === "faq");
   const h = heading && <h2 className={cn("max-w-heading", wide && !side ? "mb-8 text-h2 lg:mb-12" : "text-h3", !wide && "mb-6")}>{heading}</h2>;
-  const body = <Body block={block} featured={featured} side={side} />;
+  const body = <Body block={block} wide={wide} featured={featured} side={side} />;
   const inner = side ? (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
       <div className="lg:col-span-3 3xl:col-span-2">{h}</div>
