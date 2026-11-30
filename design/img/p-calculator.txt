@@ -2,11 +2,12 @@ SOLAR CALCULATOR IMAGES: prompts and pipeline
 Sidecar note. Prompts written 30 Nov 2026. Add under LOG for every render: tool, model, date, retries.
 
 == STATUS, 30 Nov 2026 ==
-In the repo and listed in SHIPPED: home-outside, and for all four projects the full room, the empty room
+In the repo and listed in SHIPPED: home-outside, shop-outside, factory-outside, and for all four projects the full room, the empty room
 (<project>-room) and its cut-outs (sources JPG 1200 x 896 in design/img/calculator/, rooms built at 1194x896). The room
 backdrops are close to #EEEFE9 but not flat (soft gradients and cast shadows, judged by eye, pixels not sampled), so the
 stage feathers their edges.
-Still missing: shop-outside, factory-outside, farm-outside.
+Still missing: farm-outside (agy image quota exhausted).
+shop-outside is temporary: it looks too much like a house and is to be redone.
 
 == WHAT THE STAGE SHOWS ==
 By bill: the outside render if shipped, else an empty surface (no <img>, no request).
@@ -146,3 +147,8 @@ and no readable text or brand name. To fix or accept:
                      left end of the fan beam floats; LED tube, not a bulb.
   farm-room-full     the left end of the fan beam floats.
   home-outside       nothing found. Its central window is about x 50%, y 52%.
+30 Nov 2026: shop-outside and factory-outside made by Antigravity (agy) image generation (model and retries not recorded).
+Looked at each: no people, readable text or brand name seen.
+  shop-outside       TEMPORARY, to be redone: looks too much like a house. Glass entrance about x 49%, y 61%.
+  factory-outside    glass corner front about x 55%, y 60%.
+  farm-outside       still missing: image quota exhausted.

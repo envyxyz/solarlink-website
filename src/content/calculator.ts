@@ -15,7 +15,7 @@ const SRC = "Owner decision 30 Nov 2026: starting estimate, real tariffs not yet
 const est = <T>(value: T): Fact<T> => ({ value, confirmed: false, shownAsEstimate: true, source: SRC });
 
 /** Stems whose AVIF and WebP are in public/images/calculator/. Add one after `node scripts/images.mjs calculator` has built it. */
-const SHIPPED: ReadonlySet<string> = new Set<string>(["home-outside", "home-room-full", "shop-room-full", "factory-room-full", "farm-room-full", "home-room", "shop-room", "factory-room", "farm-room"]);
+const SHIPPED: ReadonlySet<string> = new Set<string>(["home-outside", "shop-outside", "factory-outside", "home-room-full", "shop-room-full", "factory-room-full", "farm-room-full", "home-room", "shop-room", "factory-room", "farm-room"]);
 
 /** Width and height are the built file's pixels (1194 x 896 from a 1200 x 896 render). */
 const shot = (stem: string, alt: string, width = 1194, height = 896): ImageRef | null =>
@@ -132,7 +132,7 @@ export const calculatorContent: CalculatorContent = {
       "Shop or office",
       "A shop, an office or both together",
       {
-        outside: shot("shop-outside", "A shop and office building with solar panels on the roof in morning light"),
+        outside: shot("shop-outside", "A two-storey cream and brick corner building with a glass entrance, a paved forecourt and solar panels on its flat roof in morning light"),
         roomFull: shot("shop-room-full", "A cut-away shop and office with a counter, computers, air conditioner, ceiling fan, fridges and a chest freezer"),
         room: shot("shop-room", "An empty cut-away shop and office for the appliances you add"),
         slots: cutOuts([
@@ -148,14 +148,14 @@ export const calculatorContent: CalculatorContent = {
         ]),
       },
       { min: 10000, max: 500000, step: 5000, start: 100000 },
-      { x: 50, y: 58 },
+      { x: 49, y: 61 },
     ),
     project(
       "factory",
       "Factory",
       "A workshop or an industrial unit",
       {
-        outside: shot("factory-outside", "A factory with solar panels covering the roof in morning light"),
+        outside: shot("factory-outside", "A walled brick and cream factory with a glass corner front, shuttered loading doors, a paved yard and rows of solar panels on its roof in hazy morning light"),
         roomFull: shot("factory-room-full", "A cut-away workshop with a drill press, water pump, air cooler, fans, air conditioner and a desk with a computer"),
         room: shot("factory-room", "An empty cut-away workshop for the appliances you add"),
         slots: cutOuts([
@@ -170,7 +170,7 @@ export const calculatorContent: CalculatorContent = {
         ]),
       },
       { min: 50000, max: 2000000, step: 10000, start: 400000 },
-      { x: 50, y: 55 },
+      { x: 55, y: 60 },
     ),
     project(
       "farm",
