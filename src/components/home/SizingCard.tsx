@@ -1,7 +1,6 @@
 "use client";
 
 import { hero } from "@/content/home";
-import { ui } from "@/content/ui";
 import { Button, IconButton } from "@/components/ui/Button";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
@@ -17,8 +16,13 @@ import { useSizing } from "./SizingProvider";
 export const sizingSlot =
   "order-2 md:order-1 md:basis-0 md:grow-6 lg:glass lg:absolute lg:bottom-12 lg:left-12 lg:z-5 lg:w-100 lg:rounded-card lg:p-6 short:bottom-4 short:p-4";
 
+/** Lazy: the saved tool state brings the calculator's content, which must stay out of the homepage JS. */
+const loadCarry = () => import("@/components/tools/carryBill");
+
 export function SizingCard({ slot = sizingSlot }: { slot?: string }) {
-  const { mode, value, setValue, setMode, range, text, href, whatsapp } = useSizing();
+  const { config, mode, value, setValue, setMode, range, text, href, whatsapp } = useSizing();
+  const preloadCarry = () => void loadCarry();
+  const carry = () => void loadCarry().then((m) => m.carryBill(config, mode, value));
   return (
     <section id="sizing" data-island aria-label={hero.sizingLabel} className={`${slot} dock-hold scroll-mt-26`}>
       <div className="flex items-center justify-between gap-3">
@@ -31,11 +35,14 @@ export function SizingCard({ slot = sizingSlot }: { slot?: string }) {
       </p>
       <Slider label={hero.sliderLabel} valueText={text.valueText} value={value} onValueChange={setValue} min={range.min} max={range.max} step={range.step} />
       <div className="mt-2 flex items-center gap-2 short:mt-0">
-        <Button href={href} size="lg" className="min-w-0 flex-1 max-sm:px-3!">
-          {whatsapp ? hero.cta : hero.noJs.cta}
-        </Button>
+        {/* Loaded on hover, touch or focus. Saved on click, middle click and the context menu (open in a new tab). */}
+        <span className="contents" onPointerEnter={preloadCarry} onPointerDown={preloadCarry} onFocus={preloadCarry} onClickCapture={carry} onAuxClick={carry} onContextMenu={carry}>
+          <Button href={hero.calculator.href} size="lg" className="min-w-0 flex-1 max-sm:px-3!">
+            {hero.calculator.label}
+          </Button>
+        </span>
         {whatsapp && (
-          <IconButton variant="dark" size="lg" label={ui.whatsapp.openLabel} href={href} redundant>
+          <IconButton variant="dark" size="lg" label={hero.sendLabel} href={href}>
             <WhatsAppGlyph size={24} />
           </IconButton>
         )}

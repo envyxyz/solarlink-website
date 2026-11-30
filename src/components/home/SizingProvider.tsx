@@ -12,7 +12,7 @@ export type SizingConfig = {
   units: Range;
   roof: { tl: RoofPoint; tr: RoofPoint; br: RoofPoint; bl: RoofPoint };
   grid: { w: number; h: number; panelW: number; panelH: number; gap: number; cols: number; rows: number };
-  /** The Lahore WhatsApp number as shown in content, or null when it is not shown (then the CTA opens the quote page). */
+  /** The Lahore WhatsApp number as shown in content, or null when it is not shown (then WhatsApp actions give way to the quote page). */
   whatsapp: string | null;
   quoteHref: string;
 };
@@ -28,7 +28,7 @@ type Sizing = {
   maxPanels: number;
   text: { value: string; valueText: string; kw: string; panels: string; generation: string; assumptions: string };
   href: string;
-  /** False while the Lahore WhatsApp number is not shown: the CTA is then the quote link and must not say WhatsApp. */
+  /** False while the Lahore WhatsApp number is not shown: `href` is then the quote page, and the sizing card drops its WhatsApp button. */
   whatsapp: boolean;
 };
 
