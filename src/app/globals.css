@@ -407,6 +407,24 @@
   &::-webkit-scrollbar { display: none; }
   mask-image: linear-gradient(to right, transparent, black var(--edge), black calc(100% - var(--edge)), transparent);
 }
+/* A text card's backdrop photo (project hub): blurred and zoomed, under a vignette of the card's own surface so the
+   text keeps its contrast. The wrapper is decorative (aria-hidden). */
+@utility card-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  & img { width: 100%; height: 100%; object-fit: cover; filter: blur(var(--backdrop-blur)); transform: scale(var(--backdrop-zoom)); }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, color-mix(in oklab, var(--tone-surface) 55%, transparent), color-mix(in oklab, var(--tone-surface) 80%, transparent)),
+      radial-gradient(ellipse at center, transparent 35%, var(--tone-surface) 100%);
+  }
+}
 /* A snap-row inside a grid column (services): the fade and the snap inset are one gutter wide, not the page edge. */
 @utility snap-row-inset {
   --edge: var(--gutter);

@@ -17,7 +17,7 @@ type Hub = {
 const hub = (h: Hub): PageDoc =>
   make({
     path: h.path, kind: "hub", title: h.title, description: h.description, h1: h.h1, lead: h.lead, image: h.image,
-    blocks: [...(h.before ?? []), { type: "links", heading: h.heading, items: h.from.map((d) => ({ label: d.h1, text: d.lead, href: d.path, image: d.image })) }, ...(h.after ?? [])],
+    blocks: [...(h.before ?? []), { type: "links", heading: h.heading, items: h.from.map((d) => ({ label: d.h1, text: d.lead, href: d.path, image: d.image, backdrop: d.backdrop })) }, ...(h.after ?? [])],
     related: h.related,
   });
 

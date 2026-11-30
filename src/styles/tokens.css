@@ -135,6 +135,8 @@
   --glass-night-bg: rgb(11 15 10 / 0.5);
   --glass-night-edge: inset 0 1px 0 rgb(255 255 255 / 0.12);
   --glass-blur: blur(20px) saturate(1.6);
+  --backdrop-blur: 6px; /* text-card backdrop photo: soft, still recognisable */
+  --backdrop-zoom: 1.15; /* hides the blurred edge */
 
   /* motion */
   --dur-fast: 150ms;

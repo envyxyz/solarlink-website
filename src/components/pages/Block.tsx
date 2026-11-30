@@ -94,7 +94,12 @@ function Body({ block, featured }: { block: PageBlock; featured?: boolean }) {
               </li>
             ) : (
               <li key={l.href} data-reveal="" style={rise(i)} className={cn(lead && "sm:col-span-2")}>
-                <Card interactive className="card-focus relative flex h-full flex-col">
+                <Card interactive className="card-focus relative isolate flex h-full flex-col">
+                  {l.backdrop && (
+                    <div aria-hidden="true" className="card-backdrop">
+                      <Pic image={l.backdrop} className="" />
+                    </div>
+                  )}
                   <CardBody className="h-full gap-3 p-5">
                     <h3 className="text-h3">
                       <Link href={l.href} className="stretched focus-ring rounded-input">
@@ -102,7 +107,7 @@ function Body({ block, featured }: { block: PageBlock; featured?: boolean }) {
                       </Link>
                     </h3>
                     <p className="text-small text-tone-ink-2">{l.text}</p>
-                    <ArrowRight {...icon} className="mt-auto transition-transform dur ease-out group-hover:translate-x-1" />
+                    <ArrowRight {...icon} className="mt-auto self-end transition-transform dur ease-out group-hover:translate-x-1" />
                   </CardBody>
                 </Card>
               </li>

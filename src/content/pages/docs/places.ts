@@ -1,7 +1,7 @@
 import { outlets } from "@/content";
 import type { OutletSlug } from "@/content";
 import { show } from "@/lib/facts";
-import { faq, make } from "./shared";
+import { faq, make, pics } from "./shared";
 import type { PageBlock, PageDoc } from "../types";
 
 /*
@@ -296,6 +296,7 @@ export const projectDocs: PageDoc[] = rows.map((r) => {
   const withSuffix = `${noSuffix} | SolarLink`;
   return make({
     path: `/projects/${r.slug}/`, kind: "project",
+    backdrop: r.kind === "Farm" ? pics.farms : r.kind === "Commercial" ? pics.business : pics.homes,
     title: withSuffix.length < 60 ? withSuffix : noSuffix,
     description: `Draft: a ${kw} kW ${mode} ${kind} solar system at ${r.place}, ${r.city}. Size and type from the old site; photos, bills and equipment await the owner.`,
     h1: `${kw} kW ${mode} solar, ${r.place}, ${r.city}`,

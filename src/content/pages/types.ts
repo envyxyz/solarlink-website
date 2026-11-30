@@ -14,7 +14,7 @@ export type PageBlock =
   | { type: "prose"; heading?: string; paragraphs: string[] }
   | { type: "facts"; heading: string; items: { label: string; value: string }[] }
   | { type: "steps"; heading: string; items: { title: string; text: string }[] }
-  | { type: "links"; heading?: string; items: { label: string; text: string; href: string; image?: PageImage }[] }
+  | { type: "links"; heading?: string; items: { label: string; text: string; href: string; image?: PageImage; backdrop?: PageImage }[] }
   | { type: "gallery"; heading?: string; images: PageImage[] }
   | { type: "faq"; heading: string; items: { id: string; question: string; answer: string }[] }
   /* Richer blocks (18 Nov 2026 night run): each one reuses a home component. */
@@ -49,6 +49,8 @@ export type PageDoc = {
   /** Date the content last changed (YYYY-MM-DD). Feeds the sitemap. */
   lastmod: string;
   image?: PageImage;
+  /** Decorative blurred photo behind a text card in hub lists (no real photo yet). */
+  backdrop?: PageImage;
   blocks: PageBlock[];
   /** Links to other built pages, by their final URL. */
   related?: { label: string; href: string }[];
