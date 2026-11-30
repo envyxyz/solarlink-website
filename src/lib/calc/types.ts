@@ -117,13 +117,17 @@ export type CalculatorContent = {
     billLabel: string;
     billInputLabel: string;
     appliancesLabel: string;
-    hoursLabel: string;
+    dayHoursLabel: string;
+    nightHoursLabel: string;
+    /** {label}, {name}: an hours field's accessible name. */
+    hoursName: string;
     systemLabel: string;
     /** Heading of the last group: the result (phones) and the WhatsApp button. */
     summaryLabel: string;
     systems: SystemOption[];
     /** {kwh} */
     batteryLine: string;
+    noBatteryLine: string;
     periods: { day: string; month: string; year: string };
     periodLabel: string;
     /** Noun for the WhatsApp text and aria: day, month, year. */

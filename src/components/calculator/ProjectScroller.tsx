@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { IconButton } from "@/components/ui/Button";
 import { icon } from "@/components/ui/icons";
 import { calculatorContent } from "@/content/calculator";
@@ -111,8 +111,8 @@ export function ProjectScroller({ heading, value, onValueChange }: ProjectScroll
               <label
                 key={p.id}
                 className={cn(
-                  "choice-card press relative flex min-h-32 w-52 shrink-0 cursor-pointer snap-start flex-col gap-1 rounded-card border-2 p-5",
-                  selected ? "border-tone-ink bg-lime-wash" : "border-transparent bg-tone-surface",
+                  "choice-card press relative flex min-h-32 w-52 shrink-0 cursor-pointer snap-start flex-col gap-1 rounded-card border p-5",
+                  selected ? "border-accent-line bg-accent-tint" : "border-transparent bg-tone-surface",
                 )}
               >
                 <input
@@ -126,15 +126,7 @@ export function ProjectScroller({ heading, value, onValueChange }: ProjectScroll
                   aria-describedby={textId}
                   className="sr-only"
                 />
-                {/* The tick and the dark edge mark the choice without relying on colour. The row is kept when empty, so cards line up. */}
-                <span aria-hidden className="mb-2 flex h-6 justify-end">
-                  {selected && (
-                    <span className="flex size-6 items-center justify-center rounded-pill bg-tone-ink text-tone-on-ink">
-                      <Check {...icon} />
-                    </span>
-                  )}
-                </span>
-                <span id={nameId} className="whitespace-nowrap text-control text-tone-ink">
+                <span id={nameId} className={cn("whitespace-nowrap text-control text-tone-ink", selected ? "font-bold" : "font-normal")}>
                   {p.label}
                 </span>
                 <span id={textId} className="text-small text-tone-ink-2">
