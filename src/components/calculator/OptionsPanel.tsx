@@ -8,6 +8,7 @@ import { ApplianceList } from "./ApplianceList";
 import { BillInput } from "./BillInput";
 import { useCalc } from "./CalcProvider";
 import { ProjectScroller } from "./ProjectScroller";
+import { ResultTiles } from "./ResultTiles";
 import { SummaryButton } from "./SummaryButton";
 import { SystemTypeCards } from "./SystemTypeCards";
 
@@ -42,6 +43,10 @@ export function OptionsPanel() {
       </div>
       {state.mode === "bill" ? <BillInput value={state.bill} range={project.bill} onValueChange={(bill) => set({ bill })} /> : <ApplianceList />}
       <SystemTypeCards value={state.system} batteryKwh={result.batteryKwh} onValueChange={(system) => set({ system })} />
+      {/* Phones: the sticky strip holds one headline tile, so the full result and its period toggle sit here, above the button. */}
+      <div className="lg:hidden">
+        <ResultTiles variant="full" />
+      </div>
       {/* A direct child of the column, so the button can stick to the window bottom on phones until the options end. */}
       <SummaryButton />
       <p className="-mt-3 text-caption text-tone-ink-2">{copy.disclaimer}</p>

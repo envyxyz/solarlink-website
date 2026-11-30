@@ -18,7 +18,7 @@ export type CalcStageProps = {
 /** The look an outside image rests in after it has flown into the window: scaled about the window and the window moved to the middle. */
 function flyPose(point: ProjectConfig["windowPoint"]): Pose {
   const { x, y } = point;
-  const scale = Math.max(motion.flyScale,50 / Math.min(x, 100 - x), 50 / Math.min(y, 100 - y));
+  const scale = Math.max(motion.flyScale, 50 / Math.min(x, 100 - x), 50 / Math.min(y, 100 - y));
   return { opacity: 0, transform: `translate(${50 - x}%, ${50 - y}%) scale(${scale})` };
 }
 
@@ -92,8 +92,12 @@ export function CalcStage({ variant }: CalcStageProps) {
       data-variant={variant}
       data-project={project}
       data-mode={mode}
-      className={`relative isolate overflow-hidden rounded-stage bg-sunken ${full ? "" : "aspect-21/9"}`}
-      style={full ? { aspectRatio: `${base.outside.width} / ${base.outside.height}` } : undefined}
+      className={`relative isolate overflow-hidden rounded-stage bg-sunken ${full ? "mx-auto" : "aspect-21/9"}`}
+      style={
+        full
+          ? { aspectRatio: `${base.outside.width} / ${base.outside.height}`, width: `min(100cqw, ${(100 * base.outside.width) / base.outside.height}cqh)` }
+          : undefined
+      }
     >
       {projects
         .filter((p) => seen.out.includes(p.id))
@@ -118,11 +122,12 @@ export function CalcStage({ variant }: CalcStageProps) {
             <RoomScene project={p} appliances={state.appliances} />
           </Layer>
         ))}
-      {full && (
-        <p className="glass text-caption absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-pill px-4 py-2 whitespace-nowrap text-ink" aria-live="polite">
-          {caption}
-        </p>
-      )}
+      <p
+        className={`glass text-caption absolute left-1/2 z-10 -translate-x-1/2 rounded-pill whitespace-nowrap text-ink ${full ? "bottom-4 px-4 py-2" : "bottom-2 px-3 py-1"}`}
+        aria-live="polite"
+      >
+        {caption}
+      </p>
     </div>
   );
 }

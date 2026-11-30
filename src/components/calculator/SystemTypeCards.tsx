@@ -32,7 +32,7 @@ export function SystemTypeCards({ value, onValueChange, batteryKwh }: SystemType
               key={o.id}
               className={cn(
                 "press relative flex min-h-control-lg cursor-pointer flex-col gap-1 rounded-card border-2 p-4 text-tone-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tone-ink",
-                on ? "border-tone-ink bg-tone-surface shadow-float" : "border-transparent bg-tone-sunken",
+                on ? "border-tone-ink bg-tone-surface" : "border-transparent bg-tone-surface",
               )}
             >
               <input type="radio" name={name} value={o.id} checked={on} onChange={() => onValueChange(o.id)} className="sr-only" />

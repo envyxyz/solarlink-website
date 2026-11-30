@@ -449,3 +449,26 @@ Still says head office, pending the client's answer on Lahore: the Lahore outlet
 - Nav order is Shop, Services, Projects, Resources, Outlets. Services (five service pages and All services) and Outlets (Lahore, Islamabad, Sargodha and All outlets) are dropdowns like Resources; children live in `src/content/nav.ts` as plain strings.
 - Footer outlets: three columns aligned by subgrid over five rows (city, "Company outlet", one-line `footerAddress`, one 03 mobile number, hours). Never "Head office" there. Lahore's address is about 415 px wide at 15 px, so it wraps below roughly 1440 px (column about 373 px at 1280); the rows stay aligned either way.
 - Not run: build, screenshots. Next: Ameer to check nav and footer at 1280 and 390.
+
+## 30 Nov 2026: immersive solar calculator (calculator-v2, QA)
+
+Built (branch `calculator-v2`, plan of 30 Nov 2026, contract `docs/handover/calculator-contract.md`): `/solar-calculator/` is a split screen. Desktop: sticky left column with three result tiles (estimated bill saving, energy generated, kW and panels), a Per day / month / year toggle and the stage (outside image by bill, fly-in to the room by appliances, cut-outs and quantity badge); right column with project scroller, city (nine cities, each mapped to an outlet), By bill / By appliances, bill slider or appliance steppers, On-grid / Hybrid with battery size, "Get summary on WhatsApp" and the estimate disclaimer. Phones: compact sticky strip (stage, caption, saving tile), the full tiles above the sticky WhatsApp button. Maths in `src/lib/calc/estimate.ts` (checked by `scripts/calc-check.mjs` in `build`), state shared with the other tools in `solarlink.tools.v2`. Rupee saving is the owner exception in `CLAUDE.md` rule 9.
+
+QA fixes:
+- Phones never showed energy, kW, panels or the period toggle (only the saving tile): the full tiles now sit above the summary button under 64rem. The compact strip shows the caption pill too.
+- Result figures spilled out of their tiles (up to 151 px at 1440): saving is now a full-width headline tile, the other two side by side, figures at `h3` (saving `figure-compact` from 80rem). New test checks the longest figure at both widths.
+- The sticky columns never stuck: `Stage` had `overflow: hidden`, which made it the sticky container. It is now `overflow: clip` (same look); this also makes the tool result card sticky as DESIGN.md intended. The stage now shrinks to fit the sticky column on short windows (size container), keeping its ratio.
+- Selected system card used the float shadow on a resting card, and the bill and unselected system cards were sunken on the sunken stage (invisible): both now `--surface`; selection is the ink border and the tick.
+- Tests: radios were clicked through their visually hidden input (the label intercepted every click), the hidden duplicate stage was picked, phones' short mode label was ignored, and the badge test used an AC that the home room does not show. Fixed to click labels, take the visible copy, use the width's label and the room's own AC; `open()` now waits for hydration. No assertion was removed.
+
+Results (preview build, `out/`):
+- `pnpm test:e2e`: 113 passed, 1 failed. `calculator.spec.ts` 20 of 20 at 390 and 1440, including axe light and dark, reduced motion and the new layout test (100 of 100 on `--repeat-each=5`). The failure is `nav.spec.ts` (Tab reaches 12 of 21 nav links): the dropdown children are hover and focus only since the nav change on `next-main`; this branch does not touch the nav. `@playwright/test` and `@axe-core/playwright` were not installed in `tests/` and `npm ci` there was refused, so the run used local shims over the site's `playwright@1.65.1` and `axe-core@4.14.0` (gitignored `tests/node_modules`).
+- `pnpm build` (production, all checks), `pnpm typecheck`, `pnpm lint` (3 old warnings in `worker/index.ts`): pass. Homepage JS 157.6 KB of 182.0 KB.
+- `pnpm lhci`: not run. Its paths do not include `/solar-calculator/` and `@lhci/cli` is not installed (same refusal).
+
+Open:
+- The 12 calculator renders do not exist, so every calculator image 404s. Until they do, the stage is an empty well and the broken images show their alt text (they fail before hydration, so the clip-away handler never runs). Steps for when they arrive are in `design/img/p-calculator.txt` and the integrator notes: run `scripts/images.mjs calculator`, `room-cut.mjs` per room, paste slots and real sizes into `src/content/calculator.ts`, check each `windowPoint`.
+- `copy.cappedNote` is unused: `maxPanels` is the home roof grid (40 panels), so most shop and factory bills count as capped. Decide a per-project cap before showing it.
+- The FAQ "The system size does not change with the city" holds only while every city's rate is 50.
+- Lighthouse on `/solar-calculator/` once the images exist (LCP is the outside image).
+- Next: Ameer checks 1440 and 390, light and dark, then merge to `next-main`.

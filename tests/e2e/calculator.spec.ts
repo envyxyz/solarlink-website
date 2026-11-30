@@ -32,10 +32,13 @@ const cityOf = (id: CityId) => {
   return found;
 };
 
-const labelled = (page: Page, name: string): Locator => page.getByLabel(name, { exact: true }).first();
-// Scroller, mode and period controls may be radios or buttons: accept either.
+// The shell renders a compact strip (phones) and a full stage (desktop) and hides one with CSS: take the one on screen.
+const labelled = (page: Page, name: string): Locator => page.getByLabel(name, { exact: true }).filter({ visible: true }).first();
+const radio = (page: Page, name: string): Locator => page.getByRole("radio", { name, exact: true });
+// Scroller, mode and period controls may be radios or buttons. A radio is visually hidden inside its label, so the label
+// is what a visitor clicks and what must be 44px; a button is its own target.
 const choice = (page: Page, name: string): Locator =>
-  page.getByRole("radio", { name, exact: true }).or(page.getByRole("button", { name, exact: true }));
+  page.locator("label").filter({ has: radio(page, name) }).or(page.getByRole("button", { name, exact: true }));
 const billField = (page: Page) => page.getByRole("spinbutton", { name: c.copy.billInputLabel, exact: true });
 const billSlider = (page: Page) => page.getByRole("slider", { name: c.aria.billSlider, exact: true });
 const citySelect = (page: Page) => page.getByRole("combobox", { name: c.copy.cityLabel, exact: true });
@@ -44,7 +47,15 @@ const addOneButton = (page: Page, id: ApplianceId) =>
 const summaryLink = (page: Page) => page.getByRole("link", { name: c.copy.summaryButton, exact: true });
 const quantityBadge = (page: Page, n: number) => {
   const label = fill(c.copy.quantityBadge, { n });
-  return page.getByText(label, { exact: true }).or(page.getByLabel(label, { exact: true }));
+  return page.getByText(label, { exact: true }).or(page.getByLabel(label, { exact: true })).filter({ visible: true });
+};
+// The stage caption pill ("Home, by bill") on the stage that is on screen.
+const caption = (page: Page, project: string) =>
+  page.getByText(fill(c.copy.caption, { project, mode: c.copy.modeWord.bill }), { exact: true }).filter({ visible: true });
+const roomAc =(id: ProjectType): ApplianceId => {
+  const slot = projectOf(id).slots.find((s) => s.appliance.startsWith("ac-"));
+  if (!slot) throw new Error(`The ${id} room shows no AC`);
+  return slot.appliance;
 };
 
 // Opacity of the image with this alt, multiplied up the tree (crossfades animate opacity on a parent too). 0 when not mounted.
@@ -66,6 +77,8 @@ const boxOf = async (loc: Locator) => {
 async function open(page: Page) {
   await page.goto(PATH, { waitUntil: "networkidle" });
   await expect(labelled(page, c.aria.options)).toBeVisible();
+  // Hydrated: the scroller's "next" arrow is shown by an effect, so it is visible only once the island runs.
+  await expect(page.getByRole("button", { name: c.copy.scrollNext, exact: true })).toBeVisible();
 }
 
 async function expectNoAxeViolations(page: Page) {
@@ -75,6 +88,8 @@ async function expectNoAxeViolations(page: Page) {
 
 for (const width of WIDTHS) {
   const height = width > 500 ? 900 : 844;
+  // SegmentedControl shows (and names) an option's short label under 40rem.
+  const modeName = (m: keyof typeof c.copy.modes) => (width < 640 ? (c.copy.modes[m].short ?? c.copy.modes[m].label) : c.copy.modes[m].label);
 
   test.describe(`calculator at ${width}px`, () => {
     test.use({ viewport: { width, height } });
@@ -88,6 +103,32 @@ for (const width of WIDTHS) {
 
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow).toBeLessThanOrEqual(0);
+    });
+
+    test("layout: result figures fit their tiles and the stage stays on screen while the options scroll", async ({ page }) => {
+      await open(page);
+      // Largest figures: the top bill of the biggest project, per year.
+      const big = [...c.projects].sort((a, b) => b.bill.max - a.bill.max)[0];
+      await choice(page, big.label).click();
+      await billField(page).fill(String(big.bill.max));
+      await billField(page).press("Tab");
+      await choice(page, c.copy.periods.year).click();
+      await page.waitForTimeout(600); // let the digits finish rolling
+      const spill = await page.evaluate(() =>
+        [...document.querySelectorAll("[data-variant] .tabular")]
+          .filter((el) => (el as HTMLElement).offsetParent !== null)
+          .map((el) => el.scrollWidth - el.clientWidth)
+          .filter((d) => d > 1),
+      );
+      expect(spill).toEqual([]);
+
+      // Sticky: with the long appliance list, scrolled 400px into the options, the stage is still inside the window.
+      await choice(page, modeName("appliances")).click();
+      await labelled(page, c.aria.options).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + 400));
+      await page.waitForTimeout(300);
+      const stage = await boxOf(labelled(page, c.aria.stage));
+      expect(stage.y).toBeGreaterThanOrEqual(0);
+      expect(stage.y + stage.height).toBeLessThanOrEqual(height);
     });
 
     test("targets: options buttons, period toggle and summary link are at least 44px", async ({ page }) => {
@@ -108,7 +149,7 @@ for (const width of WIDTHS) {
       await open(page);
       for (const p of c.projects) {
         await choice(page, p.label).click();
-        await expect(page.getByText(fill(c.copy.caption, { project: p.label, mode: c.copy.modeWord.bill }), { exact: true })).toBeVisible();
+        await expect(caption(page, p.label)).toBeVisible();
         await expect.poll(() => effectiveOpacity(page, p.outside.alt)).toBeGreaterThan(0.99);
         for (const other of c.projects) {
           if (other.id === p.id) continue;
@@ -120,9 +161,9 @@ for (const width of WIDTHS) {
     test("project scroller moves with the arrow keys", async ({ page }) => {
       await open(page);
       const [first, second] = c.projects;
-      await choice(page, first.label).focus();
+      await radio(page, first.label).focus();
       await page.keyboard.press("ArrowRight");
-      await expect(page.getByText(fill(c.copy.caption, { project: second.label, mode: c.copy.modeWord.bill }), { exact: true })).toBeVisible();
+      await expect(caption(page, second.label)).toBeVisible();
       await expect.poll(() => effectiveOpacity(page, second.outside.alt)).toBeGreaterThan(0.99);
     });
 
@@ -150,17 +191,19 @@ for (const width of WIDTHS) {
 
     test("by appliances: one AC then a second shows the 2 badge and the room", async ({ page }) => {
       await open(page);
-      const ac = applianceOf("ac-1");
+      // The AC the home room picture shows (only an appliance with a room slot gets a cut-out and a badge).
+      const acId = roomAc("home");
+      const ac = applianceOf(acId);
       const room = projectOf("home").room;
       const outside = projectOf("home").outside;
 
-      await choice(page, c.copy.modes.appliances.label).click();
+      await choice(page, modeName("appliances")).click();
       await expect.poll(() => effectiveOpacity(page, room.alt)).toBeGreaterThan(0.99);
       await expect.poll(() => effectiveOpacity(page, outside.alt)).toBeLessThan(0.01);
 
-      await addOneButton(page, "ac-1").click();
+      await addOneButton(page, acId).click();
       await expect(quantityBadge(page, 2)).toHaveCount(0);
-      await addOneButton(page, "ac-1").click();
+      await addOneButton(page, acId).click();
       await expect(quantityBadge(page, 2)).toBeVisible();
       await expect(labelled(page, c.aria.applianceList)).toContainText(ac.name);
     });
@@ -175,7 +218,7 @@ for (const width of WIDTHS) {
       const r = estimate(state, estimateConstants());
 
       await citySelect(page).selectOption({ value: city.id });
-      await choice(page, c.copy.modes.appliances.label).click();
+      await choice(page, modeName("appliances")).click();
       await addOneButton(page, "ac-1").click();
       await addOneButton(page, "ac-1").click();
 
@@ -207,7 +250,7 @@ for (const width of WIDTHS) {
         await page.emulateMedia({ colorScheme: scheme });
         await open(page);
         await expectNoAxeViolations(page);
-        await choice(page, c.copy.modes.appliances.label).click();
+        await choice(page, modeName("appliances")).click();
         await expect(labelled(page, c.aria.roomScene)).toBeAttached();
         await expectNoAxeViolations(page);
       }
@@ -224,13 +267,14 @@ for (const width of WIDTHS) {
             document.getAnimations().map((a) => a.effect?.getComputedTiming().duration).filter((d): d is number => typeof d === "number"),
           );
 
-        await choice(page, c.copy.modes.appliances.label).click();
+        await choice(page, modeName("appliances")).click();
         durations.push(...(await sample()));
         await expect.poll(() => effectiveOpacity(page, projectOf("home").room.alt)).toBeGreaterThan(0.99);
 
         await choice(page, projectOf("shop").label).click();
         durations.push(...(await sample()));
-        await addOneButton(page, "ac-1").click();
+        // An appliance the shop room shows, so a cut-out animates too.
+        await addOneButton(page, roomAc("shop")).click();
         durations.push(...(await sample()));
 
         expect(durations.every((d) => d <= REDUCED_MAX_MS)).toBe(true);

@@ -26,7 +26,8 @@ export function CalculatorShell({ options }: CalculatorShellProps) {
       <div className="grid gap-6 lg:grid-cols-2 lg:items-start lg:gap-8">
         <section aria-label={aria.stage} className="flex min-h-0 flex-col gap-4 max-lg:hidden lg:sticky lg:top-0 lg:h-svh lg:pt-28 lg:pb-6">
           <ResultTiles variant="full" />
-          <div className="min-h-0 flex-1">
+          {/* A size container: the stage keeps its ratio and fits what the column has left under the tiles. */}
+          <div className="min-h-0 flex-1" style={{ containerType: "size" }}>
             <CalcStage variant="full" />
           </div>
         </section>

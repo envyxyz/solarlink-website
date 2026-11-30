@@ -39,7 +39,8 @@ export function Stage({
   const panel = (
       <Tag
         className={cn(
-          "relative isolate overflow-hidden rounded-stage",
+          // clip, not hidden: it clips the same but is no scroll container, so `position: sticky` inside a stage follows the window.
+          "relative isolate overflow-clip rounded-stage",
           variant === "night" && "night bg-night",
           variant === "sunken" && "bg-sunken",
           variant === "image" && "bg-sunken",
