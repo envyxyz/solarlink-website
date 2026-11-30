@@ -9,7 +9,10 @@ const art = (slug: string, title: string, description: string, h1: string, lead:
 
 const sources = (items: string[]): PageDoc["blocks"][number] => ({ type: "prose", heading: "Sources", paragraphs: items });
 
-const growatt = art(
+// scripts/check-content.mjs reads the source line: it clears the claims the fact sheet states.
+const sheet = (d: PageDoc): PageDoc => ({ ...d, lastmod: "2026-11-30", source: "Client fact sheet, 30 Nov 2026; manufacturer facts name their own source in the text" });
+
+const growattPost = art(
   "growatt-vs-fronus-inverter-comparison",
   "Growatt vs Fronus Inverter: Specs Compared | SolarLink",
   "Growatt vs Fronus inverter, compared on published datasheet facts: type, protection rating, grid certification, battery support and warranty terms in Pakistan.",
@@ -19,7 +22,7 @@ const growatt = art(
     { type: "prose", heading: "Start with the job, not the brand", paragraphs: [
       "Growatt and Fronus are not really competing for the same job. Growatt is a Chinese manufacturer whose catalogue is built around grid-tied string inverters, with hybrid and off-grid lines beside them. Fronus is a brand sold in Pakistan whose catalogue, by its own description, centres on hybrid and off-grid inverters tuned for load-shedding. A buyer who wants net metering and a buyer who wants backup through long outages are often shopping for different machines, even when both walk into the same shop and ask about \"an inverter\".",
       "So the useful question is not which name is better. It is which product, in which capacity, does the thing you need, and whether the paperwork behind it will survive your electricity company's inspection. This post compares the two on published datasheet and manual facts only. We have not tested either brand, and we say nothing here about price lists, which change weekly.",
-      "One boundary first. Brand names appear because buyers search for them. Nothing in this article says SolarLink holds a dealer or authorised status with either company, and nothing in it ranks one above the other.",
+      "One boundary first. Brand names appear because buyers search for them. SolarLink sells both: we are an authorised distributor for Fronus, and a Growatt Platinum Partner 2026. Nothing in this article ranks one above the other.",
     ] },
     { type: "facts", heading: "At a glance, from the manufacturers' documents", items: [
       { label: "Growatt on-grid string range", value: "MIN, MOD, MID and MAC series; the MID 17-25KTL3-X lists 98.75% maximum efficiency and IP66 protection (Growatt datasheet, 2024)" },
@@ -53,7 +56,7 @@ const growatt = art(
       { title: "Who repairs it, and do they replace or repair?", text: "Read the warranty card. Find out where the repair centre is, whether parts are stocked locally and how long a claim usually takes." },
     ] },
     { type: "prose", heading: "Warranty and support, honestly", paragraphs: [
-      "Warranty length is the easiest number to compare and the easiest to over-read. Growatt's published policy for on-grid units is five years standard, with extensions to ten sold as add-ons (Growatt warranty policy, 2024). Fronus's warranty card, as consulted, gives one to two years through local distributors (2024). Those are manufacturer documents for particular products and may differ for the model you are quoted.",
+      "Warranty length is the easiest number to compare and the easiest to over-read. Growatt's published policy for on-grid units is five years standard, with extensions to ten sold as add-ons (Growatt warranty policy, 2024). Fronus's warranty card, as consulted, gives one to two years through local distributors (2024). Those are manufacturer documents for particular products and may differ for the model you are quoted. On the inverters SolarLink supplies, IP20 and IP21 units carry 2 years on parts, and IP65 and IP66 units carry a 5-year replacement warranty.",
       "Length is only half the picture. Ask what happens during a claim. A warranty that replaces a faulty unit from stock in your city is worth more than a longer one that sends the unit away for weeks. A warranty held by the importer is worth only as much as the importer's continued existence. Neither is a reason to skip a brand; both are reasons to ask before buying.",
       "Whatever you choose, keep the invoice, the serial number and a photo of the label. They are what a claim runs on.",
     ] },
@@ -67,7 +70,7 @@ const growatt = art(
       ["Can a Fronus inverter export electricity to the grid?", "Some hybrid inverters can; many entry models are designed for off-grid or UPS-style operation and do not hold grid-interactive certificates. Ask for the certificate for your model. If the distribution company's lab will not accept it, the unit cannot be net metered."],
       ["Which inverter copes better with heavy load-shedding?", "That depends on the model, the battery and the load, not the brand name. Hybrid inverters with a battery keep the house running in an outage. Plain on-grid inverters switch off by design. Dual AC output helps protect a small battery from heavy loads."],
       ["Is an IP21 inverter safe to use in Punjab?", "It is designed for indoor use. Mount it in a clean, ventilated room out of direct sun and clean its dust filter. Do not hang it on an exposed roof wall; IP65 or IP66 units are built for that."],
-      ["Does SolarLink sell Growatt or Fronus?", "This post makes no statement about brands we stock. Ask us on WhatsApp which inverter we would specify for your site and why."],
+      ["Does SolarLink sell Growatt or Fronus?", "Yes, SolarLink sells both. We are an authorised distributor for Fronus, and a Growatt Platinum Partner 2026. Ask us on WhatsApp which inverter we would specify for your site and why."],
     ]),
     sources([
       "Growatt New Energy, \"Growatt MID 17-25KTL3-X datasheet\", 2024. ginverter.com/datasheets",
@@ -83,6 +86,7 @@ const growatt = art(
   ],
   [["Inverters", "/products/inverters/"], ["Hybrid systems", "/solar-systems/hybrid/"], ["On-grid systems", "/solar-systems/on-grid/"], ["Net metering mistakes", "/blog/net-metering-common-mistakes-pakistan/"]],
 );
+const growatt = sheet(growattPost);
 
 const sizing = art(
   "how-to-size-solar-system-pakistan",

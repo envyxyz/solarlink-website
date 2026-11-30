@@ -185,12 +185,12 @@ const COPY: Record<OutletSlug, Copy> = { lahore: L, islamabad: I, sargodha: S };
 export const outletDocs: PageDoc[] = outlets.map((o) => {
   const c = COPY[o.slug];
   const phones = show(o.phones);
-  const wa = show(o.whatsapp);
+  const wa = [o.whatsapp, o.altWhatsapp].flatMap((f) => (f && show(f)) || []).join(", ");
   const hours = show(o.hours);
   const address = show(o.addressLines);
   const area = show(o.area);
   const faqRows = c.qa.map(([q, a]) => [q, a] as [string, string]);
-  return make({
+  const doc = make({
     path: o.path, kind: "outlet",
     title: c.title,
     description: c.description,
@@ -229,6 +229,8 @@ export const outletDocs: PageDoc[] = outlets.map((o) => {
       ...(o.slug === "lahore" ? [{ label: "LESCO application guide", href: "/blog/net-metering-lesco-application-guide/" }] : []),
     ],
   });
+  // Islamabad and Sargodha changed on 30 Nov 2026 (postcode, second WhatsApp).
+  return o.slug === "lahore" ? doc : { ...doc, lastmod: "2026-11-30" };
 });
 
 /* ---------------------------------------------------------------- projects */

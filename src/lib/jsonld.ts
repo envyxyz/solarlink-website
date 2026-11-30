@@ -17,6 +17,8 @@ const strip = <T extends Record<string, unknown>>(o: T) =>
 
 export function organizationLd() {
   const sameAs = business.socials.map((s) => show(s)?.url).filter(Boolean);
+  const team = show(business.teamSize);
+  const founder = show(business.contactPerson);
   return strip({
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -27,6 +29,10 @@ export function organizationLd() {
     description: show(business.descriptions.short),
     legalName: show(business.legalName),
     email: show(business.email),
+    foundingDate: show(business.established)?.toString(),
+    numberOfEmployees: team ? { "@type": "QuantitativeValue", minValue: team.min, maxValue: team.max } : undefined,
+    award: show(business.awards) ?? undefined,
+    founder: founder ? strip({ "@type": "Person", name: founder, jobTitle: show(business.contactRole) }) : undefined,
     sameAs: sameAs.length ? sameAs : undefined,
   });
 }

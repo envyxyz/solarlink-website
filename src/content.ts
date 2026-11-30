@@ -45,6 +45,8 @@ export type Outlet = {
   postcode: Fact<string>;
   phones: Fact<string[]>;
   whatsapp: Fact<string>;
+  /** A second WhatsApp number, listed on the outlet page only; buttons use `whatsapp`. */
+  altWhatsapp?: Fact<string>;
   hours: Fact<string>;
   /** The part of town, for the short area line on the homepage. */
   area: Fact<string>;
@@ -87,9 +89,10 @@ export const outlets: Outlet[] = [
     addressLines: ok(["House No. 514, North Service Road", "Sector I-14/3", "Islamabad"], "Client, on WhatsApp, 16 Nov 2026"),
     footerAddress: ok("House No. 514, North Service Road, Sector I-14/3", "Client, on WhatsApp, 16 Nov 2026"),
     area: ok("I-14", "Client, on WhatsApp, 16 Nov 2026 (Sector I-14/3)"),
-    postcode: web("44000"),
+    postcode: ok("44000", SHEET),
     phones: ok(["051-5204555", "0339-3555000"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),
-    whatsapp: ok("0339-3555111", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)" + ". Second WhatsApp 0323-5551795"),
+    whatsapp: ok("0339-3555111", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    altWhatsapp: ok("0323-5551795", SHEET),
     hours: hoursFriOff(),
     geo: noGeo(),
     mapUrl: noMap(),
@@ -103,7 +106,7 @@ export const outlets: Outlet[] = [
     addressLines: ok(["Block No. 05, Aslahy Wali Gali", "Near Company Bagh", "Sargodha"], "Client, on WhatsApp, 16 Nov 2026"),
     footerAddress: ok("Block No. 05, Aslahy Wali Gali, Near Company Bagh", "Client, on WhatsApp, 16 Nov 2026"),
     area: ok("Company Bagh", "Client, on WhatsApp, 16 Nov 2026 (near Company Bagh)"),
-    postcode: web("40100"),
+    postcode: ok("40100", SHEET),
     phones: ok(["048-3720111", "0313-7084973"], "Client, on WhatsApp, 30 Nov 2026 (company outlet numbers)"),
     whatsapp: ok("0313-7084973", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
     hours: hoursFriOff(),
@@ -120,11 +123,17 @@ export const business = {
   legalName: todo(),
   ntn: todo(),
   founded: ok(2018, "Client fact sheet, 30 Nov 2026: in the solar business since 2018; company established 2023"),
-  teamSize: ok("26 to 50 people", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+  established: ok(2023, SHEET),
+  /** The registered entities. Which one is the trading name is still open, so legalName stays a placeholder. */
+  entities: ok(["Solarlink (sole proprietor)", "Solarlink SMC PVT LTD", "Solarlink PVT LTD"], SHEET),
+  registeredWith: ok("SECP and FBR", SHEET),
+  teamSize: ok({ min: 26, max: 50 }, SHEET),
+  awards: ok(["FAKT Exhibition shield, 10 to 12 March 2023", "FAKT Exhibition shield, 27 to 29 February 2024", "Growatt Platinum Partner 2026"], SHEET),
   domain: ok("solarlink.com.pk", "Business Profile, Identity"),
   siteUrl: ok("https://solarlink.com.pk", "Business Profile, Identity (apex, https)"),
   email: ok("info@solarlink.com.pk", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
   contactPerson: ok("Abdul Gaffar", `${AMEER}. Managing Director and co-founder (client fact sheet, 30 Nov 2026)`),
+  contactRole: ok("Managing Director and co-founder", SHEET),
   ga4Id: web("G-50GMQWKL7R", "docs/PRD.md open question 10: confirm the client owns this property"),
   locale: "en-PK",
   socials: [
@@ -166,7 +175,7 @@ export const services: Service[] = [
   { slug: "residential-solar", title: "Solar for homes", short: "Home systems, sized to your bill, supplied and installed.", path: "/services/residential-solar/", confirmed: true, source: AMEER },
   { slug: "commercial-solar", title: "Solar for business", short: "Shops, offices and commercial sites.", path: "/services/commercial-solar/", confirmed: true, source: AMEER },
   { slug: "industrial-solar", title: "Solar for industry", short: "Factories and large-scale plants.", path: "/services/industrial-solar/", confirmed: true, source: AMEER },
-  { slug: "agricultural-solar", title: "Solar for farms and tubewells", short: "Farm power and solar tubewells.", path: "/services/agricultural-solar/", confirmed: false, source: WEB },
+  { slug: "agricultural-solar", title: "Solar for farms and tubewells", short: "Farm power and solar tubewells.", path: "/services/agricultural-solar/", confirmed: true, source: SHEET },
   { slug: "net-metering-support", title: "Net metering support", short: "The application, approval and commissioning, filed for you.", path: "/services/net-metering-support/", confirmed: true, source: AMEER },
 ];
 
@@ -253,7 +262,7 @@ export const seo: Record<string, SeoEntry> = {
     description:
       "SolarLink sizes, supplies and installs solar for homes, businesses and industry. Shops in Lahore, Islamabad and Sargodha. Get a free site survey.",
     h1: "Solar sized to your bill.",
-    lastmod: "2026-11-16",
+    lastmod: "2026-11-30",
     indexable: true,
   },
   notFound: {
