@@ -75,13 +75,13 @@ type SelectProps = Shared &
     /** For a select that a heading already names on screen: the label stays for assistive technology. */
     hideLabel?: boolean;
   };
-/** Native select (the platform picker is the best control on a phone), styled as a well. */
+/** Native select styled as a well. Where the browser allows it the open list takes our tokens too (`select-menu`, CSS only). */
 export function Select({ label, error, hint, loading, id: idProp, options, placeholder, tall, hideLabel, ...rest }: SelectProps) {
   const auto = useId();
   const id = idProp ?? auto;
   return (
     <Shell id={id} {...{ label, hideLabel, error, hint, loading }}>
-      <select id={id} aria-invalid={!!error || undefined} aria-describedby={describedBy(id, { label, error, hint })} aria-busy={loading || undefined} className={cn(well, tall ? "h-16" : "h-control-lg", "appearance-none pr-12")} {...rest}>
+      <select id={id} aria-invalid={!!error || undefined} aria-describedby={describedBy(id, { label, error, hint })} aria-busy={loading || undefined} className={cn(well, tall ? "h-16" : "h-control-lg", "select-menu pr-12")} {...rest}>
         {placeholder && (
           <option value="" disabled>
             {placeholder}
@@ -93,7 +93,7 @@ export function Select({ label, error, hint, loading, id: idProp, options, place
           </option>
         ))}
       </select>
-      {!loading && <ChevronDown {...icon} className={cn("pointer-events-none absolute right-4 text-tone-ink-2", tall ? "top-5" : "top-4")} />}
+      {!loading && <ChevronDown {...icon} data-chevron className={cn("pointer-events-none absolute right-4 text-tone-ink-2", tall ? "top-5" : "top-4")} />}
     </Shell>
   );
 }

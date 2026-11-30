@@ -181,11 +181,6 @@
   --focus: var(--ink);
 }
 
-/* The calculator is one light surface in both themes. Unlayered, so it beats the :root rule above. */
-html:has([data-calc-app]) {
-  color-scheme: light;
-}
-
 .night {
   --tone-surface: var(--night-surface);
   --tone-sunken: var(--night-raised);

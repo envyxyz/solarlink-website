@@ -93,7 +93,7 @@ export function CalcStage({ variant }: CalcStageProps) {
     <div role="group" aria-label={aria.stage} data-variant={variant} data-project={project} data-mode={mode} className="flex flex-col items-center">
       {/* No fill and no frame: the picture lies on the stage. The full one is as large as the size container allows. */}
       <div
-        className={cn("relative isolate overflow-hidden", full ? "rounded-stage" : "aspect-4/3 h-36 rounded-tile")}
+        className={cn("scheme-light relative isolate overflow-hidden bg-sunken", full ? "rounded-stage" : "aspect-4/3 h-36 rounded-tile")}
         style={full ? { aspectRatio: RATIO, width: `min(100cqw, calc((100cqh - var(--calc-caption)) * ${RATIO}))` } : undefined}
       >
         {projects

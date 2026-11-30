@@ -57,7 +57,7 @@ export function SummaryButton() {
   // The appliance list is rows of small controls: a floating button would cover them.
   const dock = state.mode === "bill";
   return (
-    <div className={cn("mt-6", dock && "max-lg:sticky max-lg:bottom-4 max-lg:z-30")}>
+    <div className={cn("mt-4", dock && "max-lg:sticky max-lg:bottom-4 max-lg:z-30")}>
       <Button
         href={link.href}
         size="lg"
