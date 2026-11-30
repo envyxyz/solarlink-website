@@ -458,7 +458,7 @@
   [data-active] & > * { opacity: 1; transition-delay: var(--dur-snappy); }
   @media (prefers-reduced-motion: reduce) { &, & > * { transition: none; } }
 }
-/* Desktop nav dropdown (Resources): opens on hover and on focus within, so Tab walks into it. Solid panel, not glass
+/* Desktop nav dropdown (Resources): opens on hover and on keyboard focus (:focus-visible), so Tab walks into it but a mouse click never pins it open. Solid panel, not glass
    (no glass on glass). The top padding bridges the gap so the pointer can travel from the link to the panel. */
 @utility nav-drop {
   position: absolute;
@@ -469,7 +469,7 @@
   opacity: 0;
   transform: translate(-50%, calc(var(--spacing) * -2));
   transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility var(--dur-fast) step-end;
-  :where(.group\/menu):hover > &, :where(.group\/menu):focus-within > & {
+  :where(.group\/menu):hover > &, :where(.group\/menu):has(:focus-visible) > & {
     visibility: visible;
     opacity: 1;
     transform: translate(-50%, 0);

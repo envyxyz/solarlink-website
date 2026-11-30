@@ -47,7 +47,7 @@ export function Nav() {
             <li key={l.href} className={l.children ? "group/menu relative" : undefined}>
               <Link href={l.href} {...external(l.href)} className={link} aria-haspopup={l.children ? "true" : undefined}>
                 {l.label}
-                {l.children && <ChevronDown {...icon} aria-hidden="true" className="ml-1 size-4 transition-transform dur-fast group-hover/menu:rotate-180 group-focus-within/menu:rotate-180" />}
+                {l.children && <ChevronDown {...icon} aria-hidden="true" className="ml-1 size-4 transition-transform dur-fast group-hover/menu:rotate-180 group-has-focus-visible/menu:rotate-180" />}
               </Link>
               {l.children && (
                 <div className="nav-drop">
