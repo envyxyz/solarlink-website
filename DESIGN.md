@@ -319,3 +319,24 @@ Values persist in `localStorage` (`solarlink.tools.v1`, `useToolState`) and are 
 
 Added 30 Nov 2026 (owner request):
 - Project scroll row: the active card's caption height animates (`grid-template-rows` 0fr to 1fr, `--dur-snappy`), then its link fades in after that delay; leaving, the link fades first and the row closes after it. Exception to "only transform and opacity" for `slide-more` only. Reduced motion: no transition. The featured wider first card in the homepage row is gone, so widths never change while snapping.
+
+## Immersive solar calculator (30 Nov 2026, owner request)
+
+No token changed. Components in `src/components/calculator/`, loaded as one lazy island (`CalculatorIsland`, `next/dynamic`) by the `calculator` tool block on `/solar-calculator/`, so the home JS budget is untouched. Types in `src/lib/calc/types.ts`, copy in `src/content/calculator.ts`, maths in `src/lib/calc/estimate.ts`. Ideas taken from references, the look stays ours. Owner exception: the page shows a rupee bill-saving figure, labelled as an estimate (see `CLAUDE.md` rule 9). The panel is always solar panels: no panel type option.
+
+| Component | Notes |
+|---|---|
+| `CalculatorBlock` | provider, then `CalculatorShell`. Replaces the old `SolarTool` on this page only |
+| `CalculatorShell` (split layout) | from 64rem two columns on a sunken stage: left column sticky for the viewport height (result tiles, period toggle, stage); right column scrolls normally (`position: sticky` only, no pinning, no scroll gating). Under 64rem the stage is a compact sticky strip at the top (image at reduced height plus one headline tile) and the options scroll under it; the WhatsApp button sits in the dock position |
+| `ResultTiles` | three `StatBlock` style tiles on `--surface`: estimated bill saving (with an "Estimate" tag), energy generated, panels and kW; a `SegmentedControl` Per day / Per month / Per year; figures use `RollingNumber`. `compact` variant is the single headline tile |
+| `CalcStage` | rounded `--r-stage` image well with a fixed aspect ratio (CLS 0) and a caption pill on glass at the bottom ("Home, by bill"). By bill: the project's outside image, crossfading on project change (opacity only). By appliances: the outside image scales up toward the project's window point and fades out while the room scales 1.12 to 1 and fades in, about 700 ms, `soft` spring; switching back reverses it. Retargets on fast clicks, never jumps |
+| `RoomScene` | the empty room image plus one absolutely placed transparent `<picture>` per added appliance, placed by percentage box from content. A cut-out fades and lifts in 8px with `bubbly`; removal fades out. Appliances with no slot still count in the numbers and have no picture |
+| `QuantityBadge` | round badge on the top corner of a cut-out when quantity is above 1, number in a `RollingNumber`, `--ink` fill with `--on-ink` text (lime stays for the primary action) |
+| `ProjectScroller` | project cards in a horizontal scroll-snap row, edges faded with a CSS mask, small `<` `>` `IconButton`s that hide at each end, arrow keys scroll; native scrolling, no wheel hijack. Selected card uses the `--lime-wash` selected tile |
+| `OptionsPanel` | the right column in order: project, city (`Select`, "Lahore, LESCO"), calculate by (`SegmentedControl`, By bill / By appliances), the bill or the appliances, system type, WhatsApp button, estimate disclaimer |
+| `BillInput` | the existing `Slider` plus a number `Field` for the monthly bill in rupees |
+| `SystemTypeCards` | two selectable cards, On-grid and Hybrid (radio group); Hybrid adds a battery size line from `batteryNeed` |
+| `ApplianceList`, `ApplianceRow` | one row per appliance: name, a `- n +` stepper (44px targets) and hours per day |
+| `SummaryButton` | the lime primary "Get summary on WhatsApp": opens `wa.me` for the city's mapped outlet with a message built from every selection and result; the quote page when no number is shown |
+
+Motion: only `transform` and `opacity`; `will-change` is set during a transition and removed after. Under `prefers-reduced-motion` every stage transition is a plain 150 ms crossfade. No new motion exception.

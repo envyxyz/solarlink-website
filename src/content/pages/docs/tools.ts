@@ -1,7 +1,7 @@
 /*
   The tools hub and the five tool pages (23 Nov 2026). Each page reads without JavaScript: the maths, the assumptions and
   the questions are plain text, and the calculator is one `tool` block (src/components/tools). All docs are draft
-  (unconfirmed) like the rest. The wording states no price, rate, saving, warranty or time. The bill and net billing pages
+  (unconfirmed) like the rest. The wording states no price, warranty or time; the solar calculator page names a rupee saving only as an estimate (owner exception, 30 Nov 2026). The bill and net billing pages
   show an "Awaiting verified tariff data" state until src/data/tariffs.ts holds confirmed figures.
 */
 import type { PageBlock, PageDoc } from "../types";
@@ -28,20 +28,20 @@ const toolDocs: PageDoc[] = [
     "Move the slider to your monthly bill or units and see the system size and panel count that would cover it.",
     "Turn your monthly bill or units into a solar system size in kW and a panel count. An estimate: a free site survey confirms it.",
     [
-      { type: "tool", tool: "solar", heading: "Size your system", lead: "Choose Rs or units, then move the slider. The city only decides which shop receives your result if you send it." },
+      { type: "tool", tool: "calculator", heading: "Size your system", lead: "Pick your project and city, then enter your bill or your appliances. The city also decides which shop receives your result if you send it." },
       prose(
         "How the size is worked out",
         "A bill in rupees is divided by an assumed rate per unit to get the units you use. Units a month are then divided by what one kilowatt of panels makes in a month.",
         "One kilowatt makes about 30 days times the sun hours a day times a performance factor. The starting values sit beside the result, so you can see exactly what the estimate assumes. The system size rounds up to the next half kilowatt and the panel count rounds up to a whole panel.",
-        "This tool gives a size, not a price or a saving. Those depend on your roof, your meter and the equipment you choose, and they come after a survey.",
+        "The rupee saving is an estimate: the units your system makes, up to the units you use, times a starting rate per unit. It is not a quote. A price comes after a survey.",
       ),
       prose("What the estimate leaves out", "Shade, roof direction and tilt change how much a real roof makes. So does how much of your use falls at night, and whether you add a battery. The site survey checks all of these."),
       faq("Questions about the solar calculator", [
         ["How many solar panels do I need?", "It depends on your monthly units. The calculator divides your units by what one kilowatt makes in a month, then divides the system size by the panel wattage shown in the assumptions."],
         ["Why does it ask for my city?", "Only to send your result to the nearest SolarLink shop on WhatsApp. The system size does not change with the city."],
         ["Is this the final system size?", "No. It is an estimate from your bill. A site survey checks your roof, shade and meter before a size is agreed."],
-        ["Does it show a price or my savings?", "No. A price or a saving needs a survey and your actual tariff, so the calculator shows neither."],
-        ["Can I start from my appliances instead of my bill?", "Yes. Add them in the load calculator, then use the button on this page to take your total as units a month."],
+        ["Does it show a price or my savings?", "It shows an estimated bill saving, labelled as an estimate, from a starting rate per unit. It shows no price: that needs a survey and your actual tariff."],
+        ["Can I start from my appliances instead of my bill?", "Yes. Switch to By appliances and add what you run. The load calculator gives the same totals in more detail."],
       ]),
     ],
     related(["Load calculator", LOAD], ["Battery backup calculator", BATTERY], ["All solar tools", "/tools/"]),
