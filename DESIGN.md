@@ -153,6 +153,7 @@ Grammar:
 | `Stage` | rounded inset panel; variants `image`, `night`, `sunken`; holds any section |
 | `Card` | `--surface`, `--r-card`, 8px image padding so the tile radius is concentric |
 | `ProductCard` | image tile on `--sunken`, brand, model, one spec line, price or "Ask for today's rate", pill action + round WhatsApp button. Store-ready: accepts stock, warranty, price per watt |
+| `Services` row | homepage service cards in one `snap-row snap-row-inset` scroll row with faded edges, narrower `row-slide-narrow` slides (about 2.8 visible from 64rem) |
 | `ProjectCard` | image with bottom caption on glass, city and system size chips. On the homepage the cards sit in one scroll-snap row (`snap-row`), equal width and height; the slide snapped at the start edge is active (`ActiveSlide`, a client leaf): its caption grows and shows "See the project" (`slide-more`). The inner-page grid keeps the featured first card |
 | `StatBlock` | `figure` number + one-line label; source is required in content |
 | `SectionHeading` | h2 left, lead or text link right; spans its container, a link sits at the right edge on the title's last baseline; `above` holds a status chip only |
