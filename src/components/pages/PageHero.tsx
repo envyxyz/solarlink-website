@@ -1,10 +1,8 @@
 import { Breadcrumbs, type Crumb } from "@/components/site/Breadcrumbs";
-import { Chip } from "@/components/ui/Chip";
 import { Stage } from "@/components/ui/Stage";
-import { awaiting, ui } from "@/content";
+import { ui } from "@/content";
 import type { PageDoc } from "@/content/pages";
 import type { PageImage } from "@/content/pages/types";
-import { preview } from "@/lib/facts";
 
 /** Parent crumb from the path: the first segment's hub, or Resources for a top-level guide. */
 export function trailFor(doc: PageDoc): Crumb[] {
@@ -36,7 +34,6 @@ export function PageHero({ doc }: { doc: PageDoc }) {
   const top = (
     <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
       <Breadcrumbs trail={trailFor(doc)} />
-      {preview && !doc.confirmed && <Chip>{awaiting}</Chip>}
     </div>
   );
   const lead = <p className="max-w-prose text-lead text-ink-2 lg:text-ink">{doc.lead}</p>;
@@ -60,14 +57,14 @@ export function PageHero({ doc }: { doc: PageDoc }) {
 
   if (img) {
     return (
-      <header data-page-hero="" className="page-width pt-28">
+      <header data-page-hero="" className="page-width pt-28 lg:flex lg:h-svh lg:flex-col lg:pb-6">
         {top}
-        <div className="relative flex flex-col gap-8 lg:block">
+        <div className="relative flex flex-col gap-8 lg:block lg:min-h-0 lg:flex-1">
           <div className="flex flex-col items-start gap-5 lg:glass lg:scheme-light lg:absolute lg:bottom-6 lg:left-6 lg:z-5 lg:max-w-2xl lg:rounded-card lg:p-8">
             <h1 className="text-display">{doc.h1}</h1>
             {lead}
           </div>
-          <div className="relative isolate aspect-16/10 overflow-hidden rounded-stage bg-sunken lg:aspect-16/9">
+          <div className="relative isolate aspect-16/10 overflow-hidden rounded-stage bg-sunken lg:aspect-auto lg:h-full">
             <Pic image={img} className="absolute inset-0 size-full object-cover" />
           </div>
         </div>

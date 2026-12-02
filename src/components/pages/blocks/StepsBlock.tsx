@@ -49,7 +49,7 @@ export function StepsBlock({ block, wide }: { block: Steps; wide: boolean }) {
             )}
             <div data-reveal="" style={rise} className="road-text flex flex-col gap-2">
               <h3 className="text-title">{s.title}</h3>
-              <p className="text-small text-tone-ink-2">{s.text}</p>
+              <p className="text-caption text-tone-ink-2">{s.text}</p>
             </div>
           </li>
         );

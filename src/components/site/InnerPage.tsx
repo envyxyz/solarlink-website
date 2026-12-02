@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/JsonLd";
-import { Block, slug, type Ground } from "@/components/pages/Block";
+import { Block, ProseCard, slug, type Ground } from "@/components/pages/Block";
 import { PageHero } from "@/components/pages/PageHero";
 import { QuoteDock } from "@/components/pages/QuoteDock";
 import { Button } from "@/components/ui/Button";
@@ -34,6 +34,14 @@ export function InnerPage({ doc }: { doc: PageDoc }) {
   // A feature never repeats the hero render: same image, statement only.
   const own = doc.blocks.map((b) => (b.type === "feature" && b.image && b.image.src === doc.image?.src ? { ...b, image: undefined } : b));
   const { blocks, grounds } = groundsFor(own, reading);
+  // Two or more prose blocks in a row become cards: side by side from 64rem, a swipe row below it.
+  const groups: { key: number; cards: boolean; items: { b: PageBlock; i: number }[] }[] = [];
+  blocks.forEach((b, i) => {
+    const last = groups[groups.length - 1];
+    if (b.type === "prose" && last && last.items[last.items.length - 1].b.type === "prose") last.items.push({ b, i });
+    else groups.push({ key: i, cards: false, items: [{ b, i }] });
+  });
+  groups.forEach((g) => (g.cards = g.items.length > 1 && g.items[0].b.type === "prose"));
   const headings = doc.blocks.flatMap((b) => ("heading" in b && b.heading ? [b.heading] : []));
   const faq = doc.blocks.find((b): b is Extract<PageBlock, { type: "faq" }> => b.type === "faq");
   const wa = outletWhatsApp("lahore");
@@ -83,9 +91,21 @@ export function InnerPage({ doc }: { doc: PageDoc }) {
         </div>
       ) : (
         <div className="mb-section mt-16 flex flex-col gap-section lg:mt-24">
-          {blocks.map((b, i) => (
-            <Block key={i} block={b} ground={grounds[i]} wide featured={doc.kind === "hub"} />
-          ))}
+          {groups.map((g) =>
+            g.cards ? (
+              <section key={g.key} className="page-width">
+                <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
+                  {g.items.map(({ b, i }) => (
+                    <li key={i} className="flex w-5/6 shrink-0 snap-start sm:w-1/2 lg:w-auto">
+                      <ProseCard block={b as Extract<PageBlock, { type: "prose" }>} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : (
+              g.items.map(({ b, i }) => <Block key={i} block={b} ground={grounds[i]} wide featured={doc.kind === "hub"} />)
+            ),
+          )}
           {related}
         </div>
       )}

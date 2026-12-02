@@ -204,3 +204,17 @@ export function Block({ block, ground, wide, featured }: { block: PageBlock; gro
     </section>
   );
 }
+
+/** A prose block as a card: heading, then the paragraphs in smaller type. Used when prose blocks sit side by side. */
+export function ProseCard({ block }: { block: Extract<PageBlock, { type: "prose" }> }) {
+  return (
+    <article id={block.heading ? slug(block.heading) : undefined} className="flex w-full scroll-mt-26 flex-col gap-3 rounded-card bg-sunken p-6 lg:p-8">
+      {block.heading && <h2 className="text-h3">{block.heading}</h2>}
+      {block.paragraphs.map((p) => (
+        <p key={p} className="text-small text-ink-2">
+          {p}
+        </p>
+      ))}
+    </article>
+  );
+}
