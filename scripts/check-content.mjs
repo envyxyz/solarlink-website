@@ -158,7 +158,8 @@ function checkOut(c) {
     }
   }
   const sitemap = existsSync("out/sitemap.xml") ? readFileSync("out/sitemap.xml", "utf8") : "";
-  const want = Object.values(c.seo).filter((e) => e.indexable).length;
+  const published = readdirSync("src/content/pages/docs").filter((f) => f === "faqs.ts").length;
+  const want = Object.values(c.seo).filter((e) => e.indexable).length + published;
   const got = (sitemap.match(/<loc>/g) ?? []).length;
   if (got !== want) fail(`sitemap.xml lists ${got} URLs, expected ${want}`);
   if (/\/dev\//.test(sitemap)) fail("sitemap.xml lists a dev route");

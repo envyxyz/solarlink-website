@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   pageExtensions: ["tsx", "ts", ...(isProd ? [] : ["dev.tsx"]), ...(isProd && !hasDocs && !process.env.SOLARLINK_PREVIEW ? [] : ["docs.tsx"])],
+  env: { SOLARLINK_PREVIEW: process.env.SOLARLINK_PREVIEW ?? "" },
   poweredByHeader: false,
   // Keep light-dark() native: the lowered form resolves at :root and breaks `scheme-light` on a subtree.
   experimental: { lightningCssFeatures: { exclude: ["light-dark"] } },

@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { CalculatorPage } from "@/components/pages/CalculatorPage";
 import { InnerPage } from "@/components/site/InnerPage";
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { pageDocs, type PageDoc } from "@/content/pages";
@@ -28,7 +27,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function InnerRoute({ params }: { params: Promise<{ slug: string[] }> }) {
   const doc = find((await params).slug);
   if (!doc) notFound();
-  if (doc.layout === "calculator") return <CalculatorPage doc={doc} />;
+  // The calculator is a draft page: its client bundle (all of src/content.ts) must not ship in production.
+  if (doc.layout === "calculator" && (process.env.NODE_ENV !== "production" || process.env.SOLARLINK_PREVIEW)) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { CalculatorPage } = require("@/components/pages/CalculatorPage") as typeof import("@/components/pages/CalculatorPage");
+    return <CalculatorPage doc={doc} />;
+  }
   return (
     <SiteFrame>
       <InnerPage doc={doc} />
