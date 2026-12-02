@@ -37,12 +37,21 @@ export function CategoryCard({ category }: { category: ShopCategory }) {
     <Card className="flex h-full flex-col">
       {pending ? (
         <div className="flex aspect-square flex-col items-center justify-center gap-3 rounded-tile bg-tone-sunken p-6 text-center">
-          <PackageSearch {...icon} size={24} aria-hidden="true" className="text-tone-ink-2" />
+          <PackageSearch
+            {...icon}
+            size={24}
+            aria-hidden="true"
+            className="text-tone-ink-2"
+          />
           <p className="text-title">{card.pendingTitle}</p>
           <p className="text-small text-tone-ink-2">{card.pendingLine}</p>
         </div>
       ) : (
-        <CardImage alt={category.alt} {...category.image} className="aspect-square" />
+        <CardImage
+          alt={category.alt}
+          {...category.image}
+          className="aspect-square"
+        />
       )}
       <CardBody className="flex-1 gap-2 p-4">
         <h3 className="text-title">{category.label}</h3>
@@ -58,13 +67,19 @@ export function CategoryCard({ category }: { category: ShopCategory }) {
             </div>
           ))}
         </dl>
-        <div className={cn("mt-auto flex flex-col items-stretch gap-2 pt-4")}>
-          <Button variant="dark" href={shop.collectionBase + category.slug}>
-            {category.storeLabel}
-          </Button>
-          <WhatsAppButton variant="quiet" place="card" message={category.askText}>
-            {card.askLabel}
-          </WhatsAppButton>
+        <div className="@container mt-auto pt-4">
+          <div className="grid grid-cols-1 items-stretch gap-2 @2xs:grid-cols-2">
+            <Button variant="dark" href={shop.collectionBase + category.slug}>
+              {category.storeLabel}
+            </Button>
+            <WhatsAppButton
+              variant="quiet"
+              place="card"
+              message={category.askText}
+            >
+              {card.askLabel}
+            </WhatsAppButton>
+          </div>
         </div>
       </CardBody>
     </Card>
@@ -75,10 +90,15 @@ export function CategoryCard({ category }: { category: ShopCategory }) {
 export function ShopPreview() {
   return (
     <div id={shop.id} className="mb-section">
-      <Stage variant="night" className="flex flex-col gap-8 p-4 sm:p-10 lg:gap-10 lg:p-14">
+      <Stage
+        variant="night"
+        className="flex flex-col gap-8 p-4 sm:p-10 lg:gap-10 lg:p-14"
+      >
         <div data-reveal="" className="flex flex-col items-start gap-6">
           <h2 className="max-w-heading text-h2">{shop.title}</h2>
-          <p className="max-w-lead-wide text-lead text-tone-ink-2">{shop.lead}</p>
+          <p className="max-w-lead-wide text-lead text-tone-ink-2">
+            {shop.lead}
+          </p>
         </div>
         <ShopNav />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

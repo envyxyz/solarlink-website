@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { business, footer, outlets } from "@/content";
-import { CallLink } from "@/components/quote/CallLink";
+import { business, footer } from "@/content";
 import { external } from "@/lib/external";
 import { show } from "@/lib/facts";
-import { telHref } from "@/lib/links";
 import { fill } from "@/lib/sizing";
 
 const linkClass = "focus-ring dur-fast rounded-pill transition-colors hover:text-lime";
-const numberClass = `${linkClass} tabular underline-offset-4 hover:underline focus-visible:underline`;
 
 /**
  * Full-bleed night band as the page's footer landmark: square corners, flush with the viewport sides and the page
@@ -26,33 +23,7 @@ export function Footer() {
     <footer className="night relative isolate overflow-hidden flex flex-col bg-night pt-10 md:h-svh md:pt-6">
       <div className="page-width @container flex min-h-0 flex-1 flex-col">
         <div className="shrink-0">
-          <h2 className="mb-6 text-title md:mb-3">{footer.outletsTitle}</h2>
-          <div className="grid gap-10 md:grid-cols-3 md:gap-x-10 md:gap-y-0">
-            {outlets.map((o) => {
-              const address = show(o.footerAddress);
-              const mobile = show(o.phones)?.find((p) => p.startsWith("03"));
-              const hours = show(o.hours);
-              return (
-                <div key={o.slug} className="flex flex-col gap-2 md:row-span-5 md:grid md:grid-rows-subgrid">
-                  <Link href={o.path} className={`${linkClass} hit-area self-start text-h3`}>
-                    {o.city}
-                  </Link>
-                  <p className="text-caption text-night-ink-2">{footer.outletRole}</p>
-                  <p className="text-small text-night-ink-2">{address}</p>
-                  <p className="text-small">
-                    {mobile && (
-                      <CallLink href={telHref(mobile)} outlet={o.slug} place="footer" className={`${numberClass} hit-area`}>
-                        {mobile}
-                      </CallLink>
-                    )}
-                  </p>
-                  <p className="text-small text-night-ink-2">{hours}</p>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className={`mt-12 grid grid-cols-2 gap-10 border-t border-night-line pt-12 md:mt-4 md:gap-6 md:pt-4 ${socials.length ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+          <div className={`mt-10 grid grid-cols-2 gap-10 border-t border-night-line pt-10 md:mt-8 md:gap-6 md:pt-8 ${socials.length ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
             {footer.columns.map((col) => (
               <nav key={col.title} aria-labelledby={`footer-${col.title}`}>
                 <h2 id={`footer-${col.title}`} className="text-title">

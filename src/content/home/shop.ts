@@ -23,7 +23,7 @@ const categories: ShopCategory[] = [
   {
     slug: "panels",
     askText: "Assalam o Alaikum SolarLink. I would like to ask about solar panels.",
-    storeLabel: "Shop solar panels online",
+    storeLabel: "Shop online",
     label: "Solar panels",
     line: "Panels for homes, shops and factories.",
     alt: "A solar panel, front view",
@@ -33,7 +33,7 @@ const categories: ShopCategory[] = [
   {
     slug: "inverters",
     askText: "Assalam o Alaikum SolarLink. I would like to ask about inverters.",
-    storeLabel: "Shop inverters online",
+    storeLabel: "Shop online",
     label: "Inverters",
     line: "On-grid, hybrid and PV inverters.",
     alt: "A solar inverter on a wall",
@@ -43,7 +43,7 @@ const categories: ShopCategory[] = [
   {
     slug: "batteries",
     askText: "Assalam o Alaikum SolarLink. I would like to ask about batteries.",
-    storeLabel: "Shop batteries online",
+    storeLabel: "Shop online",
     label: "Batteries",
     line: "Lithium-ion batteries for backup.",
     alt: "A lithium battery unit",
@@ -53,7 +53,7 @@ const categories: ShopCategory[] = [
   {
     slug: "ups",
     askText: "Assalam o Alaikum SolarLink. I would like a quote for a home UPS.",
-    storeLabel: "Shop UPS and backup online",
+    storeLabel: "Shop online",
     label: "UPS and backup",
     line: "Home UPS and backup units.",
     alt: "A home UPS unit",
@@ -68,7 +68,7 @@ const card = {
   priceLabel: "Price",
   soldLabel: "Sold",
   sold: "Online and in our shops",
-  askLabel: "Ask on WhatsApp",
+  askLabel: "WhatsApp",
   /** Shown in the image well while a category has no render yet. */
   pendingTitle: "Quote on request",
   pendingLine: "Tell us what you need and we will recommend a unit.",
