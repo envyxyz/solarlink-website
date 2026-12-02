@@ -62,7 +62,7 @@ function leaves(v, out = []) {
   if (v == null) return out;
   if (typeof v === "string" || typeof v === "number") out.push(String(v));
   else if (Array.isArray(v)) v.forEach((x) => leaves(x, out));
-  else if (typeof v === "object") for (const [k, x] of Object.entries(v)) if (!["confirmed", "source", "slug", "path", "shownAsEstimate"].includes(k)) leaves(x, out);
+  else if (typeof v === "object") for (const [k, x] of Object.entries(v)) if (!["confirmed", "source", "slug", "path", "shownAsEstimate", "width", "height"].includes(k)) leaves(x, out);
   return out;
 }
 
