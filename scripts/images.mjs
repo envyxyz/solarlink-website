@@ -16,7 +16,24 @@ const JOBS = [
   { key: "serviceNetMetering", name: "service-netmetering", src: "design/img/src/service-netmetering.jpg", widths: [800], fit: { w: 4, h: 3 } },
   // Project photos: the client's own, 640 px wide at source (watermarked), kept at 16:10 and never upscaled.
 ];
-const FORMATS = { avif: { quality: 55, effort: 6 }, webp: { quality: 78, effort: 6 } };
+// Placeholder diorama renders (design/img/p-placeholders.txt): 16:9 heroes at 1376 and 768, never upscaled; the UPS tile is square.
+const PLACEHOLDERS = [
+  ...["blog_growatt_vs_fronus_inverter_comparison.webp", "blog_how_to_size_solar_system_pakistan.jpg", "blog_net_metering_common_mistakes_pakistan.webp",
+    "blog_net_metering_lesco_application_guide.jpg", "blog_net_metering_vs_battery_storage_pakistan.webp", "blog_on_grid_vs_hybrid_vs_off_grid_pakistan.jpg",
+    "blog_solar_installation_red_flags_pakistan.webp", "blog_solar_panel_brands_comparison_pakistan.webp", "blog_solar_panel_cleaning_maintenance_pakistan.webp",
+    "blog_solar_roi_payback_period_pakistan.jpg", "outlet_islamabad.webp", "outlet_lahore.webp", "outlet_sargodha.webp", "page_blog.jpg", "page_contact.jpg",
+    "page_faqs.jpg", "page_financing.jpg", "page_how_solar_works.jpg", "page_net_metering_guide.jpg", "page_projects.jpg", "page_resources.webp",
+    "page_warranty_and_support.jpg", "proj_bahria_town_phase_2_lahore_10kw.jpg", "proj_bahria_town_phase_6_islamabad_10kw.jpg",
+    "proj_company_bagh_sargodha_10kw_farm.jpg", "proj_company_bagh_sargodha_4_5kw.webp", "proj_dha_phase_5_lahore_15kw.webp",
+    "proj_gulberg_iii_lahore_20kw_commercial.webp", "proj_johar_town_lahore_4_5kw.webp", "proj_model_town_lahore_6kw.jpg",
+    "proj_pwd_rawalpindi_12kw_hybrid.jpg", "proj_sector_i14_islamabad_8kw_hybrid.webp"].map((file) => {
+    const stem = file.replace(/\.(webp|jpg)$/, "");
+    return { key: stem.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase()), name: stem.replace(/_/g, "-"), src: `design/img/placeholders/${file}`, widths: [1376, 768] };
+  }),
+  { key: "productUps", name: "product-ups", src: "design/img/placeholders/product_ups.jpg", widths: [640] },
+];
+JOBS.push(...PLACEHOLDERS);
+const FORMATS ={ avif: { quality: 55, effort: 6 }, webp: { quality: 78, effort: 6 } };
 
 // Solar calculator (src/content/calculator.ts): one size per stem, no width suffix, never upscaled. A missing source is
 // skipped. Appliance cut-outs come from scripts/room-cut.mjs. `node scripts/images.mjs calculator` runs only this part.

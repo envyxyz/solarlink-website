@@ -51,7 +51,8 @@ const categories: ShopCategory[] = [
     label: "UPS and backup",
     line: "Home UPS and backup units.",
     alt: "A home UPS unit",
-    imagePending: true,
+    imagePending: false,
+    image: { src: "/images/product-ups-640.webp", width: 640, height: 640 },
   },
 ];
 

@@ -52,6 +52,332 @@ export const images = {
       "height": 600
     }
   },
+  "blogGrowattVsFronusInverterComparison": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "blogHowToSizeSolarSystemPakistan": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "blogNetMeteringCommonMistakesPakistan": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "blogNetMeteringLescoApplicationGuide": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "blogNetMeteringVsBatteryStoragePakistan": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "blogOnGridVsHybridVsOffGridPakistan": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "blogSolarInstallationRedFlagsPakistan": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "blogSolarPanelBrandsComparisonPakistan": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "blogSolarPanelCleaningMaintenancePakistan": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "blogSolarRoiPaybackPeriodPakistan": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "outletIslamabad": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "outletLahore": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "outletSargodha": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "pageBlog": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "pageContact": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "pageFaqs": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "pageFinancing": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "pageHowSolarWorks": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "pageNetMeteringGuide": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "pageProjects": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "pageResources": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "pageWarrantyAndSupport": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projBahriaTownPhase2Lahore10kw": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projBahriaTownPhase6Islamabad10kw": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projCompanyBaghSargodha10kwFarm": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projCompanyBaghSargodha45kw": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projDhaPhase5Lahore15kw": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projGulbergIiiLahore20kwCommercial": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projJoharTownLahore45kw": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projModelTownLahore6kw": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projPwdRawalpindi12kwHybrid": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "projSectorI14Islamabad8kwHybrid": {
+    "768": {
+      "width": 768,
+      "height": 429
+    },
+    "1376": {
+      "width": 1376,
+      "height": 768
+    }
+  },
+  "productUps": {
+    "640": {
+      "width": 640,
+      "height": 640
+    }
+  },
   "logo": {
     "width": 740,
     "height": 66

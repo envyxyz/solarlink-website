@@ -1,0 +1,8 @@
+Placeholder images (33): blog_*, outlet_*, page_*, proj_* and product_ups in design/img/placeholders/
+Tool: agy image generation / Google Flow
+Date: 2026-12-02
+Style prompt (summary): handcrafted isometric 3D miniature diorama on a warm light-grey #EEEFE9 ground, soft studio light,
+no text, no logos, no people. 16:9, 1376x768 (product_ups is square).
+Status: placeholders. Alt text in src/content/pages/docs/shared.ts (heroes) and src/content/home/*.ts was written to
+match; recheck alts when the real photos replace these.
+Built by: node scripts/images.mjs (public/images/<name>-1376|768.avif|webp, product-ups-640).
