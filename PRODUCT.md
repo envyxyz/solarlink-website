@@ -25,7 +25,7 @@ SolarLink is the link between the sun and your meter: one company that sizes it,
 
 ## Operating context
 
-- Company: SolarLink, Lahore head office. Contact person Abdul Gaffar (role to confirm). Domain `solarlink.com.pk`. Founded 2018 is "website says".
+- Company: SolarLink, Lahore city office (no head office for now). Contact person Abdul Gaffar (role to confirm). Domain `solarlink.com.pk`. Founded 2018 is "website says".
 - Live outlets (client confirmed 16 Nov 2026): Lahore (Munawar Center, The Mall; one shop only), Islamabad (I-14/3), Sargodha. Rawalpindi is closed. Multan and Gilgit have no content.
 - Phones, WhatsApp numbers, hours and postcodes are still "website says". Hours on the old site: Mon to Sat 9 to 6.
 - Lead channel: WhatsApp, routed to the nearest outlet's number. Every lead is also stored by the quote Worker so none is lost.

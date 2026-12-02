@@ -103,6 +103,7 @@ export const toolsContent = {
   /** Typical running watts and starting hours (day and night). Quantities start at zero. */
   appliances: [
     { id: "led-bulb", name: "LED bulb", watts: 10, day: 0, night: 5 },
+    { id: "led-tube", name: "LED tube light", watts: 18, day: 0, night: 5 },
     { id: "ceiling-fan", name: "Ceiling fan", watts: 75, day: 6, night: 8 },
     { id: "inverter-fan", name: "Inverter ceiling fan", watts: 35, day: 6, night: 8 },
     { id: "pedestal-fan", name: "Pedestal fan", watts: 55, day: 4, night: 4 },

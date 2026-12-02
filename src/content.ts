@@ -37,7 +37,7 @@ export type OutletSlug = "lahore" | "islamabad" | "sargodha";
 export type Outlet = {
   slug: OutletSlug;
   city: string;
-  role: "head-office" | "outlet";
+  role: "outlet";
   status: "live";
   addressLines: Fact<string[]>;
   /** One-line address for the footer. */
@@ -65,7 +65,7 @@ export const outlets: Outlet[] = [
   {
     slug: "lahore",
     city: "Lahore",
-    role: "head-office",
+    role: "outlet",
     status: "live",
     addressLines: ok(
       ["Shop No. 05, Munawar Center", "Opp. State Bank Building, 30-The Mall Road", "Lahore"],
@@ -155,7 +155,7 @@ export const business = {
       `${AMEER}; ${CLIENT}`,
     ),
     long: ok(
-      "SolarLink is a solar company with its head office in Lahore and outlets in Islamabad and Sargodha. We install solar systems for homes and for commercial and industrial sites, file net metering applications and give after-sales support. We also supply solar panels, inverters and batteries, and other appliances such as UPS. Visit the head office at Munawar Center, The Mall, Lahore, or the Islamabad and Sargodha outlets.",
+      "SolarLink is a solar company with city offices in Lahore, Islamabad and Sargodha. We install solar systems for homes and for commercial and industrial sites, file net metering applications and give after-sales support. We also supply solar panels, inverters and batteries, and other appliances such as UPS. Visit the Lahore city office at Munawar Center, The Mall, Lahore, or the Islamabad and Sargodha offices.",
       `${AMEER}; ${CLIENT}`,
     ),
   },

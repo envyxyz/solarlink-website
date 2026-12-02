@@ -1,6 +1,6 @@
 # SolarLink website
 
-Marketing site and shop window for SolarLink, a solar company in Pakistan (Lahore head office, Islamabad, Sargodha). Replaces the live site at solarlink.com.pk on the same domain. Lives in `website/` inside the client folder `solarlink/`, which holds the brand, growth notes and the agency research.
+Marketing site and shop window for SolarLink, a solar company in Pakistan (Lahore, Islamabad and Sargodha city offices). Replaces the live site at solarlink.com.pk on the same domain. Lives in `website/` inside the client folder `solarlink/`, which holds the brand, growth notes and the agency research.
 
 Client contact: Abdul Gaffar (role to confirm). Brand is written **SolarLink**. English only.
 

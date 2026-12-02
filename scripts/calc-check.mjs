@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { estimate } from "../src/lib/calc/estimate.ts";
 
-const ids = ["led-bulb", "ceiling-fan", "inverter-fan", "pedestal-fan", "air-cooler", "refrigerator", "freezer", "tv", "router", "laptop", "desktop", "dispenser", "washer", "iron", "microwave", "pump", "ac-1", "ac-15", "ac-2"];
+const ids = ["led-bulb", "led-tube", "ceiling-fan", "inverter-fan", "pedestal-fan", "air-cooler", "refrigerator", "freezer", "tv", "router", "laptop", "desktop", "dispenser", "washer", "iron", "microwave", "pump", "ac-1", "ac-15", "ac-2"];
 const cities = ["lahore", "islamabad", "sargodha", "faisalabad", "gujranwala", "karachi", "peshawar", "hyderabad", "quetta"];
 const c = {
   sizing: { ratePerUnit: 50, sunHours: 5, performanceRatio: 0.78, panelWatts: 580 },

@@ -62,7 +62,6 @@ export const nav = {
 /** Footer: columns and legal line follow docs/COPY-HOME.md section 12. Every href is a path in src/routes.ts, except the store. */
 export const footer = {
   outletsTitle: "Outlets",
-  headOffice: "Head office",
   cityOffice: "City office",
   outletRole: "Company outlet",
   hoursTitle: "Hours",

@@ -17,7 +17,7 @@ export type CityId = "lahore" | "islamabad" | "sargodha" | "faisalabad" | "gujra
 
 /** Ids from src/content/tools.ts `appliances`. Every id there must appear here. */
 export type ApplianceId =
-  | "led-bulb" | "ceiling-fan" | "inverter-fan" | "pedestal-fan" | "air-cooler" | "refrigerator" | "freezer" | "tv" | "router" | "laptop"
+  | "led-bulb" | "led-tube" | "ceiling-fan" | "inverter-fan" | "pedestal-fan" | "air-cooler" | "refrigerator" | "freezer" | "tv" | "router" | "laptop"
   | "desktop" | "dispenser" | "washer" | "iron" | "microwave" | "pump" | "ac-1" | "ac-15" | "ac-2";
 
 /**

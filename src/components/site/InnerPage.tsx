@@ -94,7 +94,7 @@ export function InnerPage({ doc }: { doc: PageDoc }) {
           {groups.map((g) =>
             g.cards ? (
               <section key={g.key} className="page-width">
-                <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
+                <ul tabIndex={0} aria-label={(g.items[0].b as Extract<PageBlock, { type: "prose" }>).heading} className="-mx-gutter flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
                   {g.items.map(({ b, i }) => (
                     <li key={i} className="flex w-5/6 shrink-0 snap-start sm:w-1/2 lg:w-auto">
                       <ProseCard block={b as Extract<PageBlock, { type: "prose" }>} />

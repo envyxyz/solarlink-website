@@ -139,7 +139,7 @@ export const calculatorContent: CalculatorContent = {
         slots: cutOuts([
           { appliance: "ac-15", image: { stem: "/images/calculator/shop-room-ac-15", width: 156, height: 118 }, box: { left: 26.25, top: 20.556, width: 13, height: 13.111 } },
           { appliance: "ceiling-fan", image: { stem: "/images/calculator/shop-room-ceiling-fan", width: 168, height: 108 }, box: { left: 42, top: 26.778, width: 14, height: 12 } },
-          { appliance: "led-bulb", image: { stem: "/images/calculator/shop-room-led-bulb", width: 139, height: 79 }, box: { left: 62.25, top: 24.333, width: 11.583, height: 8.778 } },
+          { appliance: "led-tube", image: { stem: "/images/calculator/shop-room-led-bulb", width: 139, height: 79 }, box: { left: 62.25, top: 24.333, width: 11.583, height: 8.778 } },
           { appliance: "router", image: { stem: "/images/calculator/shop-room-router", width: 66, height: 54 }, box: { left: 36.833, top: 43.111, width: 5.5, height: 6 } },
           { appliance: "refrigerator", image: { stem: "/images/calculator/shop-room-refrigerator", width: 181, height: 282 }, box: { left: 14.667, top: 42, width: 15.083, height: 31.333 } },
           { appliance: "freezer", image: { stem: "/images/calculator/shop-room-freezer", width: 211, height: 195 }, box: { left: 58.75, top: 46.333, width: 17.583, height: 21.667 } },
@@ -160,7 +160,7 @@ export const calculatorContent: CalculatorContent = {
         roomFull: shot("factory-room-full", "A cut-away workshop with a drill press, water pump, air cooler, fans, air conditioner and a desk with a computer"),
         room: shot("factory-room", "An empty cut-away workshop for the appliances you add"),
         slots: cutOuts([
-          { appliance: "led-bulb", image: { stem: "/images/calculator/factory-room-led-bulb", width: 173, height: 96 }, box: { left: 18.5, top: 25.889, width: 14.417, height: 10.667 } },
+          { appliance: "led-tube", image: { stem: "/images/calculator/factory-room-led-bulb", width: 173, height: 96 }, box: { left: 18.5, top: 25.889, width: 14.417, height: 10.667 } },
           { appliance: "ceiling-fan", image: { stem: "/images/calculator/factory-room-ceiling-fan", width: 162, height: 106 }, box: { left: 44.5, top: 25.444, width: 13.5, height: 11.778 } },
           { appliance: "ac-15", image: { stem: "/images/calculator/factory-room-ac-15", width: 156, height: 116 }, box: { left: 70.75, top: 27, width: 13, height: 12.889 } },
           { appliance: "pump", image: { stem: "/images/calculator/factory-room-pump", width: 184, height: 102 }, box: { left: 42.5, top: 42.333, width: 15.333, height: 11.333 } },
