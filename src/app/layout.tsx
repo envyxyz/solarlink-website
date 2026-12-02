@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
-import { business, ui } from "@/content";
+import { business, pwa, ui } from "@/content";
 import { Analytics } from "@/components/providers/Analytics";
 import { Reveal } from "@/components/providers/Reveal";
 import { show } from "@/lib/facts";
@@ -20,9 +20,19 @@ const mona = Mona_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: business.name.value,
+  // Search Console ownership tag; renders nothing while the token is unset.
+  verification: process.env.NEXT_PUBLIC_GSC_TOKEN ? { google: process.env.NEXT_PUBLIC_GSC_TOKEN } : undefined,
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, colorScheme: "light dark" };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: pwa.themeLight },
+    { media: "(prefers-color-scheme: dark)", color: pwa.themeDark },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -35,7 +45,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {ui.skipToContent}
         </a>
         <Reveal />
-        <Analytics id={process.env.NEXT_PUBLIC_GA4_ID || show(business.ga4Id)} />
+        <Analytics id={process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_GA4_ID || show(business.ga4Id)}
+          gtmId={process.env.NEXT_PUBLIC_GTM_ID || null}
+        />
         {children}
       </body>
     </html>
