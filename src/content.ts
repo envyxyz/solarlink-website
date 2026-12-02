@@ -245,6 +245,17 @@ export const ogImage = {
   alt: "SolarLink: Solar Solution & Installation",
 };
 
+/** Browser chrome colour and the web app manifest (brand tokens --surface and --night in src/styles/tokens.css). */
+export const pwa = {
+  // meta theme-color and the manifest cannot read CSS variables, so the two token values are mirrored here.
+  // eslint-disable-next-line local/no-raw-hex
+  themeLight: "#fdfdfb",
+  // eslint-disable-next-line local/no-raw-hex
+  themeDark: "#171d15",
+  shortName: "SolarLink",
+  description: "Solar solutions and installation in Pakistan: Lahore, Islamabad and Sargodha.",
+};
+
 export type SeoEntry = {
   path: string;
   title: string;

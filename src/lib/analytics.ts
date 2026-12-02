@@ -23,16 +23,25 @@ export function track(name: string, params: Params = {}) {
 const FIRST = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
 
 /** Inject gtag.js once, after the first interaction. Nothing loads before that, and nothing at all without a shown id. */
-export function loadAnalytics(id: string | null) {
-  if (!id) return;
+export function loadAnalytics(id: string | null, gtmId: string | null = null) {
+  if (!id && !gtmId) return;
   const start = () => {
     FIRST.forEach((t) => removeEventListener(t, start));
-    gtag("js", new Date());
-    gtag("config", id, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-    document.head.append(s);
+    const add = (src: string) => {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = src;
+      document.head.append(s);
+    };
+    if (id) {
+      gtag("js", new Date());
+      gtag("config", id, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+      add(`https://www.googletagmanager.com/gtag/js?id=${id}`);
+    }
+    if (gtmId) {
+      (window.dataLayer ??= []).push({ "gtm.start": Date.now(), event: "gtm.js" });
+      add(`https://www.googletagmanager.com/gtm.js?id=${gtmId}`);
+    }
   };
   FIRST.forEach((t) => addEventListener(t, start, { passive: true }));
 }
