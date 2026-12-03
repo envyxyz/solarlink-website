@@ -34,7 +34,7 @@ const panels = done(make({
     { type: "shop", heading: "Panels online", category: "panels" },
     { type: "brands", heading: "Brands" },
     { type: "prose", heading: "Panel brands we sell", paragraphs: [
-      "SolarLink sells panels from Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko. Tell us your roof and budget and we will suggest one that fits.",
+      "SolarLink sells panels from Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood, Aiko and Astronergy. Tell us your roof and budget and we will suggest one that fits.",
       "Panel warranty has two parts: a product warranty of 12 years and a performance warranty of 25 years. The product warranty covers faults in the panel. The performance warranty covers how much power it must still make as it ages. Both come from the maker, so read the datasheet for your model.",
     ] },
     { type: "prose", heading: "Panel types in plain words", paragraphs: [

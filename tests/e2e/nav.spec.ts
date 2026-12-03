@@ -22,8 +22,13 @@ test("desktop nav: links reachable by Tab, Enter follows a link", async ({ page 
     }
   }
   expect(seen).toEqual(Array.from({ length: n }, (_, i) => i));
+  // The row ends on the external store; Enter is tried on the internal link before it.
+  expect(last).toMatch(/^https:/);
+  await page.keyboard.press("Shift+Tab");
+  const href = await page.evaluate(() => document.activeElement?.getAttribute("href"));
+  expect(href).toMatch(/^\//);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(new RegExp(`${last}$`));
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
 
 test("phone menu: Enter opens, Tab reaches links, Escape closes and returns focus", async ({ page }) => {

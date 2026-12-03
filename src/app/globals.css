@@ -167,6 +167,16 @@
   }
 }
 
+/* Brand logo in the belt: grey and faint at rest, full colour under the pointer. Only opacity transitions. */
+@utility brand-logo {
+  filter: grayscale(1);
+  opacity: 0.5;
+  transition: opacity var(--dur-fast) var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { filter: none; opacity: 1; }
+  }
+}
+
 /* Marquee belt: faded edges, pauses on hover and on focus within, and by the pause button (data-paused). */
 @utility marquee {
   overflow: hidden;

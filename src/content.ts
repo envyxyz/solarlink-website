@@ -19,6 +19,8 @@ export type Fact<T = string> = {
 /** A content object that is itself a claim (a service, a brand). Same rule as a Fact. */
 export type Flagged = { confirmed: boolean; source: string };
 
+import { brandLogos, type BrandLogo } from "./content/brand-logos.ts";
+
 export const PLACEHOLDER = "[confirm with client]";
 
 const CLIENT = "Client, WhatsApp, 16 Nov 2026";
@@ -181,8 +183,8 @@ export const services: Service[] = [
   { slug: "net-metering-support", title: "Net metering support", short: "The application, approval and commissioning, filed for you.", path: "/services/net-metering-support/", confirmed: true, source: AMEER },
 ];
 
-/** `wdth` and `weight` set the wordmark's type (Mona Sans axes) until official logo files arrive. */
-export type Brand = Flagged & { name: string; wdth: number; weight: number };
+/** `logo` comes from scripts/brand-logos.mjs. Without one, `wdth` and `weight` set the name in type (Mona Sans axes). */
+export type Brand = Flagged & { name: string; group: "inverter" | "panel"; logo?: BrandLogo; wdth: number; weight: number };
 const brandRows: [string, number, number][] = [
   // Inverter brands sold, then panel brands sold (client fact sheet).
   ["Huawei", 90, 600],
@@ -206,13 +208,17 @@ const brandRows: [string, number, number][] = [
   ["Trina", 115, 650],
   ["Jolywood", 100, 600],
   ["Aiko", 125, 800],
+  ["Astronergy", 100, 700],
 ];
-export const brands: Brand[] = brandRows.map(([name, wdth, weight]) => ({
+const panelsFrom = brandRows.findIndex(([name]) => name === "Canadian Solar");
+export const brands: Brand[] = brandRows.map(([name, wdth, weight], i) => ({
   name,
+  group: i < panelsFrom ? "inverter" : "panel",
+  logo: brandLogos[name.toLowerCase().replaceAll(" ", "-")],
   wdth,
   weight,
   confirmed: true,
-  source: SHEET,
+  source: name === "Astronergy" ? "Client on WhatsApp, 3 Dec 2026 (sent the logo)" : SHEET,
 }));
 
 // Products, projects, reviews and questions live in src/content/home/*.ts (re-exported below).

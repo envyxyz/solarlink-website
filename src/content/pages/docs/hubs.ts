@@ -108,7 +108,7 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
         "Our shops sell these over the counter and also install them. Stock and prices change often, so we do not list them here. Call or message the nearest shop.",
       ] },
       { type: "prose", heading: "The full range", paragraphs: [
-        "Solar panels; hybrid, on-grid and PV inverters; lithium-ion batteries and UPS; mounting structures; DC wires and AC cables; AC and DC breakers; lightning arresters; and earthing wire and earthing chemical. Panels: Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko. Inverters: Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech.",
+        "Solar panels; hybrid, on-grid and PV inverters; lithium-ion batteries and UPS; mounting structures; DC wires and AC cables; AC and DC breakers; lightning arresters; and earthing wire and earthing chemical. Panels: Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood, Aiko and Astronergy. Inverters: Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech.",
       ] },
       { type: "prose", heading: "Distributor and quotes", paragraphs: [
         "SolarLink is an authorised distributor for Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, Maxify Batteries, WSE (Renesola), Hopetrek, Voltax Power, Baykee, Novatech and Trox.",
@@ -120,7 +120,7 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
       { type: "brands", heading: "Brands" },
       faq("Questions about products", [
         ["Do you sell products without installing them?", "Yes. The shops sell panels, inverters, batteries and other items such as UPS units over the counter."],
-        ["Which brands do you sell?", "Panels: Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko. Inverters: Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech. Stock changes, so ask the shop or check the online store."],
+        ["Which brands do you sell?", "Panels: Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood, Aiko and Astronergy. Inverters: Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech. Stock changes, so ask the shop or check the online store."],
         ["Which brands are you an authorised distributor for?", "Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, Maxify Batteries, WSE (Renesola), Hopetrek, Voltax Power, Baykee, Novatech and Trox."],
         ["What warranty do the products carry?", "Panels have a 12-year product warranty and a 25-year performance warranty. Inverters rated IP20 or IP21 have 2 years on parts. Inverters rated IP65 or IP66 have 5 years with replacement. Lithium-ion batteries have a replacement warranty of at least 5 years, and some inverter and battery combinations up to 10 years. The installation work warranty is 60 to 180 days, depending on system size."],
         ["Can you check a quote I already have?", "Yes, send it to us. We will check that the parts, structure and protection are all listed, and tell you what is missing."],

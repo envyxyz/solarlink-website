@@ -495,3 +495,10 @@ Open:
 - Guard: `check-content` allows the one instalment sentence; `docs/BANNED-CLAIMS.md` lists what the answers clear.
 - Production still ships only the homepage and the FAQ, so install time and warranty show on draft pages only until those are published.
 - Open: quote requests by email and to the second number (the Worker only stores the lead and opens the outlet's WhatsApp); structure warranty; map pins; financing page title ("installments"); legal name and NTN display; rate per unit and sun hours; `CLAUDE.md` and `PRODUCT.md` still carry the older wording ("city offices", "Gaffar", banned install time).
+
+## 3 Dec 2026: brand logos in the belt
+
+- Two belts (inverters, solar panels) from `ui/BrandRows`, used by the homepage and `BrandsBlock`. Greyscale at 50% opacity, colour on hover, belt pauses on hover as before. Astronergy added (client sent its logo).
+- Logos from the brands' own sites (JA Solar from Wikimedia), originals and `sources.csv` in `../growth/Brand/Partners/`. Rebuild with `node scripts/brand-logos.mjs`: WebP, with a dark-theme copy where needed.
+- Checks: typecheck, lint, build pass; light and dark and hover checked in the browser. Not run: e2e, Lighthouse, phone width.
+- Open: Infinix has no logo (shows its name); Crown is not confirmed as the company sold in Pakistan; compare with the files the client sent.

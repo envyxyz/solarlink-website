@@ -40,6 +40,11 @@ export const hero = {
 
 export const belt = {
   aria: "Solar equipment brands SolarLink installs",
+  /** One belt per group, in this order. */
+  groups: [
+    { id: "inverter", label: "Inverters" },
+    { id: "panel", label: "Solar panels" },
+  ],
   /** Labels of the pause and play button beside the moving belt. */
   pause: { pause: "Pause the brand list", play: "Play the brand list" },
 };

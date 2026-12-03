@@ -78,7 +78,7 @@ export const services = [
       ] },
       { type: "prose", heading: "What good equipment means", paragraphs: [
         "Ask for the panel and inverter datasheets in the quote. Check the rated power, efficiency and test standards. Pick brands the maker supports in Pakistan, because service matters more in year seven than today.",
-        "SolarLink sells panels from Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko, and inverters from Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech. It is an authorised distributor for Fronus, Solarmax, Infinix and Maxpower, among other brands, and a Growatt Platinum Partner for 2026. You should be able to read each model number on your quote and on the box.",
+        "SolarLink sells panels from Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood, Aiko and Astronergy, and inverters from Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech. It is an authorised distributor for Fronus, Solarmax, Infinix and Maxpower, among other brands, and a Growatt Platinum Partner for 2026. You should be able to read each model number on your quote and on the box.",
       ] },
       { type: "prose", heading: "What to expect on installation day", paragraphs: [
         "The crew fixes the structure first, then the panels. Then they run DC cables to the inverter and AC cables to your distribution board. Earthing and surge protection go in before switch-on. Tell us early if a baby sleeps by day.",

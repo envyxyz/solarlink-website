@@ -301,7 +301,8 @@ Components (all in `src/components/pages/`, used only by `InnerPage`):
 | `blocks/QuoteFormBlock` | the `QuoteForm` island (`src/components/quote/`, new 23 Nov 2026) in a solid card on a sunken stage: name, phone, outlet and property as `SegmentedControl`s, optional bill and message in `Field` and `Textarea`. Posts to the Worker, then opens WhatsApp; errors in a `role="alert"` line and under each field. Hides the dock while on screen (one lime per view) |
 | `blocks/ShopBlock` | night stage, one shop category's `CategoryCard` with its store link |
 | `blocks/ProjectsBlock` | the home projects as `ProjectCard`s |
-| `blocks/BrandsBlock` | the brand `Marquee` with its pause button |
+| `blocks/BrandsBlock` | the `BrandRows` under a heading |
+| `ui/BrandRows` | brand logos in two `Marquee` belts (inverters, solar panels), each logo in a 144 by 40 box, greyscale at 50% opacity, full colour on hover; a brand without a logo file shows its name |
 | `blocks/FeatureBlock` | a statement on its own sunken or night stage, optionally with a render (never the hero's own) |
 
 Projects and brands are unconfirmed, so a production build renders none of them. Shop renders in production: it holds category panels only, linking to the online store.
