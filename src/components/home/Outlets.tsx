@@ -34,7 +34,7 @@ export function Outlets() {
                 <CardBody className="gap-3 p-5 lg:row-span-5 lg:grid lg:grid-rows-subgrid">
                   <div className="flex flex-wrap content-start items-center gap-x-4 gap-y-2">
                     <h3 className="text-h3">{o.city}</h3>
-                    <Chip>{footer.cityOffice}</Chip>
+                    <Chip>{footer.outletRole}</Chip>
                   </div>
                   {address ? <p className="text-body text-tone-ink-2">{address.slice(0, -1).join(", ")}</p> : <div className="hidden lg:block" />}
                   {phones ? (

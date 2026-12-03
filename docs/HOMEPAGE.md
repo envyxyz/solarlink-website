@@ -63,7 +63,7 @@ No visible label: the belt (accessible name from content) is the moving row acro
 6. **Reviews.** Quote cards, row of three, middle one inverted; old-site testimonials stay unconfirmed until the client confirms them (preview only); no rating, count or schema.
 7. **Shop preview.** Night stage. h2 "Panels, inverters and batteries, over the counter." `SegmentedControl` for the four categories, a row of `ProductCard`s, a text link to all products. Prices follow `priceMode`.
 8. **Projects.** Three `ProjectCard`s from content, link to all projects.
-9. **Outlets.** Three cards from content. Lahore first, marked head office. Tap-to-call and WhatsApp per outlet.
+9. **Outlets.** Three cards from content. Lahore first; each marked company outlet. Tap-to-call and WhatsApp per outlet.
 10. **Questions.** Five from the existing FAQ, rewritten to 40 to 60 word answers.
 11. **Closing call.** Full-width sunken stage: h2 and line on the left, quote and call buttons on the right; no image. The quote button is lime, the call button dark.
 12. **Footer.** Outlets, hours, link columns, socials, legal name and NTN when supplied, giant faded "SolarLink" wordmark sized to the page column. Full-bleed band, square corners, flush with the page bottom.

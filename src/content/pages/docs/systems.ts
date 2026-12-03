@@ -10,7 +10,8 @@ import { faq, freeSurvey, make, pics } from "./shared";
 import type { PageBlock, PageDoc } from "../types";
 
 const LASTMOD = "2026-11-23";
-const done = (d: PageDoc): PageDoc => ({ ...d, lastmod: LASTMOD });
+// The size pages carry the warranty row the client answers of 3 Dec 2026 extended.
+const done = (d: PageDoc): PageDoc => ({ ...d, lastmod: d.path.endsWith("kw/") ? "2026-12-03" : LASTMOD });
 
 const sizingBlock = (lead: string): PageBlock => ({ type: "sizing", heading: "Size it from your bill", lead });
 
@@ -294,7 +295,7 @@ const size = (s: Size): PageDoc => {
         { label: "System types", value: "On-grid, hybrid or off-grid" },
         freeSurvey,
         { label: "Price", value: "Quoted in a written PDF quotation after the survey" },
-        { label: "Warranty", value: "Panels: 12 years product, 25 years performance. Inverters: IP20/21 2 years parts, IP65/66 5 years replacement" },
+        { label: "Warranty", value: "Panels: 12 years product, 25 years performance. Inverters: IP20/21 2 years parts, IP65/66 5 years replacement. Lithium-ion batteries: at least 5 years replacement. Installation work: 60 to 180 days, by system size" },
       ] },
       { type: "prose", heading: `What a ${kw} kW system suits`, paragraphs: [s.suits, s.runs] },
       { type: "prose", heading: "What it makes, and what that depends on", paragraphs: [

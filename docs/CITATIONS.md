@@ -1,6 +1,6 @@
 # Citations plan
 
-Status: PENDING CLIENT APPROVAL. The values below were copied from `src/content.ts` on 30 Nov 2026 (client fact sheet and client messages; the sources are in that file). Anything under "To resolve" is not final. The owner approves each NAP block before anything is submitted anywhere. There are three outlets: Lahore, Islamabad and Sargodha. Rawalpindi is closed: never list it, and report or merge any old listing for it.
+Status: PENDING CLIENT APPROVAL. The values below were copied from `src/content.ts` on 30 Nov 2026 (client fact sheet and client messages; postcode and hours updated 3 Dec 2026 from the client answers; the sources are in that file). Anything under "To resolve" is not final. The owner approves each NAP block before anything is submitted anywhere. There are three outlets: Lahore, Islamabad and Sargodha. Rawalpindi is closed: never list it, and report or merge any old listing for it.
 
 NAP means name, address, phone. Hours, website and description go in the same block.
 
@@ -10,29 +10,29 @@ Shared by all outlets:
 - Name: SolarLink (as drawn in the logo; the old site also wrote "Solarlink"). Legal name: [client to confirm]
 - Short description: [client to confirm, 750 characters at most, no claims]
 
-### Lahore (head office) - PENDING CLIENT APPROVAL
-- Address: Shop No. 05, Munawar Center, Opp. State Bank Building, 30-The Mall Road, Lahore 54700
+### Lahore (company outlet) - PENDING CLIENT APPROVAL
+- Address: Shop No. 05, Munawar Center, Opp. State Bank Building, 30-The Mall Road, Lahore 54000
 - Phones: 042-37117713, 042-37117714, 0321-8425777 (international +92-42-37117713, +92-42-37117714, +92 321 8425777)
 - WhatsApp: 0325-8425777 (+92 325 8425777)
 - Hours: Monday to Saturday 10:00 AM to 8:00 PM, closed Sunday
 - Website: https://solarlink.com.pk/outlets/lahore/
-- To resolve: postcode (the fact sheet in `src/content.ts` says 54700, `docs/LAUNCH-BLOCKERS.md` says 54000); WhatsApp 0325-8425777 differs from the mobile 0321-8425777 by one digit, so test it; take the map pin from the Google profile.
+- To resolve: WhatsApp 0325-8425777 differs from the mobile 0321-8425777 by one digit, so test it; take the map pin from the Google profile.
 
 ### Islamabad - PENDING CLIENT APPROVAL
 - Address: House No. 514, North Service Road, Sector I-14/3, Islamabad 44000
 - Phones: 051-5204555, 0339-3555000 (+92-51-5204555, +92 339 3555000)
 - WhatsApp: 0339-3555111 (+92 339 3555111)
-- Hours: Monday to Thursday and Saturday 10:00 AM to 8:00 PM, closed Friday
+- Hours: Saturday to Thursday 10:00 AM to 8:00 PM, closed Friday
 - Website: https://solarlink.com.pk/outlets/islamabad/
-- To resolve: Sunday hours; postcode; the fact sheet's second WhatsApp 0323-5551795 is the number the old site gave for Rawalpindi, so ask before listing it.
+- To resolve: the fact sheet's second WhatsApp 0323-5551795 is the number the old site gave for Rawalpindi, so ask before listing it.
 
 ### Sargodha - PENDING CLIENT APPROVAL
 - Address: Block No. 05, Aslahy Wali Gali, Near Company Bagh, Sargodha 40100
 - Phones: 048-3720111, 0313-7084973 (+92-48-3720111, +92 313 7084973)
 - WhatsApp: 0313-7084973 (+92 313 7084973)
-- Hours: Monday to Thursday and Saturday 10:00 AM to 8:00 PM, closed Friday
+- Hours: Saturday to Thursday 10:00 AM to 8:00 PM, closed Friday
 - Website: https://solarlink.com.pk/outlets/sargodha/
-- To resolve: Sunday hours; postcode; address spelling.
+- To resolve: address spelling.
 
 ### Multan and Gilgit
 No address, phone or staff exist (22-word "coming soon" stubs). No listing for either until the owner confirms a staffed office with a full block like the above. The old site also said 4, 5 and 6 offices; the number must be settled before any description says it.

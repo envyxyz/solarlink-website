@@ -10,7 +10,6 @@ export type NavLink = { label: string; href: string; children?: { label: string;
 
 export const nav = {
   main: [
-    { label: "Shop", href: STORE_URL },
     {
       label: "Services",
       href: "/services/",
@@ -47,6 +46,8 @@ export const nav = {
         { label: "All outlets", href: "/outlets/" },
       ],
     },
+    // Last in the row, and last in the phone sheet (Nav.tsx).
+    { label: "Shop", href: STORE_URL },
   ] as NavLink[],
   /** Extra links only the phone sheet carries (they sit in the footer on desktop). */
   sheetExtra: [
@@ -62,7 +63,6 @@ export const nav = {
 /** Footer: columns and legal line follow docs/COPY-HOME.md section 12. Every href is a path in src/routes.ts, except the store. */
 export const footer = {
   outletsTitle: "Outlets",
-  cityOffice: "City office",
   outletRole: "Company outlet",
   hoursTitle: "Hours",
   callLabel: "Call",

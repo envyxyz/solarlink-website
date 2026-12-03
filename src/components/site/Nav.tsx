@@ -11,6 +11,8 @@ import { NavFade } from "./NavFade";
 import { NavShrink } from "./NavShrink";
 
 const PANEL_ID = "nav-panel";
+/** Phone sheet order: the main links with their children, then the extras, and the shop last. */
+const sheetLinks = [...nav.main.slice(0, -1).flatMap((l) => [l, ...(l.children ?? []).map((c) => ({ ...c, sub: true }))]), ...nav.sheetExtra, ...nav.main.slice(-1)];
 const panelLink = "focus-ring flex min-h-control items-center rounded-tile px-4 text-control hover:bg-sunken";
 const link = "focus-ring dur-fast inline-flex min-h-control items-center rounded-pill px-2 text-control transition-colors xl:px-4 hover:bg-sunken";
 
@@ -80,7 +82,7 @@ export function Nav({ variant = "float" }: { variant?: "float" | "bar" }) {
         <div id={PANEL_ID} className="nav-panel lg:hidden">
           <div className="min-h-0 overflow-hidden">
             <ul className="nav-panel-max overflow-y-auto px-2 pb-2">
-              {[...nav.main.flatMap((l) => [l, ...(l.children ?? []).map((c) => ({ ...c, sub: true }))]), ...nav.sheetExtra].map((l, i) => (
+              {sheetLinks.map((l, i) => (
                 <li key={l.href + l.label} className="nav-item flex items-center gap-2" style={{ "--i": i } as CSSProperties}>
                   {i === 0 && (
                     <Button href={nav.quote.href} className="order-2 sm:hidden">

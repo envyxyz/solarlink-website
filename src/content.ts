@@ -27,6 +27,8 @@ const WEB = "Website says (solarlink.com.pk crawl, 13 Nov 2026), Business Profil
 const TODO = "Business Profile: nothing on file. Ask the client";
 const SHEET = "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)";
 
+const ANSWERS = "Client answers, 3 Dec 2026 (growth/Documents/SolarLink Fact Sheet and Answers from client - 3 Dec.pdf)";
+
 const ok = <T>(value: T, source: string): Fact<T> => ({ value, confirmed: true, source });
 const web = <T>(value: T, source = WEB): Fact<T> => ({ value, confirmed: false, source });
 const estimate = <T>(value: T, source: string): Fact<T> => ({ value, confirmed: false, shownAsEstimate: true, source });
@@ -56,8 +58,8 @@ export type Outlet = {
 };
 
 const hours = () => ok("Mon to Sat 10:00 AM to 8:00 PM, Sunday closed", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)");
-/** Islamabad and Sargodha take Friday off (fact sheet); whether they open on Sunday instead is still to confirm. */
-const hoursFriOff = () => web("Mon to Thu and Sat 10:00 AM to 8:00 PM, Friday closed", "Client fact sheet, 30 Nov 2026: same hours, Friday off. Sunday to confirm");
+/** Islamabad and Sargodha close on Friday and open on Sunday. */
+const hoursFriOff = () => ok("Sat to Thu 10:00 AM to 8:00 PM, Friday closed", ANSWERS);
 const noGeo = (): Fact<{ lat: number; lng: number } | null> => ({ value: null, confirmed: false, source: "Map pins: ask the client" });
 const noMap = (): Fact<string | null> => ({ value: null, confirmed: false, source: "Map link: ask the client" });
 
@@ -73,7 +75,7 @@ export const outlets: Outlet[] = [
     ),
     footerAddress: ok("Shop No. 05, Munawar Center, Opp. SBP Building, Mall Road", "Client, on WhatsApp, 16 Nov 2026 (Munawar Center is the only Lahore shop)"),
     area: ok("The Mall", "Client, on WhatsApp, 16 Nov 2026 (Munawar Center, The Mall)"),
-    postcode: ok("54700", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
+    postcode: ok("54000", ANSWERS),
     phones: ok(["042-37117713", "042-37117714", "0321-8425777"], "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
     whatsapp: ok("0325-8425777", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
     hours: hours(),
@@ -124,7 +126,7 @@ export const business = {
   ntn: todo(),
   founded: ok(2018, "Client fact sheet, 30 Nov 2026: in the solar business since 2018; company established 2023"),
   established: ok(2023, SHEET),
-  /** The registered entities. Which one is the trading name is still open, so legalName stays a placeholder. */
+  /** The registered entities. legalName is not shown. */
   entities: ok(["Solarlink (sole proprietor)", "Solarlink SMC PVT LTD", "Solarlink PVT LTD"], SHEET),
   registeredWith: ok("SECP and FBR", SHEET),
   teamSize: ok({ min: 26, max: 50 }, SHEET),
@@ -132,7 +134,7 @@ export const business = {
   domain: ok("solarlink.com.pk", "Business Profile, Identity"),
   siteUrl: ok("https://solarlink.com.pk", "Business Profile, Identity (apex, https)"),
   email: ok("info@solarlink.com.pk", "Client fact sheet, 30 Nov 2026 (growth/Documents/SolarLink Fact Sheet from client - 30 Nov.pdf)"),
-  contactPerson: ok("Abdul Gaffar", `${AMEER}. Managing Director and co-founder (client fact sheet, 30 Nov 2026)`),
+  contactPerson: ok("Abdul Ghaffar", ANSWERS),
   contactRole: ok("Managing Director and co-founder", SHEET),
   ga4Id: web("G-50GMQWKL7R", "docs/PRD.md open question 10: confirm the client owns this property"),
   locale: "en-PK",
@@ -155,8 +157,8 @@ export const business = {
       `${AMEER}; ${CLIENT}`,
     ),
     long: ok(
-      "SolarLink is a solar company with city offices in Lahore, Islamabad and Sargodha. We install solar systems for homes and for commercial and industrial sites, file net metering applications and give after-sales support. We also supply solar panels, inverters and batteries, and other appliances such as UPS. Visit the Lahore city office at Munawar Center, The Mall, Lahore, or the Islamabad and Sargodha offices.",
-      `${AMEER}; ${CLIENT}`,
+      "SolarLink is a solar company with company outlets in Lahore, Islamabad and Sargodha. We install solar systems for homes and for commercial and industrial sites, file net metering applications and give after-sales support, with monthly and yearly plans for maintenance and solar panel washing. We also supply solar panels, inverters and batteries, and other appliances such as UPS. Visit the Lahore outlet at Munawar Center, The Mall, Lahore, or the Islamabad and Sargodha outlets.",
+      `${AMEER}; ${CLIENT}; ${ANSWERS}`,
     ),
   },
 };
@@ -273,7 +275,7 @@ export const seo: Record<string, SeoEntry> = {
     description:
       "SolarLink sizes, supplies and installs solar for homes, businesses and industry. Shops in Lahore, Islamabad and Sargodha. Get a free site survey.",
     h1: "Solar sized to your bill.",
-    lastmod: "2026-11-30",
+    lastmod: "2026-12-03",
     indexable: true,
   },
   notFound: {

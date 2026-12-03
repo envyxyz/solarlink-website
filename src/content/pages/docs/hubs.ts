@@ -14,12 +14,15 @@ type Hub = {
   from: PageDoc[]; image?: PageDoc["image"]; before?: PageBlock[]; after?: PageBlock[]; related: { label: string; href: string }[];
 };
 
-const hub = (h: Hub): PageDoc =>
-  make({
+const hub = (h: Hub): PageDoc => {
+  const doc = make({
     path: h.path, kind: "hub", title: h.title, description: h.description, h1: h.h1, lead: h.lead, image: h.image,
     blocks: [...(h.before ?? []), { type: "links", heading: h.heading, items: h.from.map((d) => ({ label: d.h1, text: d.lead, href: d.path, image: d.image, backdrop: d.backdrop })) }, ...(h.after ?? [])],
     related: h.related,
   });
+  // Changed by the client answers of 3 Dec 2026.
+  return ["/products/", "/outlets/"].includes(h.path) ? { ...doc, lastmod: "2026-12-03" } : doc;
+};
 
 const quote = { label: "Get a quote", href: "/get-quote/" };
 
@@ -108,7 +111,7 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
         "Solar panels; hybrid, on-grid and PV inverters; lithium-ion batteries and UPS; mounting structures; DC wires and AC cables; AC and DC breakers; lightning arresters; and earthing wire and earthing chemical. Panels: Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko. Inverters: Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech.",
       ] },
       { type: "prose", heading: "Distributor and quotes", paragraphs: [
-        "SolarLink is an authorised distributor for Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, WSE Batteries, Hopetrek, Voltax Power, Baykee, Novatech and Trox.",
+        "SolarLink is an authorised distributor for Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, Maxify Batteries, WSE (Renesola), Hopetrek, Voltax Power, Baykee, Novatech and Trox.",
         "When you compare quotes, compare the same things: the make and model, the rating, the data sheet and the maker's written warranty. A low price that leaves out the structure or protection is not the same offer.",
       ] },
     ],
@@ -118,8 +121,8 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
       faq("Questions about products", [
         ["Do you sell products without installing them?", "Yes. The shops sell panels, inverters, batteries and other items such as UPS units over the counter."],
         ["Which brands do you sell?", "Panels: Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko. Inverters: Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech. Stock changes, so ask the shop or check the online store."],
-        ["Which brands are you an authorised distributor for?", "Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, WSE Batteries, Hopetrek, Voltax Power, Baykee, Novatech and Trox."],
-        ["What warranty do the products carry?", "Panels have a 12-year product warranty and a 25-year performance warranty. Inverters rated IP20 or IP21 have 2 years on parts. Inverters rated IP65 or IP66 have 5 years with replacement."],
+        ["Which brands are you an authorised distributor for?", "Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, Maxify Batteries, WSE (Renesola), Hopetrek, Voltax Power, Baykee, Novatech and Trox."],
+        ["What warranty do the products carry?", "Panels have a 12-year product warranty and a 25-year performance warranty. Inverters rated IP20 or IP21 have 2 years on parts. Inverters rated IP65 or IP66 have 5 years with replacement. Lithium-ion batteries have a replacement warranty of at least 5 years, and some inverter and battery combinations up to 10 years. The installation work warranty is 60 to 180 days, depending on system size."],
         ["Can you check a quote I already have?", "Yes, send it to us. We will check that the parts, structure and protection are all listed, and tell you what is missing."],
       ]),
     ],
@@ -144,7 +147,7 @@ export const hubs = (all: { services: PageDoc[]; systems: PageDoc[]; products: P
         ["Can I just walk in?", "Yes. Opening hours are on each shop's page. If you want to see a particular product, call or message first to save a wasted trip."],
         ["Do all shops do the same work?", "They sell products, install systems and file net metering applications. The Sargodha shop also works on farm and tubewell systems."],
         ["Where is the Lahore shop?", "At Munawar Center, on The Mall, opposite the State Bank building. It is the only SolarLink shop in Lahore."],
-        ["Do you have a shop where I live?", "If you are not in Lahore, Islamabad or Sargodha, message the nearest shop and ask if we can cover your site."],
+        ["Do you have a shop where I live?", "The Islamabad outlet also serves Rawalpindi, Taxila and nearby cities. Elsewhere, message the nearest shop and ask if we can cover your site."],
       ]),
     ],
     related: [quote, { label: "Contact us", href: "/contact-us/" }, { label: "Services", href: "/services/" }, { label: "Solar systems", href: "/solar-systems/" }],

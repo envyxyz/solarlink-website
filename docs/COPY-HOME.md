@@ -101,13 +101,13 @@ Photos: [confirm with client] (live pages say real photography is "coming soon";
 - Lead: Three shops. Walk in, call or message. While no shop shows a phone or WhatsApp number (production until confirmed): "Three shops. Walk in and talk to us."
 - Card buttons: Call this shop | Message on WhatsApp | Get directions
 
-| Field | Lahore (head office) | Islamabad | Sargodha | confirmed |
+| Field | Lahore | Islamabad | Sargodha | confirmed |
 |---|---|---|---|---|
 | Address | Shop No. 05, Munawar Center, Opp. State Bank Building, 30-The Mall Road, Lahore | House No. 514, North Service Road, Sector I-14/3, Islamabad | Block No. 05, Aslahy Wali Gali, Near Company Bagh, Sargodha | true (client, 16 Nov 2026) |
-| Postcode | 54000 (schema says 54700) | 44000 | 40100 | false |
+| Postcode | 54000 | 44000 | 40100 | Lahore true (client, 3 Dec 2026) |
 | Phone | 042-37117713, 042-37117714 | 051-5204555 | 048-3720111 | false |
 | WhatsApp | 0321-8425777 | 0339-3555000 | 0313-7084973 | false |
-| Hours | Mon to Sat 9:00 AM to 6:00 PM, Sunday closed | same | same | false (Google shows other hours) |
+| Hours | Mon to Sat 10:00 AM to 8:00 PM, Sunday closed | Sat to Thu 10:00 AM to 8:00 PM, Friday closed | same as Islamabad | true (client, 3 Dec 2026) |
 
 - Map pins: [confirm with client]
 - Alt text: "SolarLink shop front, Lahore" | "SolarLink shop front, Islamabad" | "SolarLink shop front, Sargodha" (photos [confirm with client])
@@ -139,8 +139,8 @@ Photos: [confirm with client] (live pages say real photography is "coming soon";
 - Shop links: Solar panels, Inverters, Batteries, Accessories, All products (UPS and backup has no page in `src/routes.ts` yet, so no link; Accessories is the nearest page that exists)
 - Solar links: Home solar, Business solar, Farm solar, Net metering, Projects
 - Company links: About SolarLink, Questions, Guides, Blog, Contact, Get a free quote
-- Outlets: Lahore (head office), Islamabad, Sargodha (as section 9)
-- Hours: Mon to Sat 9:00 AM to 6:00 PM, Sunday closed (unconfirmed)
+- Outlets: Lahore, Islamabad, Sargodha (as section 9)
+- Hours: per outlet, as in section 9
 - Socials: Facebook, Instagram, LinkedIn, TikTok, YouTube (from Business Profile; Pinterest optional)
 - Legal links: Privacy (`/privacy-policy/`), Sitemap (`/sitemap/`)
 - Legal line: "SolarLink is a trading name of [confirm with client]. NTN [confirm with client]." Shown only once both facts are confirmed. Until then the line is "(c) 2026 SolarLink. All rights reserved."

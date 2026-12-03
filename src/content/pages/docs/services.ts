@@ -1,14 +1,17 @@
 /*
   The five service pages. Written 23 Nov 2026. Every doc stays confirmed:false until the client signs off.
   Public facts (sun yield, NEPRA rules) name their source in the text. SolarLink facts (size ranges, free survey, PDF
-  quotation, warranty, brands, payment, 110 MW, since 2018) come from the Client fact sheet, 30 Nov 2026. No price,
-  install time, rating or licence claim appears here; the sizing card and WhatsApp quote carry the price conversation.
+  quotation, warranty, brands, payment, 110 MW, since 2018) come from the Client fact sheet, 30 Nov 2026; install time,
+  work and battery warranty, maintenance plans and card payment from the Client answers, 3 Dec 2026 (growth/Documents/SolarLink Fact Sheet and Answers from client - 3 Dec.pdf). No price,
+  rating or licence claim appears here; the sizing card and WhatsApp quote carry the price conversation.
 */
 import { faq, freeSurvey, make, pics } from "./shared";
 import type { PageBlock } from "../types";
 
 const LASTMOD = "2026-11-23";
-const stamp = <T extends ReturnType<typeof make>>(d: T): T => ({ ...d, lastmod: LASTMOD });
+/** Pages the client answers of 3 Dec 2026 changed (install time, warranty, maintenance, payment). */
+const ANSWERED = ["/services/residential-solar/", "/services/commercial-solar/", "/services/industrial-solar/"];
+const stamp = <T extends ReturnType<typeof make>>(d: T): T => ({ ...d, lastmod: ANSWERED.includes(d.path) ? "2026-12-03" : LASTMOD });
 
 const sizing = (lead = "Move the slider to see a rough system size for your bill. It is an estimate. The site survey confirms it."): PageBlock => ({ type: "sizing", heading: "Size it from your bill", lead });
 const flow = (mode: "on-grid" | "hybrid" | "off-grid", heading = "How the power flows"): PageBlock => ({ type: "diagram", heading, mode });
@@ -51,9 +54,11 @@ export const services = [
         { label: "System types", value: "On-grid, hybrid and off-grid" },
         freeSurvey,
         { label: "Quotation", value: "Written, as a PDF" },
-        { label: "Payment", value: "Cash, bank transfer, cheque or online transfer" },
+        { label: "Payment", value: "Cash, bank transfer, cheque, online transfer or card machine" },
         { label: "Panel warranty", value: "12 years product, 25 years performance" },
         { label: "Inverter warranty", value: "IP20/21: 2 years parts. IP65/66: 5 years replacement" },
+        { label: "Lithium-ion battery warranty", value: "At least 5 years, replacement. Some combinations up to 10 years" },
+        { label: "Installation work warranty", value: "60 to 180 days, by system size" },
       ] },
       { type: "facts", heading: "Rough size by monthly units", items: [
         { label: "300 units a month", value: "About 3 kW, 6 panels of 580 W" },
@@ -81,20 +86,21 @@ export const services = [
       ] },
       { type: "prose", heading: "Cleaning and upkeep", paragraphs: [
         "Dust is the main loss in Punjab. Rinse the panels with clean water early in the morning or after sunset, when the glass is cool. Never spray cold water on hot glass. Check the daily generation in the inverter app. A sudden drop on a clear day means something needs checking.",
+        "SolarLink offers after-installation maintenance and solar panel washing, on monthly and yearly plans.",
       ] },
       sizing(),
       faq("Questions about home solar", [
         ["How much does a residential solar system cost in Pakistan?", "It depends on the size, equipment, battery and roof work. We do not show a price here, because a 5 kW on-grid and a 5 kW hybrid system can differ a lot. Use the sizing card, or send a bill on WhatsApp. After a free site survey, you get a written PDF quotation for your house."],
         ["What size solar system do I need for my home?", "Start from your monthly units. As a rough rule, divide the units by about 117 to get kW, using the sizing card's assumptions. Roof area and sanctioned load can limit it. The site survey confirms the final number."],
-        ["How long does residential installation take?", "It depends on the system size and the roof. The schedule goes in your written proposal. Net metering approval follows the electricity company's own timetable, which we do not control."],
+        ["How long does residential installation take?", "Usually one day for 1 to 12 kW, two to three days for 15 to 25 kW and about a week for 30 to 100 kW. Larger systems depend on the site. The schedule goes in your written proposal. Net metering approval follows the electricity company's own timetable, which we do not control."],
         ["Will my bijli ka bill really go to zero?", "We cannot promise that. Under the 2026 prosumer rules, exports are credited at a rate lower than the retail rate. You also pay fixed charges, taxes and the units you import in the evening. A well-sized system cuts the bill sharply, but not always to zero."],
         ["What happens to my solar system during load-shedding?", "An on-grid system switches off when the grid fails, as a safety rule. A hybrid system with a battery keeps the loads on the backup circuit running."],
         ["Does SolarLink help with net metering for homes?", "Yes. We prepare the documents, file the application with your electricity company, follow the inspection and attend the meter change."],
-        ["What warranty comes with the system?", "Panels have a 12-year product warranty and a 25-year performance warranty. Inverters rated IP20 or IP21 have 2 years on parts. IP65 or IP66 inverters have 5 years replacement. Get each term in writing in your quote, with the start date and what it covers."],
+        ["What warranty comes with the system?", "Panels have a 12-year product warranty and a 25-year performance warranty. Inverters rated IP20 or IP21 have 2 years on parts. IP65 or IP66 inverters have 5 years replacement. Lithium-ion batteries have a replacement warranty of at least 5 years, and some inverter and battery combinations up to 10 years. The installation work warranty is 60 to 180 days, depending on system size. Get each term in writing in your quote."],
         ["How many solar panels do I need?", "Divide the system size by the panel rating. A 5 kW system with 580 W panels needs 9 panels (8.6 rounded up). A 10 kW system needs 18. Each panel is about 2.6 square metres, so 10 panels need about 26 square metres of clear roof, plus space for walkways and row gaps."],
         ["What is the payback period?", "Payback is the system cost divided by the yearly bill saving. It depends on your slab, how much power you use yourself and the price you pay. A home on a high slab with daytime use pays back faster. Ask for the calculation in the proposal and check its assumptions."],
         ["Can solar panels run an AC in Pakistan?", "Yes. On-grid, the AC runs from the panels by day and from the grid otherwise. A 1.5 ton inverter AC draws roughly 1 to 1.5 kW while the compressor runs. One AC needs around 2 to 3 panels' worth of output in the sun. Running ACs at night needs a battery."],
-        ["Does SolarLink provide after-sales support?", "Call or message the shop that installed your system. Each shop's phone and WhatsApp number is on its outlet page."],
+        ["Does SolarLink provide after-sales support?", "Call or message the shop that installed your system. SolarLink offers after-installation maintenance and solar panel washing, on monthly and yearly plans. Each shop's phone and WhatsApp number is on its outlet page."],
         ["What is the best solar system for a home in Pakistan?", "There is no single best system. On-grid with net metering costs least for a home with few cuts and high daytime use. A home with hours of power cuts needs hybrid with a battery. Choose by your bill and your cuts."],
       ]),
       { type: "links", heading: "Read next", items: [
@@ -137,9 +143,11 @@ export const services = [
         { label: "Commercial system sizes", value: "25 kW to 100 kW, for shops, offices and small industrial units" },
         freeSurvey,
         { label: "Quotation", value: "Written, as a PDF" },
-        { label: "Payment", value: "Cash, bank transfer, cheque or online transfer" },
+        { label: "Payment", value: "Cash, bank transfer, cheque, online transfer or card machine" },
         { label: "Panel warranty", value: "12 years product, 25 years performance" },
         { label: "Inverter warranty", value: "IP20/21: 2 years parts. IP65/66: 5 years replacement" },
+        { label: "Lithium-ion battery warranty", value: "At least 5 years, replacement. Some combinations up to 10 years" },
+        { label: "Installation work warranty", value: "60 to 180 days, by system size" },
       ] },
       { type: "facts", heading: "Systems we plan for", items: [
         { label: "Shops and retail", value: "Lights, fridges, ACs and signage on a single or three-phase connection" },
@@ -167,8 +175,8 @@ export const services = [
         ["How much can a business save with solar?", "It depends on your tariff category, how much daytime load the system covers and the system price, so we do not quote a percentage. Send your bills and we show the calculation with every assumption listed, so you can test it."],
         ["What size commercial system do I need?", "Start from your daytime units and peak demand in kW. Then check the roof or ground area and the sanctioned load. A 10 kW array needs about 55 to 70 square metres of clear roof, with spacing."],
         ["Can a business get net metering?", "Yes, if you have a grid connection. You apply under the NEPRA prosumer regulations. The size is limited by your sanctioned load, and your electricity company checks the transformer. We prepare and file the application."],
-        ["How long does a commercial installation take?", "It depends on the size, structure and permits. The schedule goes in the written proposal after the survey."],
-        ["What warranty comes with a commercial system?", "Panels have a 12-year product warranty and a 25-year performance warranty. Inverters rated IP20 or IP21 have 2 years on parts. IP65 or IP66 inverters have 5 years replacement."],
+        ["How long does a commercial installation take?", "Usually one day for 1 to 12 kW, two to three days for 15 to 25 kW and about a week for 30 to 100 kW. Larger systems depend on the site. Structure and permits can change this, so the schedule goes in the written proposal."],
+        ["What warranty comes with a commercial system?", "Panels have a 12-year product warranty and a 25-year performance warranty. Inverters rated IP20 or IP21 have 2 years on parts. IP65 or IP66 inverters have 5 years replacement. Lithium-ion batteries have a replacement warranty of at least 5 years, and some inverter and battery combinations up to 10 years. The installation work warranty is 60 to 180 days, depending on system size."],
         ["Is solar suitable for rented premises?", "Yes, if the owner agrees in writing and the lease is long enough. Ask about removing and refitting the system."],
         ["What happens to operations during installation?", "Most of the work is on the roof. We plan the short shutdown to connect the inverter for your quietest hour."],
         ["Is solar viable with so much load-shedding?", "On-grid solar saves units but switches off in an outage. If outages cost you money, add a battery or hybrid inverter on the critical circuit only."],
@@ -203,6 +211,8 @@ export const services = [
         freeSurvey,
         { label: "Quotation", value: "Written, as a PDF" },
         { label: "Inverter warranty", value: "IP20/21: 2 years parts. IP65/66: 5 years replacement" },
+        { label: "Lithium-ion battery warranty", value: "At least 5 years, replacement. Some combinations up to 10 years" },
+        { label: "Installation work warranty", value: "60 to 180 days, by system size" },
       ] },
       { type: "facts", heading: "What we need from you", items: [
         { label: "Bills", value: "Twelve months of electricity bills, and a load log if you have one" },
@@ -240,7 +250,7 @@ export const services = [
         { id: "q2", question: "Will solar cover my whole factory?", answer: "Rarely. It cuts daytime units. Night shifts, and fixed and demand charges, stay with the grid unless you add storage. Storage at factory scale is expensive." },
         { id: "q3", question: "How is the price decided?", answer: "It depends on the size, equipment, roof or land work and grid connection. After the free survey, you get a written PDF quotation with an equipment list, so you can compare it with other offers." },
         { id: "q4", question: "Do you handle the approvals?", answer: "Yes. We prepare and file the electricity company application and follow it through inspection and the meter change." },
-        { id: "q5", question: "How long does a plant take to build?", answer: "It depends on the size, structure and approvals. The schedule is part of the written proposal after the survey." },
+        { id: "q5", question: "How long does a plant take to build?", answer: "A 100 kW system usually takes about a week. Larger plants depend on the site. The schedule is part of the written proposal after the survey." },
         { id: "q6", question: "Can the roof take the weight?", answer: "Often yes, but it must be checked: sheet condition, purlin size and spacing, and the fixing method. A structural check is part of the survey." },
         { id: "q7", question: "What happens if the grid goes down?", answer: "A grid-tied inverter shuts off in an outage, by design. Keep your generator as it is, or ask us to design a plant with islanding controls and storage." },
       ] },

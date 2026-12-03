@@ -48,8 +48,8 @@ export const routes: Route[] = [
   { path: "/contact-us/", kind: "company", primary: "solarlink contact number", stage: "launch" },
   { path: "/get-quote/", kind: "company", primary: "solar quotation", stage: "launch", legacy: ["/solar-quote-punjab.html"] },
   { path: "/faqs/", kind: "guide", primary: "solar system faqs pakistan", stage: "launch", legacy: ["/faqs.html"] },
-  { path: "/solar-financing/", kind: "service", primary: "solar system on installments", stage: "launch", needs: "Whether installments are offered, in which cities, through which bank or in-house, and the terms." },
-  { path: "/warranty-and-support/", kind: "company", primary: "solar system warranty pakistan", stage: "next", needs: "Written warranty terms (the old site says 1 year in some places and 2 in others) and the after-sales process." },
+  { path: "/solar-financing/", kind: "service", primary: "solar system on installments", stage: "launch", needs: "Answered 3 Dec 2026: no instalment plans offered directly. Open: the ranking title says 'installments', so agree the title before publishing." },
+  { path: "/warranty-and-support/", kind: "company", primary: "solar system warranty pakistan", stage: "next", needs: "Answered 3 Dec 2026: work warranty 60 to 180 days, lithium-ion batteries 5 to 10 years, maintenance plans. Open: structure warranty and the claim process." },
 
   /* Services */
   { path: "/services/", kind: "hub", primary: "solar services in pakistan", stage: "launch" },
@@ -82,7 +82,8 @@ export const routes: Route[] = [
   { path: "/products/solar-panels/canadian-solar/", kind: "product", primary: "canadian solar panel price in pakistan", stage: "next", needs: "Dealer status and the models stocked." },
 
   /* Outlets: each owns its city. /locations/* was merged into /outlets/* on the old site.
-     Client, 16 Nov 2026: Rawalpindi is closed (301 to Islamabad). Multan and Gilgit are not open (301 to the hub). */
+     Client, 16 Nov 2026: Rawalpindi is closed (301 to Islamabad). Multan and Gilgit are not open (301 to the hub).
+     Client, 3 Dec 2026: the Islamabad outlet serves Rawalpindi, Taxila and nearby cities (service area, not an outlet). */
   { path: "/outlets/", kind: "hub", primary: "solarlink outlets", stage: "launch", legacy: ["/outlets/multan/", "/locations/multan.html", "/locations/multan/", "/outlets/gilgit/", "/locations/gilgit.html", "/locations/gilgit/"] },
   { path: "/outlets/lahore/", kind: "outlet", primary: "solar company in lahore", stage: "launch", legacy: ["/locations/lahore.html", "/locations/lahore/"] },
   { path: "/outlets/islamabad/", kind: "outlet", primary: "solar company in islamabad", stage: "launch", legacy: ["/locations/islamabad.html", "/locations/islamabad/", "/outlets/rawalpindi/", "/locations/rawalpindi.html", "/locations/rawalpindi/"] },

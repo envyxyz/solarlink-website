@@ -7,7 +7,7 @@ import { faq, make, pics } from "./shared";
 import type { PageDoc } from "../types";
 
 const LASTMOD = "2026-11-23";
-const done = (d: PageDoc): PageDoc => ({ ...d, lastmod: LASTMOD });
+const done = (d: PageDoc): PageDoc => ({ ...d, lastmod: d.path === "/products/batteries/" ? "2026-12-03" : LASTMOD });
 
 const stock = "We list no stock or prices here. Browse the online store, visit your nearest shop or send us a message.";
 
@@ -147,7 +147,7 @@ const batteries = done(make({
     { type: "shop", heading: "Batteries online", category: "batteries" },
     { type: "brands", heading: "Brands" },
     { type: "prose", heading: "Batteries we sell", paragraphs: [
-      "SolarLink sells lithium-ion batteries and UPS units. We are an authorised distributor for Jolta, GWM and WSE batteries. Tell us what you want to back up and we will suggest a battery and inverter that work together.",
+      "SolarLink sells lithium-ion batteries and UPS units. We are an authorised distributor for Jolta, GWM, Maxify and WSE (Renesola) batteries. Lithium-ion batteries have a replacement warranty of at least 5 years, and some inverter and battery combinations up to 10 years. Tell us what you want to back up and we will suggest a battery and inverter that work together.",
     ] },
     { type: "prose", heading: "Lithium and lead-acid", paragraphs: [
       "Lithium iron phosphate (LiFePO4) is the usual choice for new systems. You can use most of its charge every day, and it is light and needs almost no care. A built-in battery management system watches voltage, current and temperature.",

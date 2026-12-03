@@ -9,7 +9,8 @@ import type { PageBlock, PageDoc } from "../types";
   Sun figures: Global Solar Atlas (World Bank Group, ESMAP, Solargis) and PVGIS, read 23 Nov 2026, from
   docs/research/agy-2026-11-23/sun.md. Net metering and tariff text: NEPRA notifications as compiled in
   docs/research/agy-2026-11-23/net-billing.md and tariffs.md. That research is AI-compiled and every figure in it must be
-  checked against the NEPRA text before launch. Rawalpindi is closed: no doc here lists it (its URLs 301 to /outlets/islamabad/).
+  checked against the NEPRA text before launch. Rawalpindi is never an outlet (its URLs 301 to /outlets/islamabad/); it is part of the
+  Islamabad outlet's service area (client answers, 3 Dec 2026).
 */
 
 const num = (n: number) => n.toLocaleString("en-US");
@@ -83,7 +84,7 @@ const L: Copy = {
     ["How do I choose a solar company in Lahore?", "Ask for a written quote that lists the panels, inverter, structure and cables by model. Ask for a site visit before any number is fixed, and who files the LESCO paperwork. Pick a company with an address you can walk into. Our red flags guide has more warning signs."],
     ["How much does solar cost in Lahore?", "We don't publish a price here. The cost depends on the size, the inverter type, whether you want a battery and the roof structure. Send a recent LESCO bill and we'll write an itemised quote after a survey."],
     ["Do you work in DHA and Bahria Town?", "The old SolarLink site listed DHA and Bahria Town among its areas. Call the shop to confirm cover for your street. The survey settles it."],
-    ["How long does a job take?", "The survey sets the schedule, because the roof, the equipment order and the size all change it. Net metering approval runs on LESCO's timetable, not ours. The shop can tell you where your file stands."],
+    ["How long does a job take?", "Usually one day for 1 to 12 kW, two to three days for 15 to 25 kW and about a week for 30 to 100 kW. Larger systems depend on the site. The survey sets the schedule. Net metering approval runs on LESCO's timetable, not ours. The shop can tell you where your file stands."],
     ["Will my solar run during a power cut?", "Not if it's on-grid. An on-grid inverter shuts off when the grid fails, to keep line workers safe. A hybrid system with a battery keeps chosen loads running. The battery size decides for how long."],
     ["Is net metering available in Lahore?", "Yes, through LESCO, under the NEPRA Prosumer Regulations 2026. Exports are paid at a rate below the retail rate, so size your system for your own daytime use. The shop files the application for you."],
     ["Is this the only SolarLink shop in Lahore?", "Yes. The Munawar Center shop on The Mall is the only one in Lahore."],
@@ -97,7 +98,7 @@ const I: Copy = {
   areaNote: "Islamabad",
   title: "Solar Installation in Islamabad | Solar Company | SolarLink",
   description: "SolarLink's Islamabad shop on North Service Road, Sector I-14/3: solar systems, panels, inverters and batteries, with IESCO net metering filed for you.",
-  intro: "Walk in, call or message us about a system, a product or an IESCO net metering application.",
+  intro: "Walk in, call or message us about a system, a product or an IESCO net metering application. The Islamabad outlet also serves Rawalpindi, Taxila and nearby cities.",
   sun: [
     "Islamabad sits at 33.7 degrees north. The Global Solar Atlas (World Bank Group, ESMAP and Solargis, read 23 November 2026) rates it the strongest of our three cities: about 1,559 kWh per kW of panels a year at the best tilt, near 30 degrees. That is 5.4 peak sun hours a day over the year. PVGIS from the European Commission says about 1,607 kWh per kW with 14% system losses, so the two nearly agree.",
     `A 10 kW system makes about ${yearly(10, 1559.1)} kWh a year, roughly 1,300 kWh in an average month. Cooler air helps, because panels lose output when hot. Sun peaks in May and June at 6.5 to 6.7 peak sun hours a day and drops to 3.9 to 4.0 in December and January. February is a soft spot at 4.5. Plan for the whole year, not for June.`,
@@ -121,8 +122,8 @@ const I: Copy = {
     ["Where is the SolarLink shop in Islamabad?", "House No. 514, North Service Road, Sector I-14/3, Islamabad. Phone, WhatsApp and hours are in the box at the top of this page."],
     ["Is net metering available in Islamabad?", "Yes, through IESCO, under the NEPRA Prosumer Regulations 2026. The shop prepares the file, submits it to your IESCO sub-division and follows it through inspection and the two-way meter. Exports are paid below the retail rate, so size for your own daytime use first."],
     ["How many solar panels does an Islamabad home need?", "It depends on your units, not a rule. A home with two or three air conditioners often needs 8 kW to 10 kW, which is 14 to 18 panels of 580 W. A bill and a roof visit settle it. Send your last twelve months of units if you have them."],
-    ["Is there a SolarLink office in Rawalpindi?", "No. The Rawalpindi office has closed. Contact the Islamabad shop on North Service Road and ask whether we can cover your site."],
-    ["How can I pay?", "By cash, bank transfer, cheque or online transfer. We don't publish prices. The site survey is free and you get a written quotation as a PDF."],
+    ["Is there a SolarLink outlet in Rawalpindi?", "No. The Islamabad outlet also serves Rawalpindi, Taxila and nearby cities. Contact it on North Service Road."],
+    ["How can I pay?", "By cash, bank transfer, cheque, online transfer or card machine. We don't publish prices. The site survey is free and you get a written quotation as a PDF."],
     ["Do you serve Bahria Town and DHA Islamabad?", "The old SolarLink site listed both, along with the F, G and E sectors. Call the shop to confirm cover for your plot. The survey settles it."],
     ["Which system suits Islamabad, on-grid or hybrid?", "On-grid costs less and suits a home where power cuts are short and rare. Hybrid adds a battery, so fans, lights, a fridge and a router keep running through longer cuts. Our hybrid page shows how the power flows."],
   ],
@@ -226,8 +227,8 @@ export const outletDocs: PageDoc[] = outlets.map((o) => {
       ...(o.slug === "lahore" ? [{ label: "LESCO application guide", href: "/blog/net-metering-lesco-application-guide/" }] : []),
     ],
   });
-  // Islamabad and Sargodha changed on 30 Nov 2026 (postcode, second WhatsApp).
-  return o.slug === "lahore" ? doc : { ...doc, lastmod: "2026-11-30" };
+  // All three changed on 3 Dec 2026 (postcode, hours, install time, service area).
+  return { ...doc, lastmod: "2026-12-03" };
 });
 
 /* ---------------------------------------------------------------- projects */

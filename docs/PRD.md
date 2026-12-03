@@ -105,7 +105,7 @@ Order and specs are in `docs/HOMEPAGE.md`: nav, live sizing hero, brand belt, ab
 - Google review text and the count are captured from the listings. [confirm with client which listings and permission to quote]
 
 ### 6.5 Outlets
-- Lahore (head office), Islamabad, Sargodha. Each: address, phone, WhatsApp, hours, directions, map link, schema. Map pins are to confirm; open points on postcodes and hours are in `docs/CITATIONS.md`. Per-outlet WhatsApp numbers route the buttons.
+- Lahore, Islamabad, Sargodha, each a company outlet. Each: address, phone, WhatsApp, hours, directions, map link, schema. Map pins are to confirm; open points are in `docs/CITATIONS.md`. Per-outlet WhatsApp numbers route the buttons.
 
 ### 6.6 Link diagram
 - `LinkDiagram` explains sun, panel, inverter, home, battery and grid, with On-grid, Hybrid and Off-grid views. Reused on service and guide pages.
@@ -117,7 +117,7 @@ All copy and facts in `src/content.ts`, long lists in `src/content/*.ts`. Typed 
 | Key | Holds |
 |---|---|
 | `business` | name, legal name, founded, tagline, descriptions (short, medium, long), email, domain, socials, GA4 id |
-| `outlets[]` | slug, city, role (head office or outlet), address lines, postcode, phone, WhatsApp, hours, geo, map URL, `status` (live) |
+| `outlets[]` | slug, city, role (company outlet), address lines, postcode, phone, WhatsApp, hours, geo, map URL, `status` (live) |
 | `services[]` | slug, title, short, long sections, size range, faqs, image, alt, outlet links |
 | `products[]` | slug, category, brand, model, spec line, specs, stock, warranty, `priceMode`, `price`, `pricePerWatt`, image, alt |
 | `brands[]` | name, logo file or wordmark, category, `confirmed` |
@@ -160,12 +160,12 @@ Cart, checkout and payments; customer accounts; installment plan calculators; a 
 
 Nothing below goes on the site until answered.
 1. Legal name, NTN, year founded, team size (all "website says" or empty).
-2. Sunday hours for Islamabad and Sargodha (both close Friday), and holiday hours.
-3. Lahore postcode (54000 or 54700: the two records differ), the Islamabad and Sargodha postcodes, and map pins for all three outlets.
+2. Holiday hours (weekly hours answered 3 Dec 2026).
+3. Map pins for all three outlets (Lahore postcode 54000, answered 3 Dec 2026).
 4. Which brands are stocked and any dealer status (Canadian Solar, Growatt, Fronus, LONGi, Huawei, GoodWe).
 5. Rate per unit, sun hours and panel wattage for the sizing tool; whether to show prices at all.
-6. Workmanship warranty (1 or 2 years) and install time (1 to 2 or 2 to 5 days).
-7. Installment plans: do they exist, in which cities, on what terms.
+6. Structure warranty (installation work and battery warranty and install times answered 3 Dec 2026).
+7. Answered 3 Dec 2026: no instalment plans offered directly.
 8. Real install photos and permission to use them; logo files.
 9. Is the PWD project page (a job in Rawalpindi, where the outlet is now closed) acceptable as built work?
 10. Who owns Google Search Console, GA4 `G-50GMQWKL7R` and the Google Business Profiles; who receives quote alerts.

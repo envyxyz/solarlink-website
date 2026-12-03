@@ -488,3 +488,10 @@ Open:
 - Layout (`DESIGN.md`, "Immersive solar calculator"): light in both themes. Left half: three result tiles in one row, period toggle, a large unframed picture, caption pill. Right half: one 35rem column, six groups with large headings; project arrows sit in the heading row; one outline on a selected, focused card. New copy: `summaryLabel`.
 - Checks: `pnpm typecheck` and `pnpm lint` pass (3 old warnings). No e2e selector changed. Not run: `pnpm build` and `pnpm check:content` (refused by the permission gate), so also no e2e, axe, browser check or screenshots. The sizes at 1440x900, 1280x720 and 390 are worked out on paper, and the header contrast is judged from the token values.
 - Next: build, run e2e, Ameer checks the three sizes.
+
+## 3 Dec 2026: client answers applied
+
+- Content: Lahore postcode 54000; contact Abdul Ghaffar; "company outlet" replaces "city office"; Islamabad and Sargodha hours (Sat to Thu, Friday closed) confirmed and shown; install times, work and battery warranty, maintenance and washing plans, card machine, no direct instalment plans; Maxify and WSE (Renesola) in the distributor list, exclusive Jolta dealer for Lahore; Islamabad service area (Rawalpindi, Taxila and nearby). Shop is now last in the nav and phone menu. `lastmod` bumped on changed pages.
+- Guard: `check-content` allows the one instalment sentence; `docs/BANNED-CLAIMS.md` lists what the answers clear.
+- Production still ships only the homepage and the FAQ, so install time and warranty show on draft pages only until those are published.
+- Open: quote requests by email and to the second number (the Worker only stores the lead and opens the outlet's WhatsApp); structure warranty; map pins; financing page title ("installments"); legal name and NTN display; rate per unit and sun hours; `CLAUDE.md` and `PRODUCT.md` still carry the older wording ("city offices", "Gaffar", banned install time).

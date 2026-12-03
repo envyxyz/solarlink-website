@@ -51,8 +51,12 @@ const cleared = new Set();
 const sheetPhrases = (text) => SHEET_CLAIMS.flatMap((re) => text.match(re) ?? []);
 const drop = (text, allowed) => SHEET_CLAIMS.reduce((t, re) => t.replace(re, (m) => (allowed(m) ? " " : m)), text);
 
+// Client answers, 3 Dec 2026: this exact sentence is confirmed, and nothing else about instalments is.
+const ANSWER_CLAIMS = [/SolarLink does not offer instalment plans directly\./g];
+
 const claimsIn = (text, where) => {
-  for (const [re, why] of BANNED) if (re.test(text)) fail(`${where}: banned claim (${why}) matches ${re}`);
+  const rest = ANSWER_CLAIMS.reduce((t, re) => t.replace(re, " "), text);
+  for (const [re, why] of BANNED) if (re.test(rest)) fail(`${where}: banned claim (${why}) matches ${re}`);
 };
 
 // ---------- content ----------

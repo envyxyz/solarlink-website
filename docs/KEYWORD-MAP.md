@@ -66,7 +66,7 @@ How to read it:
 
 - **Net metering has three owners.** The service page owns "apply for net metering"; the guide owns "how it works"; the LESCO post owns the LESCO query. Each links to the others with different anchors.
 - **Blog slugs on cannibalisation.** `how-to-size-solar-system-pakistan` is informational and links to the calculator. It must not claim "solar calculator".
-- **Islamabad page and Rawalpindi.** The closed Rawalpindi outlet 301s here. The page may mention that it serves the twin-city area only if the client confirms the service area.
+- **Islamabad page and Rawalpindi.** The closed Rawalpindi outlet 301s here. The client confirmed on 3 Dec 2026 that it also serves Rawalpindi, Taxila and nearby cities: say it as a service area, never as an outlet.
 - **Home title.** The live title is 70 characters. The home page keeps "Solar Solutions" and "in Pakistan" and drops "Premier" and "Tier-1" unless confirmed.
 - Pages with no ranking intent (`/sitemap/`, `/privacy/`) exist for navigation and law, not search.
 - Nothing here targets price lists ("solar panel price in Pakistan"). That is a store intent. Revisit when `priceMode` is `show` and the client keeps rates fresh.

@@ -8,9 +8,9 @@ import type { PageDoc } from "../types";
    outlets, addresses). Public facts (NEPRA rules, sun data, tariffs) name their source and date in the text; the
    research behind them is docs/research/agy-2026-11-23/. */
 
-const LASTMOD = "2026-11-30";
+const LASTMOD = "2026-12-03";
 // scripts/check-content.mjs reads this line: it clears the claims the fact sheet states.
-const SOURCE = "Client fact sheet, 30 Nov 2026; public facts name their own source in the text";
+const SOURCE = "Client fact sheet, 30 Nov 2026; Client answers, 3 Dec 2026 (growth/Documents/SolarLink Fact Sheet and Answers from client - 3 Dec.pdf); public facts name their own source in the text";
 const mk = (d: Parameters<typeof make>[0]): PageDoc => ({ ...make(d), lastmod: LASTMOD, source: SOURCE });
 const email = show(business.email);
 const entities = show(business.entities)?.join(", ");
@@ -34,7 +34,7 @@ export const companyDocs: PageDoc[] = [
     image: pics.hero,
     blocks: [
       { type: "prose", heading: "What SolarLink does", paragraphs: [
-        "We have a shop on The Mall in Lahore and outlets in Islamabad and Sargodha. We install solar at homes and at business and factory sites. We handle net metering and after-sales support. We also sell panels, inverters, batteries and UPS without an installation.",
+        "We have company outlets on The Mall in Lahore, in Islamabad and in Sargodha. We install solar at homes and at business and factory sites. We handle net metering and after-sales support. SolarLink offers after-installation maintenance and solar panel washing, on monthly and yearly plans. We also sell panels, inverters, batteries and UPS without an installation.",
         "Solar is a big purchase and it stays on your roof for years. Ask us as many questions as you like before you sign.",
       ] },
       { type: "facts", heading: "SolarLink at a glance", items: [
@@ -70,10 +70,10 @@ export const companyDocs: PageDoc[] = [
       ] },
       { type: "prose", heading: "Brands we sell", paragraphs: [
         "Inverters: Huawei, Sungrow, GoodWe, Growatt, Solis, Solax, Inverex, Solarmax, Maxpower, Infinix, Fronus, Crown and Coretech. Panels: Canadian, Jinko, JA, LONGi, Risen, Trina, Jolywood and Aiko.",
-        "SolarLink is an authorised distributor for Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, WSE Batteries, Hopetrek, Voltax Power, Baykee, Novatech and Trox.",
+        "SolarLink is an authorised distributor for Fronus, Jolta Batteries, Solarmax, Infinix, Maxpower, GWM Batteries, Maxify Batteries, WSE (Renesola), Hopetrek, Voltax Power, Baykee, Novatech and Trox. For Lahore, SolarLink is also the exclusive Jolta dealer.",
       ] },
       { type: "prose", heading: "Payment and warranty", paragraphs: [
-        "You can pay by cash, bank transfer, cheque or online transfer. Panels have a 12-year product warranty and a 25-year performance warranty. IP20 and IP21 inverters have 2 years on parts. IP65 and IP66 inverters have a 5-year replacement warranty.",
+        "You can pay by cash, bank transfer, cheque, online transfer or card machine. Panels have a 12-year product warranty and a 25-year performance warranty. IP20 and IP21 inverters have 2 years on parts. IP65 and IP66 inverters have a 5-year replacement warranty. Lithium-ion batteries have a replacement warranty of at least 5 years, and some inverter and battery combinations up to 10 years. The installation work warranty is 60 to 180 days, depending on system size.",
       ] },
       { type: "prose", heading: "What to ask any solar installer", paragraphs: [
         "Ask for the system size in kW and the number and rating of the panels. Ask for the inverter make and model, and where its service centre is. Ask for warranty terms in writing for each part.",
@@ -113,7 +113,7 @@ export const companyDocs: PageDoc[] = [
       { type: "links", heading: "Our shops", items: outletLinks },
       { type: "prose", heading: "Email and opening hours", paragraphs: [
         `Email us at ${email}.`,
-        "Opening hours are Monday to Saturday, 10:00 AM to 8:00 PM. The Lahore shop is closed on Sunday. The Islamabad and Sargodha outlets are closed on Friday. Check with them before you plan a Sunday visit.",
+        "Opening hours are 10:00 AM to 8:00 PM. The Lahore outlet is open Monday to Saturday and closed on Sunday. The Islamabad and Sargodha outlets are open Saturday to Thursday, Sunday included, and closed on Friday.",
       ] },
       { type: "prose", heading: "Which way to reach us", paragraphs: [
         "For a system, send a photo of your latest bill with your city and area. The units matter more than the amount. For a product, tell us the brand or type and the size. For net metering, tell us which electricity company is on your bill.",
@@ -130,7 +130,7 @@ export const companyDocs: PageDoc[] = [
         "Phone numbers are listed above. Bring your latest bill and any roof photos. The site survey is free, and the quotation comes in writing as a PDF.",
       ] },
       { type: "prose", heading: "Which shop should I contact?", paragraphs: [
-        "Islamabad serves the capital and the area around it. Sargodha serves Sargodha and its district. If you live between two shops, pick the one that is easier to reach.",
+        "The Islamabad outlet also serves Rawalpindi, Taxila and nearby cities. Sargodha serves Sargodha and its district. If you live between two shops, pick the one that is easier to reach.",
         "You do not have to visit. Most people start by sending a bill and a few photos by message.",
       ] },
       { type: "prose", heading: "Before you call about net metering", paragraphs: [
@@ -160,7 +160,7 @@ export const companyDocs: PageDoc[] = [
         "Two honest quotes for the same house can differ a lot, because the equipment differs. Compare them line by line: panel brand and rating, inverter, battery, structure, cables and who files net metering.",
       ] },
       { type: "prose", heading: "Your quotation and payment", paragraphs: [
-        `SolarLink gives you a written quotation as a PDF. You can pay by cash, bank transfer, cheque or online transfer. If you have a question before you send the form, email ${email}.`,
+        `SolarLink gives you a written quotation as a PDF. You can pay by cash, bank transfer, cheque, online transfer or card machine. If you have a question before you send the form, email ${email}.`,
       ] },
       { type: "prose", heading: "What a good quotation lists", paragraphs: [
         "It lists the system size in kW, the panels, the inverter, the battery (if any), the structure, cables, breakers, surge protection and earthing. It says what is included for net metering.",
@@ -204,7 +204,7 @@ export const companyDocs: PageDoc[] = [
         ["Are there ongoing costs after solar installation?", "Very few. You clean the panels, check the inverter display or app, and sometimes check connections and shade. A battery wears out and needs replacing in time. Your bill also keeps its fixed charges and taxes. Under the February 2026 tariff, fixed charges are billed per kW of sanctioned load per month (NEPRA decision of 11 February 2026), solar or not."],
         ["How do rising electricity tariffs affect my solar ROI?", "Higher tariffs make every unit you make and use yourself worth more. Lower or flat tariffs do the opposite. NEPRA's decision of 11 February 2026 sets base rates for unprotected domestic consumers from Rs 22.44 per kWh in the first slab to Rs 47.20 above 700 units, before taxes, fuel and quarterly adjustments. These figures are dated and they change."],
         ["Is solar cheaper than grid electricity in Pakistan right now?", "Check your own numbers. Divide the installed price by the units the system will make over its life (roughly 1,500 kWh per kW per year in our cities, less a small loss each year). Compare that with the rate you pay now. Add a battery replacement if you have one, and remember exports earn less than you pay."],
-        ["How long does a solar installation take?", "It depends on the size, stock, the roof, the weather and the system type. We do not promise a number of days. Ask for a written schedule that separates the survey, design, equipment delivery, installation and net metering. The electricity company's part is outside the installer's control."],
+        ["How long does a solar installation take?", "Usually one day for 1 to 12 kW, two to three days for 15 to 25 kW and about a week for 30 to 100 kW. Larger systems depend on the site. Stock, the roof and the weather can change this, so ask for a written schedule. Net metering is separate, and the electricity company's part is outside the installer's control."],
         ["What happens during a site survey?", "SolarLink's site survey is free. An engineer checks the roof or land: area, direction, tilt, shade at different times, the condition of the structure and the cable route. They also look at your meter, distribution board, sanctioned load and phase. Ask for the findings in writing."],
         ["Will the installation damage my roof?", "It should not, if done properly. The structure is fixed at set points, and any hole in a flat concrete roof must be sealed and waterproofed. Ask how it will be fixed on your roof, how it will be waterproofed and who is responsible if a leak appears. Check the roof before work starts and take photos."],
         ["Do I need to be home during installation?", "Someone responsible should be there for the survey and on the first day, to agree where the panels, inverter and battery go and to show the team the distribution board. After that, ask the outlet what it needs from you. Keep children and visitors away from the work."],
@@ -217,7 +217,7 @@ export const companyDocs: PageDoc[] = [
         ["What is a tier one solar panel?", "\"Tier one\" comes from a BloombergNEF list of makers whose panels banks have financed in large volume without problems. It shows bankability, not quality, and does not guarantee how a model will perform. We make no such promise here. Read the datasheet and warranty of the exact model you are offered."],
         ["What is the difference between monocrystalline and polycrystalline solar panels?", "Monocrystalline cells are cut from a single silicon crystal and are more efficient, so your roof gives more power. Polycrystalline cells use several crystals, are less efficient and are now hard to find for rooftops. Most rooftop panels sold today are monocrystalline. Efficiency in the low twenties of percent is typical. The datasheet has the exact figure."],
         ["Do I need a battery with my solar system?", "Not if you only want lower bills and have few power cuts. An on-grid system uses the grid when the sun is down. You need a battery and a hybrid inverter if you want power during cuts or in the evening from your own supply. Batteries cost money and wear out, so size one for the loads you must keep."],
-        ["What battery brands does SolarLink supply?", "We supply lithium-ion batteries. SolarLink is an authorised distributor for Jolta Batteries, GWM Batteries and WSE Batteries. Ask the outlet what is in stock and which inverters it works with. For any battery, ask four things: the chemistry, the usable kWh, the cycle life on the datasheet and the depth of discharge it assumes. Also check the inverter maker lists it as compatible."],
+        ["What battery brands does SolarLink supply?", "We supply lithium-ion batteries. SolarLink is an authorised distributor for Jolta Batteries, GWM Batteries, Maxify Batteries and WSE (Renesola). Ask the outlet what is in stock and which inverters it works with. For any battery, ask four things: the chemistry, the usable kWh, the cycle life on the datasheet and the depth of discharge it assumes. Also check the inverter maker lists it as compatible."],
         ["What size inverter do I need?", "The inverter is chosen against the panel array and your loads. It is usually sized close to the array's rating, sometimes a little under. On a hybrid system, the loads you want to back up also set the size, because the inverter must carry them all at once, including the surge when a motor or compressor starts. The survey settles it."],
         ["What is a hybrid inverter and when do I need one?", "A hybrid inverter manages the panels, battery and grid together. It runs the house from solar, charges the battery from extra power, exports what is left and uses the battery when the grid fails. You need one if you want backup power. A standard on-grid inverter gives no power when the grid is down."],
         ["Are imported solar panels better than locally assembled ones?", "Neither origin decides quality. Judge the specific model: independent test reports, the datasheet, the maker's warranty and whether the maker honours it in Pakistan. Ask the seller who handles a claim and how. Be careful with panels that have no model number, no datasheet or a price far below the market."],
@@ -229,11 +229,11 @@ export const companyDocs: PageDoc[] = [
         ["Which DISCOs support net metering?", "Every electricity distribution company (DISCO) under NEPRA's rules handles these applications. That includes LESCO in Lahore, IESCO in Islamabad and FESCO in Faisalabad. Your company is the one named on your bill. Check the top of the bill, or ask the outlet, before you plan the timing."],
         ["Can I get net metering for a commercial solar system?", "Yes. Commercial and industrial connections can apply under the same rules, with the same limits: no more than the sanctioned load, up to 1 MW, and a load flow study for systems of 250 kW and above (S.R.O. 251(I)/2026). Businesses usually use more power in the daytime, which suits solar well."],
         ["What is a bi-directional meter and why do I need one?", "A bi-directional (two-way) meter records the power you import from the grid and the power you export, separately. Under net billing the two are priced differently, so the meter must keep them apart. The electricity company supplies and installs it and charges a fee for the meter and testing. SolarLink coordinates the visit."],
-        ["What warranty does SolarLink provide on installations?", "Panels have a 12-year product warranty and a 25-year performance warranty. IP20 and IP21 inverters have 2 years on parts. IP65 and IP66 inverters have a 5-year replacement warranty. Battery and workmanship terms are not listed here. Ask the outlet for them in writing before you sign: what is covered, for how long, what voids it and who to call."],
+        ["What warranty does SolarLink provide on installations?", "Panels have a 12-year product warranty and a 25-year performance warranty. IP20 and IP21 inverters have 2 years on parts. IP65 and IP66 inverters have a 5-year replacement warranty. Lithium-ion batteries have a replacement warranty of at least 5 years, and some inverter and battery combinations up to 10 years. The installation work warranty is 60 to 180 days, depending on system size. Ask for each term in writing before you sign: what is covered, for how long, what voids it and who to call."],
         ["What is the solar panel performance warranty?", "It promises that output will not fall below a stated percentage of rated power by a stated year. SolarLink states 25 years performance and 12 years product warranty for panels. The guaranteed percentage differs by maker and model and is on the datasheet. Ask who handles claims in Pakistan and who ships a replacement panel."],
         ["What is the inverter warranty period?", "It depends on the inverter's protection rating. IP20 and IP21 inverters have 2 years on parts. IP65 and IP66 inverters have a 5-year replacement warranty. Check the rating on the datasheet of the model in your quotation. Read the warranty document, and ask how long a claim takes and whether you get a loan unit."],
         ["How do I make a warranty claim for my solar system?", "Start with the shop that installed the system. Have your invoice, the model and serial numbers, and a photo of the fault code or display. For equipment under the maker's warranty, the claim goes through the supplier's service channel. Keep a record of dates and names, and ask for written confirmation of what was agreed."],
-        ["What after-sales support does SolarLink provide?", `Contact the shop in Lahore, Islamabad or Sargodha that served you, or email ${email}. Common needs are inverter faults, lower output, cleaning advice and questions about your net metering bill. Ask the outlet what support covers and what it costs, and get it in writing with the quotation.`],
+        ["What after-sales support does SolarLink provide?", `Contact the shop in Lahore, Islamabad or Sargodha that served you, or email ${email}. Common needs are inverter faults, lower output, cleaning advice and questions about your net metering bill. SolarLink offers after-installation maintenance and solar panel washing, on monthly and yearly plans. Ask what a plan covers and what it costs, and get it in writing.`],
         ["How do I monitor my solar system's performance?", "Most inverters come with a phone app or web portal showing what the panels make, what the house uses and what goes to the grid. Growatt's app, for example, is called ShinePhone. The outlet should set up your account at handover. Compare the yearly total with your expected yield and watch for sudden drops."],
         ["What maintenance does a solar system need?", "Clean the panels when they are dusty, early in the morning or in the evening, not when the glass is hot. Check the inverter display or app each month and look for new shade. Have the connections and structure checked from time to time. For larger systems, ask about a yearly inspection."],
         ["How much does a 10kW solar system cost in Pakistan?", "We do not publish prices. Ask for a written quotation that lists every item, and compare it with at least one other. Size, panel and inverter brand, a battery and the structure cause most of the difference. See the 10 kW system page for what goes into a system of that size."],
@@ -250,7 +250,7 @@ export const companyDocs: PageDoc[] = [
         ["What does kW or kWp mean?", "kW is a rate of power. kWp is the same, measured at the panel's peak rating under standard test conditions (1,000 watts per square metre of sunlight at a cell temperature of 25 degrees Celsius). A 10 kWp array is rated 10 kW under those conditions. kWh is energy: a 10 kWp array in Lahore makes about 40 kWh on an average day."],
         ["Is the site survey free?", "Yes. SolarLink's site survey is free."],
         ["Will I get a written quotation?", "Yes. SolarLink gives you a written quotation as a PDF. Check its date, the equipment model numbers and the warranty terms."],
-        ["How can I pay SolarLink?", "By cash, bank transfer, cheque or online transfer."],
+        ["How can I pay SolarLink?", "By cash, bank transfer, cheque, online transfer or card machine. SolarLink does not offer instalment plans directly."],
       ]),
       { type: "links", heading: "Read next", items: [
         { label: "How solar works", text: "A plain explanation of panels, inverters, batteries and the meter.", href: "/how-solar-works/" },
@@ -267,12 +267,12 @@ export const companyDocs: PageDoc[] = [
   mk({
     path: "/solar-financing/", kind: "service",
     title: "Paying for Solar: Payment Methods | SolarLink",
-    description: "Pay SolarLink by cash, bank transfer, cheque or online transfer. Plus how to check the real cost of any loan or plan to pay for solar over time.",
+    description: "Pay SolarLink by cash, bank transfer, cheque, online transfer or card machine. Plus how to check the real cost of any loan or plan to pay for solar over time.",
     h1: "Paying for solar",
     lead: "How you can pay SolarLink, and how to check the real cost if you borrow or pay over time.",
     blocks: [
       { type: "prose", heading: "How you can pay SolarLink", paragraphs: [
-        "SolarLink accepts cash, bank transfer, cheque and online transfer. The site survey is free, and you get a written PDF quotation, so you see the full price before you decide. This page describes no payment plan and quotes no rate.",
+        "SolarLink accepts cash, bank transfer, cheque, online transfer and card machine. The site survey is free, and you get a written PDF quotation, so you see the full price before you decide. SolarLink does not offer instalment plans directly.",
         "If you plan to borrow, or someone offers you a way to pay over time, the checks below help you judge it.",
       ] },
       { type: "steps", heading: "How to judge any payment plan", items: [
@@ -312,7 +312,7 @@ export const companyDocs: PageDoc[] = [
     lead: "A solar system has several warranties from different companies. Good support after the install matters as much as the paper. Here is how to read them.",
     blocks: [
       { type: "prose", heading: "What this page covers", paragraphs: [
-        "Below are the warranty terms SolarLink states for panels and inverters. Battery, structure and workmanship terms are not listed here. Ask your outlet for every term in writing and keep it with your invoice.",
+        "Below are the warranty terms SolarLink states for panels, inverters, lithium-ion batteries and installation work. Structure warranty terms are not listed here. Ask your outlet for every term in writing and keep it with your invoice.",
         "A solar system is not one product with one warranty. The panels, inverter, battery, structure, cables and the installer's work each have their own cover.",
       ] },
       { type: "facts", heading: "Warranty terms", items: [
@@ -320,6 +320,8 @@ export const companyDocs: PageDoc[] = [
         { label: "Panels, performance", value: "25 years." },
         { label: "IP20 and IP21 inverters", value: "2 years, parts." },
         { label: "IP65 and IP66 inverters", value: "5 years, replacement." },
+        { label: "Lithium-ion batteries", value: "At least 5 years, replacement. Some inverter and battery combinations up to 10 years." },
+        { label: "Installation work", value: "60 to 180 days, depending on system size." },
       ] },
       { type: "prose", heading: "Finding your inverter's rating", paragraphs: [
         "The IP code shows how well the inverter's case keeps out dust and water. It is on the datasheet and usually on the label. Check it on the model in your quotation, because it decides which of the two inverter terms applies.",
@@ -339,6 +341,7 @@ export const companyDocs: PageDoc[] = [
         { title: "What voids it", text: "Ask whether moving the system, adding panels or changing the inverter voids the cover, and whether servicing needs an approved technician." },
       ] },
       { type: "prose", heading: "Support after the install", paragraphs: [
+        "SolarLink offers after-installation maintenance and solar panel washing, on monthly and yearly plans.",
         "Ask who you call, what hours they answer, whether they visit or help by phone first, and whether visits cost money. This matters most when the inverter shows a fault at eight in the evening.",
         "Keep one folder with the invoice, quotation, datasheets, serial numbers, commissioning report, net metering agreement and warranty papers. Photograph the system and the inverter label. Clean and inspect the system, and note the dates.",
       ] },

@@ -5,7 +5,8 @@ Written 30 Nov 2026 from source and docs; no build or server was run.
 - **A production build ships only `/`.** Every inner doc is `confirmed: false`, and `next.config.ts` leaves out the inner route until one is true.
 - **Do not move the domain yet.** `public/_redirects` points old URLs at pages that production does not build (`docs/SEO-MIGRATION.md`).
 - **No products or prices are needed on this website.** They go in a separate Shopify store, `store.solarlink.com.pk`.
-- Done on 30 Nov: outlet phones, WhatsApp numbers, hours, Lahore postcode 54000, contact Abdul Gaffar. Ameer has Cloudflare and DNS access.
+- Done on 30 Nov: outlet phones, WhatsApp numbers, hours, Lahore postcode 54000, contact Abdul Ghaffar. Ameer has Cloudflare and DNS access.
+- Answered 3 Dec: Islamabad and Sargodha hours, Islamabad service area (question 6, area lists still open), warranty and maintenance (8), instalments (10: none offered directly), quote recipients (12: 0321-8425777, 0325-8425777, info@solarlink.com.pk).
 
 ## (a) Client must answer or send (paste as written)
 "Unlocks" counts unconfirmed values, entries or `[confirm with client]` marks, plus pages waiting on the answer. An answer does not publish a page by itself: its doc still needs review and `confirmed: true`.
@@ -19,11 +20,11 @@ Written 30 Nov 2026 from source and docs; no build or server was run.
 | 5 | What is your registered business name and NTN, what year did you start and how did the company begin? How many projects and kW have you installed, and how big is your team? Please send team names and photos. | 7 (name, NTN, year, team size, 3 home numbers); About |
 | 6 | Which areas does each shop cover (please correct our lists)? Do you take jobs around Rawalpindi? | 4 (3 area lists, 1 answer); 3 outlet pages |
 | 7 | Do you install solar for farms and tubewells? Which shops handle it? | 2 (service, home card); farm page |
-| 8 | What written warranty do you give (your old site says 1 year in some places and 2 in others), and what after-sales support do you provide? | 2; residential page (warranty page is next stage) |
+| 8 | Answered 3 Dec: work 60 to 180 days; lithium-ion batteries at least 5 years, some up to 10; maintenance and washing plans. Still open: structure warranty and the claim process. | warranty page review |
 | 9 | What do you charge for filing net metering? Which electricity company serves your Sargodha customers, FESCO or GEPCO? | 1 mark + the company named across Sargodha copy |
-| 10 | Do you offer installments? If yes, in which cities, through your company or a bank, and on what terms? | financing page |
+| 10 | Answered 3 Dec: no instalment plans offered directly. | none (the title is (b) 5) |
 | 11 | Are your site survey and quotation free? | "free" wording on home, buttons, tools, WhatsApp texts, quote title |
-| 12 | Does info@solarlink.com.pk work? Who should receive website quote requests, and by email or WhatsApp? | 2 (email, recipient mark) |
+| 12 | Answered 3 Dec: quote requests go to 0321-8425777, 0325-8425777 and info@solarlink.com.pk. The site sends no email yet: leads are stored and WhatsApp opens. Decide how email and the second number get them. | lead alerts |
 | 13 | What may we do with website visitors' details: who can see them and how long may we keep them (we propose 180 days)? Please send any terms you want on the website. | Privacy, Terms |
 | 14 | Which of Canadian Solar, Growatt, Fronus, LONGi, Huawei and GoodWe do you sell? Are you an appointed dealer for any? Please send proof. (Brand names only, no products or prices.) | 6 (brand strip; 4 brand pages are next stage) |
 | 15 | What electricity rate, daily sun hours, system efficiency and panel wattage should our calculator use, and what are your sizing rules? | 4 estimates (already shown as estimates: not blocking); calculator approval |

@@ -1,6 +1,7 @@
 /*
   The published FAQ. Only questions whose answers are general solar background or facts the client stated in writing
-  (free site survey, written PDF quotation, payment methods; fact sheet of 30 Nov 2026). No prices, sizes-with-cost,
+  (free site survey, written PDF quotation, payment methods; fact sheet of 30 Nov 2026; card machine, instalments and
+  maintenance plans from the answers of 3 Dec 2026). No prices, sizes-with-cost,
   brands, warranty lengths, install times or payback. Imports only ./shared helpers so no draft page reaches the bundle.
 */
 import { faq, pics } from "./shared";
@@ -13,9 +14,9 @@ export const faqsDoc: PageDoc = {
   h1: "Frequently asked questions about solar in Pakistan",
   lead: "The questions people ask before they buy solar, answered simply. For your own roof and bills, ask a shop or request a quote.",
   image: pics.homes,
-  lastmod: "2026-12-02",
+  lastmod: "2026-12-03",
   confirmed: true,
-  source: "Client fact sheet, 30 Nov 2026 (survey, quotation, payment); general solar background; public rules name their own source",
+  source: "Client fact sheet, 30 Nov 2026 (survey, quotation, payment); Client answers, 3 Dec 2026 (growth/Documents/SolarLink Fact Sheet and Answers from client - 3 Dec.pdf) (card machine, instalments, maintenance); general solar background; public rules name their own source",
   blocks: [
     faq("Common questions", [
       [
@@ -88,7 +89,7 @@ export const faqsDoc: PageDoc = {
       ],
       [
         "What maintenance does a solar system need?",
-        "Clean the panels when they are dusty, early in the morning or in the evening, not when the glass is hot. Check the inverter display or app each month and look for new shade. Have the connections and structure checked from time to time. For larger systems, ask about a yearly inspection."
+        "Clean the panels when they are dusty, early in the morning or in the evening, not when the glass is hot. Check the inverter display or app each month and look for new shade. Have the connections and structure checked from time to time. For larger systems, ask about a yearly inspection. SolarLink offers after-installation maintenance and solar panel washing, on monthly and yearly plans."
       ],
       [
         "What does kW or kWp mean?",
@@ -104,7 +105,7 @@ export const faqsDoc: PageDoc = {
       ],
       [
         "How can I pay SolarLink?",
-        "By cash, bank transfer, cheque or online transfer."
+        "By cash, bank transfer, cheque, online transfer or card machine. SolarLink does not offer instalment plans directly."
       ],
       [
         "Are there ongoing costs after solar installation?",

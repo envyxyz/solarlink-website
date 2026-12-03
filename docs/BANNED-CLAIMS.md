@@ -18,6 +18,17 @@ Allowed only as the sheet states them (top of `../growth/Notes/Business Profile.
 
 The guard lets three patterns through for sourced content: `N years warranty` (N = 2, 5, 12 or 25), `since 2018` and `authorised distributor`. It cannot tell which brand or part a phrase is about, so check that against the sheet. In built HTML it allows only phrases found in sourced content. Still banned: prices, ratings, review counts, payback and savings figures, install times, installment plans, 0% markup, "genuine", "same day", "#1", "top", "trusted", any AEDB or PSA licence claim (not registered).
 
+## Cleared by the client answers, 3 Dec 2026
+
+Source: "Client answers, 3 Dec 2026 (growth/Documents/SolarLink Fact Sheet and Answers from client - 3 Dec.pdf)". Allowed only as stated (top of `../growth/Notes/Business Profile.md`). This replaces the lines above that ban install times and instalment wording, for these points only.
+
+- Install time, usually: 1 to 12 kW one day; 15 to 25 kW two to three days; 30 to 100 kW about a week; larger depends on the site.
+- Installation work warranty 60 to 180 days by system size; lithium-ion battery replacement warranty at least 5 years, some inverter and battery combinations up to 10 years. No structure warranty.
+- Maintenance and solar panel washing, monthly and yearly plans. Payment also by card machine.
+- Instalments: only the sentence "SolarLink does not offer instalment plans directly." (the guard allows exactly this). No names of government or bank programmes.
+- Authorised distributor also for Maxify Batteries and WSE (Renesola). "Exclusive" only for Jolta in Lahore.
+- The Islamabad outlet also serves Rawalpindi, Taxila and nearby cities (service area, not an outlet).
+
 ## What the old site gets wrong or cannot back up
 
 | Claim | Problem found |
